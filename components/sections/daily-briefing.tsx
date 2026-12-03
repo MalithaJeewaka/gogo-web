@@ -1,0 +1,199 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  BellRing,
+  CheckCircle2,
+  Clock,
+  RotateCcw,
+  ShieldCheck,
+  Wifi,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useDemoModal } from "@/components/layout/demo-modal-context";
+
+const briefingItems = [
+  {
+    amount: "Rs. 486,000",
+    text: "in overdue customer payments.",
+    tag: "Receivables",
+    tone: "text-amber-300",
+  },
+  {
+    amount: "12 products",
+    text: "require replenishment.",
+    tag: "Inventory",
+    tone: "text-rose-300",
+  },
+  {
+    amount: "Rs. 84,000",
+    text: "in dispatches require invoice reconciliation.",
+    tag: "Dispatch",
+    tone: "text-violet-300",
+  },
+  {
+    amount: "4 purchase requests",
+    text: "await approval.",
+    tag: "Approvals",
+    tone: "text-indigo-300",
+  },
+  {
+    amount: "Rs. 620,000",
+    text: "in supplier payments are due within seven days.",
+    tag: "Treasury",
+    tone: "text-emerald-300",
+  },
+];
+
+export function DailyBriefingSection() {
+  const { openDemoModal } = useDemoModal();
+  const [visibleCount, setVisibleCount] = useState(0);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (visibleCount >= briefingItems.length) return;
+    const timer = setTimeout(() => {
+      setVisibleCount((c) => c + 1);
+    }, 550);
+    return () => clearTimeout(timer);
+  }, [inView, visibleCount]);
+
+  const replayBriefing = () => {
+    setVisibleCount(0);
+    setInView(true);
+  };
+
+  return (
+    <section className="relative border-t border-white/8 bg-[#06060b] py-24 sm:py-32 overflow-hidden">
+      <div
+        className="pointer-events-none absolute left-1/3 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-violet-600/12 blur-[140px]"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          {/* Left Editorial Copy */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-violet-300">
+              <BellRing className="h-3.5 w-3.5" />
+              Owner&apos;s Daily Briefing
+            </div>
+
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:leading-[1.08]">
+              Wake up with your business under control.
+            </h2>
+
+            <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Before stepping into your office or branch, receive one concise, verified summary of every financial priority, stock risk, and approval waiting for your decision.
+            </p>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+              <p className="text-sm font-medium text-white">
+                Your business. Your decisions. Complete visibility.
+              </p>
+              <p className="mt-1.5 text-xs text-zinc-400">
+                Delivered automatically at your preferred morning briefing hour across mobile and desktop.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() => openDemoModal("Owner's Daily Business Briefing")}
+              >
+                Experience the Demo
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button variant="secondary" size="lg" onClick={replayBriefing}>
+                <RotateCcw className="h-4 w-4" />
+                Replay Briefing
+              </Button>
+            </div>
+          </div>
+
+          {/* Right Premium Smartphone Mockup */}
+          <motion.div
+            onViewportEnter={() => setInView(true)}
+            viewport={{ once: true, amount: 0.35 }}
+            className="lg:col-span-6 flex justify-center"
+          >
+            <div className="relative w-full max-w-[380px] rounded-[46px] border-[3px] border-zinc-700/80 bg-[#07070b] p-3 shadow-[0_40px_110px_rgba(0,0,0,0.9)]">
+              {/* Dynamic Island / Speaker Notch */}
+              <div className="mx-auto mb-3 flex h-6 w-28 items-center justify-center rounded-full bg-black border border-white/10">
+                <span className="h-1.5 w-10 rounded-full bg-zinc-800" />
+              </div>
+
+              {/* Screen Surface */}
+              <div className="rounded-[34px] border border-white/8 bg-gradient-to-b from-[#10101a] to-[#08080c] p-4 sm:p-5">
+                {/* Phone Status Row */}
+                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                  <span className="flex items-center gap-1">
+                    <Clock className="h-3 w-3 text-violet-300" />
+                    07:30 AM
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Wifi className="h-3 w-3" />
+                    <span>100%</span>
+                  </div>
+                </div>
+
+                {/* Executive Greeting Header */}
+                <div className="mt-4 border-b border-white/8 pb-3.5">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-violet-300">
+                    GOGO Executive Pulse · Demo
+                  </span>
+                  <h3 className="mt-1 text-lg font-semibold text-white">
+                    Good morning, Director.
+                  </h3>
+                  <p className="text-xs text-zinc-400">
+                    Here is what requires your attention today.
+                  </p>
+                </div>
+
+                {/* Sequential Animated Notifications */}
+                <div className="mt-4 space-y-2.5 min-h-[290px]">
+                  {briefingItems.slice(0, visibleCount).map((item, index) => (
+                    <motion.div
+                      key={item.tag}
+                      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                      className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-md"
+                    >
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className={`font-mono uppercase tracking-wider ${item.tone}`}>
+                          {item.tag}
+                        </span>
+                        <span className="font-mono text-zinc-500">
+                          07:{24 + index} AM
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-snug text-zinc-200">
+                        <span className="font-mono font-semibold text-white">
+                          {item.amount}
+                        </span>{" "}
+                        {item.text}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-2 text-[11px] text-emerald-300">
+                  <span className="flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    All branches synced
+                  </span>
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
