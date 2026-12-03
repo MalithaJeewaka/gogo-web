@@ -51,14 +51,19 @@ export function AssessmentSection() {
     }
   };
 
+  const fieldClass =
+    "w-full rounded-xl border border-zinc-200 bg-[#FAFAFC] px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#8A64D6] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-violet-400";
+
+  const selectClass =
+    "w-full rounded-xl border border-zinc-200 bg-[#FAFAFC] px-3.5 py-2.5 text-sm text-zinc-950 focus:border-[#8A64D6] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#101018] dark:text-white dark:focus:border-violet-400";
+
   return (
     <section
       id="assessment"
-      className="relative border-t border-white/8 bg-[#06060b] py-24 sm:py-32"
+      className="relative border-t border-zinc-200/80 bg-[#FAFAFC] dark:border-white/8 dark:bg-[#06060b] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Left Persuasion Column */}
           <div className="lg:col-span-5 space-y-6">
             <SectionHeader
               eyebrow="Complimentary Business Assessment"
@@ -66,33 +71,33 @@ export function AssessmentSection() {
               description="Discover how modern software, automation and intelligent technology could transform your business."
             />
 
-            <div className="rounded-3xl border border-white/10 bg-[#0a0a12] p-6 space-y-4">
-              <h3 className="text-sm font-semibold text-white">
+            <div className="rounded-3xl border border-zinc-200 bg-white p-6 space-y-4 shadow-sm dark:border-white/10 dark:bg-[#0a0a12]">
+              <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
                 What your complimentary assessment includes:
               </h3>
-              <ul className="space-y-2.5 text-xs text-zinc-300">
+              <ul className="space-y-2.5 text-xs text-zinc-700 dark:text-zinc-300">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <span>
                     Review of your current billing, stock, and financial reporting workflow
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <span>
                     Identification of manual bottlenecks, margin leaks, and automation opportunities
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <span>
                     A tailored live software demonstration aligned to your industry
                   </span>
                 </li>
               </ul>
 
-              <div className="border-t border-white/8 pt-4">
-                <p className="text-xs text-zinc-400">
+              <div className="border-t border-zinc-200 dark:border-white/8 pt-4">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400">
                   Prefer an immediate conversation with our team?
                 </p>
                 <Button variant="secondary" size="md" className="mt-3 w-full" asChild>
@@ -103,7 +108,7 @@ export function AssessmentSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <MessageSquare className="h-4 w-4 text-emerald-400" />
+                    <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     Contact Directly on WhatsApp
                   </a>
                 </Button>
@@ -111,21 +116,20 @@ export function AssessmentSection() {
             </div>
           </div>
 
-          {/* Right Assessment Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-white/12 bg-[#0a0a11] p-6 sm:p-8 shadow-2xl">
+            <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#0a0a11] dark:shadow-2xl">
               {submittedRef ? (
                 <div className="py-10 text-center space-y-4">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
-                  <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+                  <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600 dark:text-emerald-400" />
+                  <span className="inline-block rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 font-mono text-xs text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
                     REF: {submittedRef}
                   </span>
-                  <h3 className="text-2xl font-semibold text-white">
+                  <h3 className="text-2xl font-semibold text-zinc-950 dark:text-white">
                     Assessment Request Confirmed
                   </h3>
-                  <p className="mx-auto max-w-md text-sm text-zinc-300">
-                    Thank you, <span className="text-white font-medium">{formState.fullName}</span>. Our business technology team has received your details for{" "}
-                    <span className="text-violet-300">{formState.companyName}</span> and will reach out promptly.
+                  <p className="mx-auto max-w-md text-sm text-zinc-600 dark:text-zinc-300">
+                    Thank you, <span className="font-medium text-zinc-950 dark:text-white">{formState.fullName}</span>. Our business technology team has received your details for{" "}
+                    <span className="font-medium text-[#8A64D6] dark:text-violet-300">{formState.companyName}</span> and will reach out promptly.
                   </p>
                   <div className="pt-4 flex flex-wrap justify-center gap-3">
                     <Button
@@ -152,17 +156,14 @@ export function AssessmentSection() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {error && (
-                    <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+                    <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
                       {error}
                     </div>
                   )}
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="assess-name"
-                        className="mb-1.5 block text-xs font-medium text-zinc-300"
-                      >
+                      <label htmlFor="assess-name" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                         Full name *
                       </label>
                       <input
@@ -174,14 +175,11 @@ export function AssessmentSection() {
                           setFormState((s) => ({ ...s, fullName: e.target.value }))
                         }
                         placeholder="Dilshan Fernando"
-                        className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                        className={fieldClass}
                       />
                     </div>
                     <div>
-                      <label
-                        htmlFor="assess-company"
-                        className="mb-1.5 block text-xs font-medium text-zinc-300"
-                      >
+                      <label htmlFor="assess-company" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                         Company name *
                       </label>
                       <input
@@ -193,17 +191,14 @@ export function AssessmentSection() {
                           setFormState((s) => ({ ...s, companyName: e.target.value }))
                         }
                         placeholder="Lanka Retail Holdings (Pvt) Ltd"
-                        className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                        className={fieldClass}
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="assess-industry"
-                        className="mb-1.5 block text-xs font-medium text-zinc-300"
-                      >
+                      <label htmlFor="assess-industry" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                         Industry *
                       </label>
                       <select
@@ -212,7 +207,7 @@ export function AssessmentSection() {
                         onChange={(e) =>
                           setFormState((s) => ({ ...s, industry: e.target.value }))
                         }
-                        className="w-full rounded-xl border border-white/10 bg-[#101018] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+                        className={selectClass}
                       >
                         {industriesData.map((ind) => (
                           <option key={ind.slug} value={ind.name}>
@@ -223,10 +218,7 @@ export function AssessmentSection() {
                       </select>
                     </div>
                     <div>
-                      <label
-                        htmlFor="assess-phone"
-                        className="mb-1.5 block text-xs font-medium text-zinc-300"
-                      >
+                      <label htmlFor="assess-phone" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                         Contact number *
                       </label>
                       <input
@@ -241,17 +233,14 @@ export function AssessmentSection() {
                           }))
                         }
                         placeholder="+94 77 123 4567"
-                        className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                        className={fieldClass}
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="assess-email"
-                        className="mb-1.5 block text-xs font-medium text-zinc-300"
-                      >
+                      <label htmlFor="assess-email" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                         Email *
                       </label>
                       <input
@@ -263,14 +252,11 @@ export function AssessmentSection() {
                           setFormState((s) => ({ ...s, email: e.target.value }))
                         }
                         placeholder="name@company.lk"
-                        className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                        className={fieldClass}
                       />
                     </div>
                     <div>
-                      <label
-                        htmlFor="assess-method"
-                        className="mb-1.5 block text-xs font-medium text-zinc-300"
-                      >
+                      <label htmlFor="assess-method" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                         Current software or management method *
                       </label>
                       <select
@@ -282,7 +268,7 @@ export function AssessmentSection() {
                             currentMethod: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-white/10 bg-[#101018] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+                        className={selectClass}
                       >
                         <option value="Spreadsheets & Manual Ledgers">
                           Spreadsheets &amp; Manual Ledgers
@@ -304,10 +290,7 @@ export function AssessmentSection() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="assess-solution"
-                      className="mb-1.5 block text-xs font-medium text-zinc-300"
-                    >
+                    <label htmlFor="assess-solution" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                       Preferred solution *
                     </label>
                     <select
@@ -319,7 +302,7 @@ export function AssessmentSection() {
                           preferredSolution: e.target.value,
                         }))
                       }
-                      className="w-full rounded-xl border border-white/10 bg-[#101018] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+                      className={selectClass}
                     >
                       {productsData.map((p) => (
                         <option key={p.slug} value={p.name}>
@@ -333,10 +316,7 @@ export function AssessmentSection() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="assess-challenge"
-                      className="mb-1.5 block text-xs font-medium text-zinc-300"
-                    >
+                    <label htmlFor="assess-challenge" className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                       Biggest business challenge *
                     </label>
                     <textarea
@@ -351,13 +331,13 @@ export function AssessmentSection() {
                         }))
                       }
                       placeholder="Describe what slows down your team today (e.g., inventory discrepancies across branches, slow reporting, credit control, manual approvals)..."
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                      className={fieldClass}
                     />
                   </div>
 
                   <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                     <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
-                      <ShieldCheck className="h-3.5 w-3.5 text-violet-400" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#8A64D6] dark:text-violet-400" />
                       Processed securely · Strict data confidentiality
                     </span>
                     <Button

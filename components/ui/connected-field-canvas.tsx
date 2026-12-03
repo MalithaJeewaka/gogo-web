@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { useTheme } from "@/components/layout/theme-provider";
 
 interface ConnectedFieldCanvasProps {
   className?: string;
@@ -9,14 +10,15 @@ interface ConnectedFieldCanvasProps {
 }
 
 /**
- * Restrained Three.js ambient particle & data-lattice field.
- * Automatically respects prefers-reduced-motion and cleans up WebGL context cleanly.
+ * Theme-aware Three.js ambient particle & data-lattice field.
+ * Uses subtle violet/amber particles in Cover.webp light mode and luminous violet in dark mode.
  */
 export function ConnectedFieldCanvas({
   className = "",
   variant = "hero",
 }: ConnectedFieldCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -74,11 +76,12 @@ export function ConnectedFieldCanvas({
         new THREE.BufferAttribute(positions, 3)
       );
 
+      const isLight = theme === "light";
       const particleMat = new THREE.PointsMaterial({
-        color: variant === "hero" ? 0xa78bfa : 0x818cf8,
-        size: 0.11,
+        color: isLight ? 0x8a64d6 : variant === "hero" ? 0xa78bfa : 0x818cf8,
+        size: isLight ? 0.13 : 0.11,
         transparent: true,
-        opacity: 0.6,
+        opacity: isLight ? 0.45 : 0.6,
       });
 
       const particles = new THREE.Points(particleGeom, particleMat);
@@ -92,9 +95,9 @@ export function ConnectedFieldCanvas({
         new THREE.BufferAttribute(linePositions, 3)
       );
       const lineMat = new THREE.LineBasicMaterial({
-        color: 0x7c5ce6,
+        color: isLight ? 0x8a64d6 : 0x7c5ce6,
         transparent: true,
-        opacity: 0.14,
+        opacity: isLight ? 0.13 : 0.14,
       });
       const lines = new THREE.LineSegments(lineGeom, lineMat);
       scene.add(lines);
@@ -193,10 +196,9 @@ export function ConnectedFieldCanvas({
         }
       };
     } catch {
-      // Fallback silently if WebGL is disabled in headless/restricted environments
       return undefined;
     }
-  }, [variant]);
+  }, [variant, theme]);
 
   return (
     <div

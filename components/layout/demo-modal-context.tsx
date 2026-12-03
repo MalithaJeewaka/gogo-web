@@ -81,7 +81,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-violet-300">
+            <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-violet-300 bg-violet-50 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-300">
               Private Executive Walkthrough
             </div>
             <DialogTitle className="text-2xl">Book a Free Live Demo</DialogTitle>
@@ -91,15 +91,15 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
           </DialogHeader>
 
           {submitted ? (
-            <div className="mt-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] p-6 text-center">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
-              <h4 className="mt-3 text-lg font-semibold text-white">
+            <div className="mt-4 rounded-2xl border border-emerald-300 bg-emerald-50 p-6 text-center dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]">
+              <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+              <h4 className="mt-3 text-lg font-semibold text-zinc-950 dark:text-white">
                 Demo Request Received
               </h4>
-              <p className="mt-2 text-sm text-zinc-300">
+              <p className="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
                 Thank you, {fullName}. Our solution specialists will reach out to{" "}
-                <span className="text-white font-medium">{phone}</span> shortly to arrange your tailored walkthrough for{" "}
-                <span className="text-violet-300">{interest}</span>.
+                <span className="font-medium text-zinc-950 dark:text-white">{phone}</span> shortly to arrange your tailored walkthrough for{" "}
+                <span className="text-violet-700 dark:text-violet-300">{interest}</span>.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button
@@ -126,14 +126,14 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
           ) : (
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               {error && (
-                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+                <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
                   {error}
                 </div>
               )}
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                     Full Name *
                   </label>
                   <input
@@ -142,11 +142,11 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Kasun Perera"
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                    className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-violet-400"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                     Company Name *
                   </label>
                   <input
@@ -155,14 +155,14 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Ceylon Enterprises (Pvt) Ltd"
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                    className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-violet-400"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                     Contact Number / WhatsApp *
                   </label>
                   <input
@@ -171,11 +171,11 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+94 77 123 4567"
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                    className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-violet-400"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                     Work Email *
                   </label>
                   <input
@@ -184,19 +184,19 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="director@company.lk"
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none"
+                    className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-violet-400"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+                <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Primary Area of Interest
                 </label>
                 <select
                   value={interest}
                   onChange={(e) => setInterest(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-[#101018] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 focus:border-violet-500 focus:outline-none dark:border-white/10 dark:bg-[#101018] dark:text-white dark:focus:border-violet-400"
                 >
                   <option value="Point of Sale & Retail Management">
                     Point of Sale & Retail Management
@@ -219,7 +219,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
 
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-violet-400" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-violet-500 dark:text-violet-400" />
                   Zero obligation · Confidential consultation
                 </span>
                 <div className="flex items-center gap-2.5">

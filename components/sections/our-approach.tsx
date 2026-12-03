@@ -56,7 +56,7 @@ export function OurApproachSection() {
   return (
     <section
       id="our-approach"
-      className="relative border-t border-white/8 bg-[#050507] py-24 sm:py-32"
+      className="relative border-t border-zinc-200/80 bg-white dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -80,8 +80,8 @@ export function OurApproachSection() {
                 className={cn(
                   "group relative flex flex-col justify-between rounded-3xl border p-6 text-left transition-all cursor-pointer",
                   isActive
-                    ? "border-violet-500/45 bg-gradient-to-b from-violet-500/[0.1] to-[#0b0b12] shadow-[0_18px_50px_rgba(139,92,246,0.12)]"
-                    : "border-white/10 bg-[#0a0a10] hover:border-white/25"
+                    ? "border-[#8A64D6] bg-gradient-to-b from-violet-50/80 to-white shadow-[0_18px_45px_rgba(138,100,214,0.12)] dark:border-violet-500/45 dark:bg-gradient-to-b dark:from-violet-500/[0.1] dark:to-[#0b0b12] dark:shadow-[0_18px_50px_rgba(139,92,246,0.12)]"
+                    : "border-zinc-200 bg-[#FAFAFC] hover:border-zinc-300 dark:border-white/10 dark:bg-[#0a0a10] dark:hover:border-white/25"
                 )}
               >
                 <div>
@@ -89,7 +89,9 @@ export function OurApproachSection() {
                     <span
                       className={cn(
                         "font-mono text-xs font-semibold tracking-widest",
-                        isActive ? "text-violet-300" : "text-zinc-500"
+                        isActive
+                          ? "text-[#8A64D6] dark:text-violet-300"
+                          : "text-zinc-500"
                       )}
                     >
                       {step.num} — {step.title.toUpperCase()}
@@ -97,20 +99,23 @@ export function OurApproachSection() {
                     <span
                       className={cn(
                         "h-2 w-2 rounded-full transition-colors",
-                        isActive ? "bg-violet-400" : "bg-zinc-700 group-hover:bg-zinc-500"
+                        isActive
+                          ? "bg-[#8A64D6] dark:bg-violet-400"
+                          : "bg-zinc-300 group-hover:bg-zinc-400 dark:bg-zinc-700 dark:group-hover:bg-zinc-500"
                       )}
                     />
                   </div>
-                  <h3 className="mt-4 text-xl font-semibold text-white">
+                  <h3 className="mt-4 text-xl font-semibold text-zinc-950 dark:text-white">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-white/8 pt-3 font-mono text-[11px] text-zinc-400">
-                  <span className="text-violet-300">Focus:</span> {step.deliverable}
+                <div className="mt-6 border-t border-zinc-200/80 dark:border-white/8 pt-3 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+                  <span className="font-semibold text-[#8A64D6] dark:text-violet-300">Focus:</span>{" "}
+                  {step.deliverable}
                 </div>
               </motion.button>
             );

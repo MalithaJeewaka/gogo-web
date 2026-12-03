@@ -96,17 +96,10 @@ const signatureCapabilities: FeatureItem[] = [
 ];
 
 function FeatureInteractiveStage({ featureId }: { featureId: string }) {
-  // Interactive state for Cash Flow Simulator
   const [collectionDays, setCollectionDays] = useState(21);
   const [restockSpend, setRestockSpend] = useState(450000);
-
-  // Interactive state for Workflow Studio
   const [workflowActive, setWorkflowActive] = useState(true);
-
-  // Interactive state for Approval Center
   const [approvedItems, setApprovedItems] = useState<Record<string, string>>({});
-
-  // Interactive state for Business Replay
   const [replayIndex, setReplayIndex] = useState(2);
 
   if (featureId === "profit") {
@@ -117,31 +110,33 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
     ];
     return (
       <div className="space-y-3">
-        <div className="flex items-center justify-between text-xs text-zinc-400">
+        <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
           <span>True Net Profit Attribution (After Cost, Discounts &amp; Overheads)</span>
           <span className="font-mono text-[10px] text-zinc-500">RULE-COMPUTED</span>
         </div>
         {rows.map((r) => (
           <div
             key={r.label}
-            className="rounded-xl border border-white/8 bg-white/[0.02] p-3.5"
+            className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/8 dark:bg-white/[0.02]"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-medium text-white">{r.label}</span>
+              <span className="font-medium text-zinc-950 dark:text-white">{r.label}</span>
               <span
                 className={cn(
                   "font-mono font-semibold tabular-nums",
-                  r.good ? "text-emerald-300" : "text-amber-300"
+                  r.good
+                    ? "text-emerald-600 dark:text-emerald-300"
+                    : "text-amber-600 dark:text-amber-300"
                 )}
               >
                 {r.net} ({r.pct}%)
               </span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
               <div
                 className={cn(
                   "h-full rounded-full",
-                  r.good ? "bg-emerald-400" : "bg-amber-400"
+                  r.good ? "bg-emerald-500 dark:bg-emerald-400" : "bg-amber-400"
                 )}
                 style={{ width: `${Math.min(100, r.pct * 3.5)}%` }}
               />
@@ -178,15 +173,15 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
         {rules.map((item) => (
           <div
             key={item.rule}
-            className="flex items-start justify-between gap-3 rounded-xl border border-rose-500/20 bg-rose-500/[0.04] p-3.5"
+            className="flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 dark:border-rose-500/20 dark:bg-rose-500/[0.04]"
           >
             <div>
-              <p className="font-mono text-[11px] font-semibold text-rose-300">
+              <p className="font-mono text-[11px] font-semibold text-rose-700 dark:text-rose-300">
                 {item.rule}
               </p>
-              <p className="mt-1 text-xs text-zinc-200">{item.event}</p>
+              <p className="mt-1 text-xs text-zinc-800 dark:text-zinc-200">{item.event}</p>
             </div>
-            <span className="shrink-0 rounded-full border border-rose-500/30 bg-rose-500/15 px-2.5 py-0.5 font-mono text-[10px] text-rose-200">
+            <span className="shrink-0 rounded-full border border-rose-300 bg-rose-100 px-2.5 py-0.5 font-mono text-[10px] font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200">
               {item.severity}
             </span>
           </div>
@@ -199,7 +194,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs text-zinc-300">
+          <span className="font-mono text-xs text-zinc-700 dark:text-zinc-300">
             Visual Rule Pipeline · Zero Code
           </span>
           <button
@@ -208,8 +203,8 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
             className={cn(
               "rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition-colors cursor-pointer",
               workflowActive
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                : "bg-zinc-800 text-zinc-400 border border-white/10"
+                ? "bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30"
+                : "bg-zinc-200 text-zinc-600 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-400 dark:border-white/10"
             )}
           >
             {workflowActive ? "STATUS: ACTIVE" : "STATUS: PAUSED"}
@@ -223,13 +218,13 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
           ].map((node, i) => (
             <div
               key={node.step}
-              className="relative rounded-xl border border-violet-500/25 bg-violet-500/[0.05] p-3.5"
+              className="relative rounded-xl border border-violet-200 bg-violet-50/60 p-3.5 dark:border-violet-500/25 dark:bg-violet-500/[0.05]"
             >
-              <span className="font-mono text-[10px] text-violet-300">
+              <span className="font-mono text-[10px] font-semibold text-[#8A64D6] dark:text-violet-300">
                 0{i + 1} · {node.step}
               </span>
-              <p className="mt-1 text-xs font-semibold text-white">{node.title}</p>
-              <p className="mt-1 text-[11px] text-zinc-400">{node.sub}</p>
+              <p className="mt-1 text-xs font-semibold text-zinc-950 dark:text-white">{node.title}</p>
+              <p className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400">{node.sub}</p>
             </div>
           ))}
         </div>
@@ -244,10 +239,10 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
     return (
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+          <div className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
             <div className="flex justify-between text-xs">
-              <span className="text-zinc-400">Avg. Debtor Collection</span>
-              <span className="font-mono text-white">{collectionDays} days</span>
+              <span className="text-zinc-600 dark:text-zinc-400">Avg. Debtor Collection</span>
+              <span className="font-mono font-medium text-zinc-950 dark:text-white">{collectionDays} days</span>
             </div>
             <Slider
               className="mt-3"
@@ -258,10 +253,10 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
               onValueChange={(v) => setCollectionDays(v[0] ?? 21)}
             />
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+          <div className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
             <div className="flex justify-between text-xs">
-              <span className="text-zinc-400">Planned Inventory Spend</span>
-              <span className="font-mono text-white">{formatLKR(restockSpend)}</span>
+              <span className="text-zinc-600 dark:text-zinc-400">Planned Inventory Spend</span>
+              <span className="font-mono font-medium text-zinc-950 dark:text-white">{formatLKR(restockSpend)}</span>
             </div>
             <Slider
               className="mt-3"
@@ -274,19 +269,19 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-violet-500/25 bg-violet-500/[0.06] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-violet-200 bg-violet-50/70 p-4 dark:border-violet-500/25 dark:bg-violet-500/[0.06]">
           <div>
-            <p className="text-xs text-zinc-400">Projected 30-Day Closing Cash (Demo)</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">Projected 30-Day Closing Cash (Demo)</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-white">
               {formatLKR(projectedBalance)}
             </p>
           </div>
           <span
             className={cn(
-              "rounded-full px-3 py-1 font-mono text-xs",
+              "rounded-full px-3 py-1 font-mono text-xs font-medium",
               projectedBalance > 1200000
-                ? "bg-emerald-500/15 text-emerald-300"
-                : "bg-amber-500/15 text-amber-300"
+                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                : "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
             )}
           >
             {projectedBalance > 1200000 ? "Healthy Liquidity Buffer" : "Tight Working Capital"}
@@ -308,19 +303,19 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
           return (
             <div
               key={item.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.03]"
             >
               <div>
-                <p className="text-xs font-semibold text-white">{item.title}</p>
-                <p className="font-mono text-[11px] text-violet-300">{item.amount}</p>
+                <p className="text-xs font-semibold text-zinc-950 dark:text-white">{item.title}</p>
+                <p className="font-mono text-[11px] font-medium text-[#8A64D6] dark:text-violet-300">{item.amount}</p>
               </div>
               {decision ? (
                 <span
                   className={cn(
-                    "rounded-full px-3 py-1 font-mono text-[11px]",
+                    "rounded-full px-3 py-1 font-mono text-[11px] font-medium",
                     decision === "approved"
-                      ? "bg-emerald-500/15 text-emerald-300"
-                      : "bg-rose-500/15 text-rose-300"
+                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                      : "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
                   )}
                 >
                   {decision === "approved" ? "Approved by Director" : "Rejected"}
@@ -332,7 +327,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
                     onClick={() =>
                       setApprovedItems((p) => ({ ...p, [item.id]: "rejected" }))
                     }
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20 cursor-pointer"
                     aria-label={`Reject ${item.id}`}
                   >
                     <X className="h-3.5 w-3.5" />
@@ -342,7 +337,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
                     onClick={() =>
                       setApprovedItems((p) => ({ ...p, [item.id]: "approved" }))
                     }
-                    className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-black hover:bg-emerald-400 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400 cursor-pointer"
                   >
                     <Check className="h-3.5 w-3.5" />
                     Approve
@@ -368,12 +363,12 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
         {chain.map((step) => (
           <div
             key={step.stage}
-            className="rounded-xl border border-white/10 bg-white/[0.02] p-3"
+            className="rounded-xl border border-zinc-200 bg-white p-3 dark:border-white/10 dark:bg-white/[0.02]"
           >
-            <p className="font-mono text-[11px] font-semibold text-violet-300">
+            <p className="font-mono text-[11px] font-semibold text-[#8A64D6] dark:text-violet-300">
               {step.stage}
             </p>
-            <p className="mt-1 text-xs text-zinc-300">{step.meta}</p>
+            <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">{step.meta}</p>
           </div>
         ))}
       </div>
@@ -382,27 +377,26 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
 
   if (featureId === "inventory") {
     const buckets = [
-      { label: "Expiring < 30 Days", count: "7 Batches", value: "Rs. 64,200", tone: "rose" },
-      { label: "Dead Stock (> 90d No Sale)", count: "14 SKUs", value: "Rs. 142,000", tone: "amber" },
-      { label: "Reorder Required Now", count: "12 SKUs", value: "Cover < 36h", tone: "violet" },
+      { label: "Expiring < 30 Days", count: "7 Batches", value: "Rs. 64,200" },
+      { label: "Dead Stock (> 90d No Sale)", count: "14 SKUs", value: "Rs. 142,000" },
+      { label: "Reorder Required Now", count: "12 SKUs", value: "Cover < 36h" },
     ];
     return (
       <div className="grid gap-3 sm:grid-cols-3">
         {buckets.map((b) => (
           <div
             key={b.label}
-            className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
+            className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]"
           >
-            <p className="text-[11px] text-zinc-400">{b.label}</p>
-            <p className="mt-2 font-mono text-lg font-bold text-white">{b.count}</p>
-            <p className="mt-1 font-mono text-[11px] text-violet-300">{b.value}</p>
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{b.label}</p>
+            <p className="mt-2 font-mono text-lg font-bold text-zinc-950 dark:text-white">{b.count}</p>
+            <p className="mt-1 font-mono text-[11px] font-medium text-[#8A64D6] dark:text-violet-300">{b.value}</p>
           </div>
         ))}
       </div>
     );
   }
 
-  // Business Replay
   const timeline = [
     { time: "10:04 AM", actor: "Cashier 01", action: "Created Invoice #9480 · Rs. 14,500", diff: "Price: Standard Tier" },
     { time: "10:18 AM", actor: "Cashier 01", action: "Edited Item Qty & Applied 5% Promo", diff: "Total: Rs. 13,775" },
@@ -410,9 +404,9 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
   ];
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between text-xs text-zinc-400">
+      <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
         <span>Historical Record Scrubber</span>
-        <span className="font-mono text-violet-300">
+        <span className="font-mono font-medium text-[#8A64D6] dark:text-violet-300">
           EVENT {replayIndex + 1} OF {timeline.length}
         </span>
       </div>
@@ -425,18 +419,18 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
             className={cn(
               "flex-1 rounded-xl border p-2.5 text-left transition-all cursor-pointer",
               replayIndex === idx
-                ? "border-violet-400/60 bg-violet-500/15"
-                : "border-white/8 bg-white/[0.02] opacity-70 hover:opacity-100"
+                ? "border-[#8A64D6] bg-violet-50 dark:border-violet-400/60 dark:bg-violet-500/15"
+                : "border-zinc-200 bg-white opacity-75 hover:opacity-100 dark:border-white/8 dark:bg-white/[0.02] dark:opacity-70"
             )}
           >
-            <p className="font-mono text-[10px] text-violet-300">{ev.time}</p>
-            <p className="mt-0.5 text-[11px] font-medium text-white">{ev.actor}</p>
+            <p className="font-mono text-[10px] font-semibold text-[#8A64D6] dark:text-violet-300">{ev.time}</p>
+            <p className="mt-0.5 text-[11px] font-medium text-zinc-950 dark:text-white">{ev.actor}</p>
           </button>
         ))}
       </div>
-      <div className="rounded-xl border border-white/10 bg-black/50 p-3.5 text-xs">
-        <p className="font-medium text-white">{timeline[replayIndex].action}</p>
-        <p className="mt-1 font-mono text-[11px] text-emerald-300">
+      <div className="rounded-xl border border-zinc-200 bg-white p-3.5 text-xs dark:border-white/10 dark:bg-black/50">
+        <p className="font-medium text-zinc-950 dark:text-white">{timeline[replayIndex].action}</p>
+        <p className="mt-1 font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-300">
           State Snapshot: {timeline[replayIndex].diff}
         </p>
       </div>
@@ -452,7 +446,7 @@ export function SignatureFeaturesSection() {
   return (
     <section
       id="signature-features"
-      className="relative border-t border-white/8 bg-[#050507] py-24 sm:py-32"
+      className="relative border-t border-zinc-200/80 bg-white dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -464,7 +458,6 @@ export function SignatureFeaturesSection() {
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          {/* Left Selector List */}
           <div className="grid gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             {signatureCapabilities.map((item) => {
               const Icon = item.icon;
@@ -477,8 +470,8 @@ export function SignatureFeaturesSection() {
                   className={cn(
                     "group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer",
                     active
-                      ? "border-violet-500/45 bg-violet-500/[0.09] shadow-[0_10px_30px_rgba(139,92,246,0.12)]"
-                      : "border-white/8 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
+                      ? "border-[#8A64D6] bg-violet-50/80 shadow-[0_10px_28px_rgba(138,100,214,0.12)] dark:border-violet-500/45 dark:bg-violet-500/[0.09] dark:shadow-[0_10px_30px_rgba(139,92,246,0.12)]"
+                      : "border-zinc-200 bg-[#FAFAFC] hover:border-zinc-300 hover:bg-white dark:border-white/8 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -486,17 +479,17 @@ export function SignatureFeaturesSection() {
                       className={cn(
                         "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors",
                         active
-                          ? "border-violet-400/50 bg-violet-500/20 text-violet-200"
-                          : "border-white/10 bg-white/[0.04] text-zinc-400 group-hover:text-white"
+                          ? "border-[#8A64D6] bg-[#8A64D6] text-white dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-violet-200"
+                          : "border-zinc-200 bg-white text-zinc-500 group-hover:text-zinc-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:group-hover:text-white"
                       )}
                     >
                       <Icon className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-semibold text-zinc-950 dark:text-white">
                         {item.name}
                       </p>
-                      <p className="truncate text-[11px] text-zinc-400">
+                      <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
                         {item.tag}
                       </p>
                     </div>
@@ -505,8 +498,8 @@ export function SignatureFeaturesSection() {
                     className={cn(
                       "h-4 w-4 shrink-0 transition-transform",
                       active
-                        ? "text-violet-300 translate-x-0.5"
-                        : "text-zinc-600 group-hover:text-zinc-300"
+                        ? "text-[#8A64D6] dark:text-violet-300 translate-x-0.5"
+                        : "text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-700 dark:group-hover:text-zinc-300"
                     )}
                   />
                 </button>
@@ -514,9 +507,8 @@ export function SignatureFeaturesSection() {
             })}
           </div>
 
-          {/* Right Interactive Capability Stage */}
           <div className="lg:col-span-7">
-            <div className="sticky top-28 rounded-3xl border border-white/12 bg-[#0a0a11] p-6 sm:p-8 shadow-2xl">
+            <div className="sticky top-28 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#0a0a11] dark:shadow-2xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeFeature.id}
@@ -525,26 +517,26 @@ export function SignatureFeaturesSection() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 dark:border-white/8 pb-5">
                     <div>
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-violet-300">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#8A64D6] dark:text-violet-300">
                         {activeFeature.tag}
                       </span>
-                      <h3 className="mt-1 text-2xl font-semibold tracking-tight text-white">
+                      <h3 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">
                         {activeFeature.name}
                       </h3>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] text-zinc-400">
-                      <AlertTriangle className="h-3 w-3 text-violet-300" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[10px] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400">
+                      <AlertTriangle className="h-3 w-3 text-[#8A64D6] dark:text-violet-300" />
                       INTERACTIVE DEMO
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+                  <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                     {activeFeature.description}
                   </p>
 
-                  <div className="mt-6 rounded-2xl border border-white/8 bg-[#06060a] p-4 sm:p-5">
+                  <div className="mt-6 rounded-2xl border border-zinc-200 bg-[#FAFAFC] p-4 sm:p-5 dark:border-white/8 dark:bg-[#06060a]">
                     <FeatureInteractiveStage featureId={activeFeature.id} />
                   </div>
                 </motion.div>

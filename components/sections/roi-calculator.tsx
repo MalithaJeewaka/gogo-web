@@ -11,7 +11,6 @@ import { formatLKR } from "@/lib/utils";
 export function RoiCalculatorSection() {
   const { openDemoModal } = useDemoModal();
 
-  // 7 transparent user inputs
   const [monthlyRevenue, setMonthlyRevenue] = useState(4500000);
   const [employees, setEmployees] = useState(14);
   const [weeklyAdminHoursPerEmployee, setWeeklyAdminHoursPerEmployee] = useState(6);
@@ -20,7 +19,6 @@ export function RoiCalculatorSection() {
   const [implementationCost, setImplementationCost] = useState(350000);
   const [monthlySubscriptionCost, setMonthlySubscriptionCost] = useState(38000);
 
-  // Transparent calculation model (assumes conservative 65% recovery of repetitive admin hours via automation)
   const adminAutomationEfficiency = 0.65;
 
   const metrics = useMemo(() => {
@@ -32,13 +30,10 @@ export function RoiCalculatorSection() {
     const safeImplCost = Math.max(0, implementationCost);
     const safeSubCost = Math.max(0, monthlySubscriptionCost);
 
-    // 4.33 weeks/month
     const totalMonthlyAdminHours = safeEmployees * safeWeeklyHours * 4.33;
     const estimatedTimeRecoveredHours =
       totalMonthlyAdminHours * adminAutomationEfficiency;
     const monthlyLabourSavings = estimatedTimeRecoveredHours * safeHourlyCost;
-
-    // Avoidable losses (leakage, stock discrepancies, unbilled items, pricing errors)
     const monthlyLossReduction = safeRevenue * (safeLossPct / 100);
 
     const grossMonthlyBenefit = monthlyLabourSavings + monthlyLossReduction;
@@ -68,10 +63,13 @@ export function RoiCalculatorSection() {
     monthlySubscriptionCost,
   ]);
 
+  const inputClass =
+    "mt-1.5 w-full rounded-xl border border-zinc-200 bg-[#FAFAFC] px-3.5 py-2.5 font-mono text-sm text-zinc-950 focus:border-[#8A64D6] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:focus:border-violet-400";
+
   return (
     <section
       id="roi-calculator"
-      className="relative border-t border-white/8 bg-[#06060a] py-24 sm:py-32"
+      className="relative border-t border-zinc-200/80 bg-[#FAFAFC] dark:border-white/8 dark:bg-[#06060a] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -86,21 +84,17 @@ export function RoiCalculatorSection() {
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          {/* Inputs Panel */}
-          <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0a0a12] p-6 sm:p-8">
-            <div className="flex items-center gap-2 border-b border-white/8 pb-4">
-              <Calculator className="h-4 w-4 text-violet-300" />
-              <h3 className="text-sm font-semibold text-white">
+          <div className="lg:col-span-7 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm dark:border-white/10 dark:bg-[#0a0a12]">
+            <div className="flex items-center gap-2 border-b border-zinc-200/80 dark:border-white/8 pb-4">
+              <Calculator className="h-4 w-4 text-[#8A64D6] dark:text-violet-300" />
+              <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
                 Operational Input Parameters
               </h3>
             </div>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="roi-rev"
-                  className="block text-xs font-medium text-zinc-300"
-                >
+                <label htmlFor="roi-rev" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Monthly Business Revenue (Rs.)
                 </label>
                 <input
@@ -110,15 +104,12 @@ export function RoiCalculatorSection() {
                   step={100000}
                   value={monthlyRevenue}
                   onChange={(e) => setMonthlyRevenue(Number(e.target.value) || 0)}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="roi-emp"
-                  className="block text-xs font-medium text-zinc-300"
-                >
+                <label htmlFor="roi-emp" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Number of Employees
                 </label>
                 <input
@@ -127,15 +118,12 @@ export function RoiCalculatorSection() {
                   min={1}
                   value={employees}
                   onChange={(e) => setEmployees(Math.max(1, Number(e.target.value) || 1))}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="roi-hrs"
-                  className="block text-xs font-medium text-zinc-300"
-                >
+                <label htmlFor="roi-hrs" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Repetitive Admin Hours / Employee / Week
                 </label>
                 <input
@@ -147,15 +135,12 @@ export function RoiCalculatorSection() {
                   onChange={(e) =>
                     setWeeklyAdminHoursPerEmployee(Number(e.target.value) || 0)
                   }
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="roi-cost"
-                  className="block text-xs font-medium text-zinc-300"
-                >
+                <label htmlFor="roi-cost" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Average Hourly Labour Cost (Rs.)
                 </label>
                 <input
@@ -165,15 +150,12 @@ export function RoiCalculatorSection() {
                   step={50}
                   value={hourlyLabourCost}
                   onChange={(e) => setHourlyLabourCost(Number(e.target.value) || 0)}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="roi-loss"
-                  className="block text-xs font-medium text-zinc-300"
-                >
+                <label htmlFor="roi-loss" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Estimated Avoidable Operational Losses (%)
                 </label>
                 <input
@@ -184,15 +166,12 @@ export function RoiCalculatorSection() {
                   step={0.1}
                   value={avoidableLossPct}
                   onChange={(e) => setAvoidableLossPct(Number(e.target.value) || 0)}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="roi-impl"
-                  className="block text-xs font-medium text-zinc-300"
-                >
+                <label htmlFor="roi-impl" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Estimated Software Implementation Cost (Rs.)
                 </label>
                 <input
@@ -202,15 +181,12 @@ export function RoiCalculatorSection() {
                   step={25000}
                   value={implementationCost}
                   onChange={(e) => setImplementationCost(Number(e.target.value) || 0)}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="roi-sub"
-                  className="block text-xs font-medium text-zinc-300"
-                >
+                <label htmlFor="roi-sub" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Estimated Monthly Software Subscription Cost (Rs.)
                 </label>
                 <input
@@ -222,32 +198,31 @@ export function RoiCalculatorSection() {
                   onChange={(e) =>
                     setMonthlySubscriptionCost(Number(e.target.value) || 0)
                   }
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                  className={inputClass}
                 />
               </div>
             </div>
 
-            {/* Transparent Calculation Breakdown */}
-            <div className="mt-6 rounded-2xl border border-white/8 bg-black/45 p-4 text-[11px] text-zinc-400 space-y-1.5">
-              <p className="flex items-center gap-1.5 font-semibold text-zinc-200">
-                <Info className="h-3.5 w-3.5 text-violet-400" />
+            <div className="mt-6 rounded-2xl border border-zinc-200 bg-[#FAFAFC] p-4 text-[11px] text-zinc-600 dark:border-white/8 dark:bg-black/45 dark:text-zinc-400 space-y-1.5">
+              <p className="flex items-center gap-1.5 font-semibold text-zinc-900 dark:text-zinc-200">
+                <Info className="h-3.5 w-3.5 text-[#8A64D6] dark:text-violet-400" />
                 Transparent Mathematical Formula
               </p>
               <p className="font-mono">
                 1. Time Recovered = Employees × Weekly Admin Hrs × 4.33 wks × 65% automation efficiency ={" "}
-                <span className="text-white">
+                <span className="font-semibold text-zinc-950 dark:text-white">
                   {Math.round(metrics.estimatedTimeRecoveredHours)} hrs/mo
                 </span>
               </p>
               <p className="font-mono">
                 2. Labour Value = Time Recovered × Hourly Cost ={" "}
-                <span className="text-white">
+                <span className="font-semibold text-zinc-950 dark:text-white">
                   {formatLKR(metrics.monthlyLabourSavings)}/mo
                 </span>
               </p>
               <p className="font-mono">
                 3. Loss Reduction = Monthly Revenue × {avoidableLossPct}% ={" "}
-                <span className="text-white">
+                <span className="font-semibold text-zinc-950 dark:text-white">
                   {formatLKR(metrics.monthlyLossReduction)}/mo
                 </span>
               </p>
@@ -257,65 +232,64 @@ export function RoiCalculatorSection() {
             </div>
           </div>
 
-          {/* Outputs Panel */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-violet-500/35 bg-gradient-to-b from-violet-950/25 via-[#0b0b12] to-[#08080c] p-6 sm:p-8">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-violet-300 bg-gradient-to-b from-violet-50/80 via-white to-amber-50/40 p-6 sm:p-8 shadow-sm dark:border-violet-500/35 dark:from-violet-950/25 dark:via-[#0b0b12] dark:to-[#08080c]">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-widest text-violet-300">
+                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#8A64D6] dark:text-violet-300">
                   Projected Value Summary
                 </span>
-                <span className="font-mono text-[10px] text-amber-300">
+                <span className="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                   ESTIMATE
                 </span>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-black/40 p-5">
-                <div className="flex items-center justify-between text-xs text-zinc-400">
+              <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-white/10 dark:bg-black/40">
+                <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
                   <span>Potential Monthly Operational Savings (Net)</span>
-                  <Wallet className="h-4 w-4 text-emerald-400" />
+                  <Wallet className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <p
                   className={`mt-2 font-mono text-3xl font-bold tabular-nums ${
                     metrics.netMonthlySavings >= 0
-                      ? "text-white"
-                      : "text-rose-300"
+                      ? "text-zinc-950 dark:text-white"
+                      : "text-rose-600 dark:text-rose-300"
                   }`}
                 >
                   {formatLKR(metrics.netMonthlySavings)}
                 </p>
-                <p className="mt-1 text-[11px] text-zinc-400">
+                <p className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400">
                   Gross operational benefit {formatLKR(metrics.grossMonthlyBenefit)} less subscription
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-black/40 p-5">
-                <div className="flex items-center justify-between text-xs text-zinc-400">
+              <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-white/10 dark:bg-black/40">
+                <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
                   <span>Potential Annual Savings (Net)</span>
-                  <TrendingUp className="h-4 w-4 text-violet-400" />
+                  <TrendingUp className="h-4 w-4 text-[#8A64D6] dark:text-violet-400" />
                 </div>
-                <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-violet-200">
+                <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#8A64D6] dark:text-violet-200">
                   {formatLKR(metrics.netAnnualSavings)}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-white/10 dark:bg-black/40">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-600 dark:text-zinc-400">
                     <span>Time Recovered</span>
-                    <Clock className="h-3.5 w-3.5 text-indigo-400" />
+                    <Clock className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                   </div>
-                  <p className="mt-2 font-mono text-xl font-bold tabular-nums text-white">
+                  <p className="mt-2 font-mono text-xl font-bold tabular-nums text-zinc-950 dark:text-white">
                     {Math.round(metrics.estimatedTimeRecoveredHours)} hrs
                   </p>
                   <p className="text-[10px] text-zinc-500">per month</p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-white/10 dark:bg-black/40">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-600 dark:text-zinc-400">
                     <span>Payback Period</span>
-                    <Calculator className="h-3.5 w-3.5 text-emerald-400" />
+                    <Calculator className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   </div>
-                  <p className="mt-2 font-mono text-xl font-bold tabular-nums text-white">
+                  <p className="mt-2 font-mono text-xl font-bold tabular-nums text-zinc-950 dark:text-white">
                     {metrics.paybackMonths !== null
                       ? `${metrics.paybackMonths.toFixed(1)} mo`
                       : "N/A"}
@@ -327,8 +301,8 @@ export function RoiCalculatorSection() {
               </div>
             </div>
 
-            <div className="mt-6 space-y-4 border-t border-white/10 pt-5">
-              <p className="text-[11px] leading-relaxed text-zinc-400">
+            <div className="mt-6 space-y-4 border-t border-zinc-200 dark:border-white/10 pt-5">
+              <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Disclaimer: All figures calculated above are illustrative planning estimates based strictly on your inputs and a 65% administrative automation assumption. Actual operational savings vary by industry, team adoption, and implementation scope.
               </p>
               <Button

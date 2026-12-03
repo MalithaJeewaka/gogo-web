@@ -91,7 +91,7 @@ const differentiators = [
 
 export function WhyChooseUsSection() {
   return (
-    <section className="relative border-t border-white/8 bg-[#050507] py-24 sm:py-32">
+    <section className="relative border-t border-zinc-200/80 bg-white dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Why GOGO Digital Labs"
@@ -109,15 +109,15 @@ export function WhyChooseUsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.4, delay: idx * 0.03 }}
-                className={`rounded-3xl border border-white/10 bg-[#0a0a10] p-6 transition-colors hover:border-violet-500/35 hover:bg-[#0e0e16] ${item.span}`}
+                className={`rounded-3xl border border-zinc-200 bg-[#FAFAFC] p-6 transition-colors hover:border-violet-400 hover:bg-white dark:border-white/10 dark:bg-[#0a0a10] dark:hover:border-violet-500/35 dark:hover:bg-[#0e0e16] ${item.span}`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-violet-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-[#8A64D6] dark:border-white/10 dark:bg-white/[0.04] dark:text-violet-300">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-5 text-base font-semibold text-white">
+                <h3 className="mt-5 text-base font-semibold text-zinc-950 dark:text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                   {item.description}
                 </p>
               </motion.div>
