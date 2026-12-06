@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
+import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { useTheme } from "@/components/layout/theme-provider";
 import {
   biDemoDatasets,
@@ -40,6 +41,11 @@ const modes: Array<{ key: DemoModeKey; label: string }> = [
   { key: "hospitality", label: "Hospitality" },
   { key: "construction", label: "Construction" },
 ];
+
+function parseCurrencyNumber(formatted: string): number {
+  const digits = formatted.replace(/[^\d]/g, "");
+  return Number(digits) || 0;
+}
 
 export function BiCommandCenter() {
   const { theme } = useTheme();
@@ -77,7 +83,7 @@ export function BiCommandCenter() {
           <SectionHeader
             eyebrow="Interactive Business Intelligence"
             title="What if you could see everything happening in your business?"
-            description="Explore a live demonstration command centre across four industries. Switch operational modes or click action items to inspect real-time control."
+            description="Switch industries to watch live demonstration telemetry update across revenue, profit, stock, and action queues."
           />
           <div className="flex flex-col items-start gap-2 lg:items-end">
             <Badge variant="amber">
@@ -106,10 +112,10 @@ export function BiCommandCenter() {
 
         {/* Command Center Shell */}
         <motion.div
-          key={activeMode}
-          initial={{ opacity: 0.5, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
           className="mt-10 rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 lg:p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#09090f]/95 dark:shadow-[0_32px_100px_rgba(0,0,0,0.8)]"
         >
           {/* Header Strip */}
@@ -128,7 +134,7 @@ export function BiCommandCenter() {
             </span>
           </div>
 
-          {/* 4 Primary Financial KPIs */}
+          {/* 4 Primary Financial KPIs with Smooth Rolling Counters */}
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-zinc-200 bg-[#FAFAFC] p-4 dark:border-white/10 dark:bg-white/[0.03]">
               <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
@@ -136,7 +142,10 @@ export function BiCommandCenter() {
                 <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-white">
-                {dataset.kpis.revenue}
+                <AnimatedCounter
+                  value={parseCurrencyNumber(dataset.kpis.revenue)}
+                  prefix="Rs. "
+                />
               </p>
               <p className="mt-1 text-[11px] text-emerald-600 dark:text-emerald-400">
                 {dataset.kpis.revenueDelta}
@@ -149,7 +158,10 @@ export function BiCommandCenter() {
                 <Activity className="h-4 w-4 text-[#8A64D6] dark:text-violet-400" />
               </div>
               <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-white">
-                {dataset.kpis.grossProfit}
+                <AnimatedCounter
+                  value={parseCurrencyNumber(dataset.kpis.grossProfit)}
+                  prefix="Rs. "
+                />
               </p>
               <p className="mt-1 text-[11px] font-medium text-[#8A64D6] dark:text-violet-300">
                 {dataset.kpis.marginPct}
@@ -162,7 +174,10 @@ export function BiCommandCenter() {
                 <Wallet className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               </div>
               <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-white">
-                {dataset.kpis.cashCollected}
+                <AnimatedCounter
+                  value={parseCurrencyNumber(dataset.kpis.cashCollected)}
+                  prefix="Rs. "
+                />
               </p>
               <p className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400">
                 {dataset.kpis.cashRatio}
@@ -175,7 +190,10 @@ export function BiCommandCenter() {
                 <Clock className="h-4 w-4 text-amber-600 dark:text-amber-400" />
               </div>
               <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-white">
-                {dataset.kpis.outstanding}
+                <AnimatedCounter
+                  value={parseCurrencyNumber(dataset.kpis.outstanding)}
+                  prefix="Rs. "
+                />
               </p>
               <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
                 {dataset.kpis.overdueCount}
@@ -191,10 +209,10 @@ export function BiCommandCenter() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
-                      Intraday Sales &amp; Gross Profit Performance
+                      Sales &amp; Gross Profit Performance
                     </h3>
                     <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                      Synchronised revenue vs margin curve (Demo LKR)
+                      Demo curve in LKR
                     </p>
                   </div>
                   <div className="flex items-center gap-3 text-[11px]">
@@ -204,7 +222,7 @@ export function BiCommandCenter() {
                     </span>
                     <span className="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
                       <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                      Gross Profit
+                      Profit
                     </span>
                   </div>
                 </div>
@@ -278,7 +296,6 @@ export function BiCommandCenter() {
                 </div>
               </div>
 
-              {/* Inventory Health + Branch Performance */}
               <div className="grid gap-4 sm:grid-cols-12">
                 <div className="sm:col-span-5 rounded-2xl border border-zinc-200 bg-[#FAFAFC] p-4 dark:border-white/10 dark:bg-white/[0.02]">
                   <div className="flex items-center justify-between">
@@ -289,9 +306,12 @@ export function BiCommandCenter() {
                   </div>
                   <div className="mt-4 flex items-baseline gap-2">
                     <span className="font-mono text-3xl font-bold text-zinc-950 dark:text-white tabular-nums">
-                      {dataset.inventoryHealth.healthyPct}%
+                      <AnimatedCounter
+                        value={dataset.inventoryHealth.healthyPct}
+                        suffix="%"
+                      />
                     </span>
-                    <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Optimal Cover</span>
+                    <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Optimal</span>
                   </div>
                   <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
                     <div
@@ -307,13 +327,7 @@ export function BiCommandCenter() {
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Overstock Ratio</span>
-                      <span className="font-mono font-medium text-amber-600 dark:text-amber-300">
-                        {dataset.inventoryHealth.overstockPct}%
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Slow / Dead Stock</span>
+                      <span>Dead Stock</span>
                       <span className="font-mono font-medium text-zinc-900 dark:text-zinc-200">
                         {dataset.inventoryHealth.deadStockValue}
                       </span>
@@ -324,11 +338,11 @@ export function BiCommandCenter() {
                 <div className="sm:col-span-7 rounded-2xl border border-zinc-200 bg-[#FAFAFC] p-4 dark:border-white/10 dark:bg-white/[0.02]">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-zinc-950 dark:text-white">
-                      Branch / Unit Performance
+                      Branch Performance
                     </span>
                     <Layers className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
                   </div>
-                  <div className="mt-3 space-y-2.5">
+                  <div className="mt-3 space-y-2">
                     {dataset.branches.map((branch) => (
                       <div
                         key={branch.name}
@@ -339,7 +353,7 @@ export function BiCommandCenter() {
                             {branch.name}
                           </p>
                           <p className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                            Margin {branch.margin} · Fill {branch.fulfillment}%
+                            Margin {branch.margin}
                           </p>
                         </div>
                         <div className="text-right shrink-0">
@@ -377,7 +391,7 @@ export function BiCommandCenter() {
                     </h3>
                   </div>
                   <span className="font-mono text-[10px] font-semibold text-[#8A64D6] dark:text-violet-300">
-                    CLICK TO INSPECT
+                    TAP TO ACT
                   </span>
                 </div>
 
@@ -433,24 +447,21 @@ export function BiCommandCenter() {
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8A64D6] dark:text-violet-300">
-                          Recommended System Action
+                          System Recommendation
                         </span>
                         <span className="font-mono text-[10px] font-medium text-emerald-600 dark:text-emerald-300">
                           {selectedAction.impactValue}
                         </span>
                       </div>
                       <p className="mt-1.5 leading-relaxed text-zinc-600 dark:text-zinc-300">
-                        {selectedAction.detail}
+                        {selectedAction.recommendedAction}
                       </p>
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 dark:border-white/8 pt-2.5">
-                        <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                          {selectedAction.recommendedAction}
-                        </span>
+                      <div className="mt-3 flex justify-end">
                         <button
                           type="button"
                           onClick={() => handleResolveAction(selectedAction.id)}
                           disabled={resolvedIds[`${activeMode}:${selectedAction.id}`]}
-                          className="rounded-full bg-[#0B0B10] px-3 py-1 text-[11px] font-semibold text-white transition-opacity hover:opacity-90 disabled:bg-emerald-100 disabled:text-emerald-700 dark:bg-white dark:text-[#050507] dark:disabled:bg-emerald-500/20 dark:disabled:text-emerald-300 cursor-pointer"
+                          className="rounded-full bg-[#0B0B10] px-3.5 py-1.5 text-[11px] font-semibold text-white transition-opacity hover:opacity-90 disabled:bg-emerald-100 disabled:text-emerald-700 dark:bg-white dark:text-[#050507] dark:disabled:bg-emerald-500/20 dark:disabled:text-emerald-300 cursor-pointer"
                         >
                           {resolvedIds[`${activeMode}:${selectedAction.id}`]
                             ? "Action Queued ✓"
@@ -468,7 +479,7 @@ export function BiCommandCenter() {
                     Recent Transactions
                   </h3>
                   <span className="font-mono text-[10px] text-zinc-500">
-                    LIVE AUDIT STREAM
+                    LIVE STREAM
                   </span>
                 </div>
                 <div className="mt-3 space-y-2">
@@ -486,26 +497,11 @@ export function BiCommandCenter() {
                             {tx.entity}
                           </span>
                         </div>
-                        <p className="text-[10px] text-zinc-500">
-                          {tx.time} · {tx.type}
-                        </p>
                       </div>
                       <div className="text-right shrink-0">
                         <p className="font-mono font-semibold text-zinc-950 dark:text-white tabular-nums">
                           {tx.amount}
                         </p>
-                        <span
-                          className={cn(
-                            "text-[10px] font-medium",
-                            tx.status === "Settled"
-                              ? "text-emerald-600 dark:text-emerald-400"
-                              : tx.status === "Pending"
-                                ? "text-amber-600 dark:text-amber-300"
-                                : "text-rose-600 dark:text-rose-300"
-                          )}
-                        >
-                          {tx.status}
-                        </span>
                       </div>
                     </div>
                   ))}

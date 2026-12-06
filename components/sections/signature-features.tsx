@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
-  ArrowRight,
   Check,
   GitBranch,
   History,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Slider } from "@/components/ui/slider";
+import { TiltCard3D } from "@/components/ui/tilt-card-3d";
 import { cn, formatLKR } from "@/lib/utils";
 
 interface FeatureItem {
@@ -34,15 +34,15 @@ const signatureCapabilities: FeatureItem[] = [
     name: "Profit Intelligence",
     description:
       "Discover which products, customers and branches actually generate profit.",
-    tag: "Margin Ledger Engine",
+    tag: "Margin Engine",
     icon: TrendingUp,
   },
   {
     id: "loss",
     name: "Loss Prevention",
     description:
-      "Identify unmatched transactions, duplicate payments, stock discrepancies and unauthorised discounts using configurable business rules.",
-    tag: "Rule-Based Audit",
+      "Identify unmatched transactions, duplicate payments, stock discrepancies and unauthorised discounts using configurable rules.",
+    tag: "Rule Audit",
     icon: ShieldAlert,
   },
   {
@@ -50,7 +50,7 @@ const signatureCapabilities: FeatureItem[] = [
     name: "Workflow Studio",
     description:
       "Create automated business workflows without writing code.",
-    tag: "No-Code Rules",
+    tag: "No-Code",
     icon: GitBranch,
   },
   {
@@ -58,7 +58,7 @@ const signatureCapabilities: FeatureItem[] = [
     name: "Cash Flow Simulator",
     description:
       "Understand future cash requirements through interactive financial scenarios.",
-    tag: "Scenario Modelling",
+    tag: "Forecasting",
     icon: SlidersHorizontal,
   },
   {
@@ -66,7 +66,7 @@ const signatureCapabilities: FeatureItem[] = [
     name: "Digital Approval Center",
     description:
       "Review and approve business decisions directly from a smartphone.",
-    tag: "Mobile Governance",
+    tag: "Mobile Sign-Off",
     icon: Smartphone,
   },
   {
@@ -74,7 +74,7 @@ const signatureCapabilities: FeatureItem[] = [
     name: "Transaction Traceability",
     description:
       "Follow every transaction from its creation to final settlement.",
-    tag: "Immutable Trail",
+    tag: "Audit Trail",
     icon: Layers,
   },
   {
@@ -82,7 +82,7 @@ const signatureCapabilities: FeatureItem[] = [
     name: "Inventory Health",
     description:
       "Identify dead stock, slow-moving products, expiring inventory and replenishment requirements.",
-    tag: "Stock Diagnostics",
+    tag: "Stock Health",
     icon: PackageSearch,
   },
   {
@@ -90,7 +90,7 @@ const signatureCapabilities: FeatureItem[] = [
     name: "Business Replay",
     description:
       "Review historical business records and investigate operational changes.",
-    tag: "Time-Travel Audit",
+    tag: "Time Replay",
     icon: History,
   },
 ];
@@ -104,16 +104,12 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
 
   if (featureId === "profit") {
     const rows = [
-      { label: "Colombo 03 Flagship · Beverage & Gourmet", rev: "Rs. 1,420,000", net: "Rs. 348,000", pct: 24.5, good: true },
-      { label: "Wholesale Client · Metro Traders", rev: "Rs. 980,000", net: "Rs. 166,600", pct: 17.0, good: true },
-      { label: "Promotional Electronics Bundle", rev: "Rs. 610,000", net: "Rs. 18,300", pct: 3.0, good: false },
+      { label: "Colombo 03 · Beverage & Gourmet", rev: "Rs. 1,420,000", net: "Rs. 348,000", pct: 24.5, good: true },
+      { label: "Wholesale · Metro Traders", rev: "Rs. 980,000", net: "Rs. 166,600", pct: 17.0, good: true },
+      { label: "Promo Electronics Bundle", rev: "Rs. 610,000", net: "Rs. 18,300", pct: 3.0, good: false },
     ];
     return (
       <div className="space-y-3">
-        <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
-          <span>True Net Profit Attribution (After Cost, Discounts &amp; Overheads)</span>
-          <span className="font-mono text-[10px] text-zinc-500">RULE-COMPUTED</span>
-        </div>
         {rows.map((r) => (
           <div
             key={r.label}
@@ -141,9 +137,6 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
                 style={{ width: `${Math.min(100, r.pct * 3.5)}%` }}
               />
             </div>
-            <p className="mt-1.5 font-mono text-[10px] text-zinc-500">
-              Gross Turnover: {r.rev}
-            </p>
           </div>
         ))}
       </div>
@@ -153,18 +146,18 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
   if (featureId === "loss") {
     const rules = [
       {
-        rule: "RULE-01 · Discount Threshold > 8%",
-        event: "Invoice #9488 at Counter 03 applied 12.5% without supervisor PIN",
+        rule: "RULE-01 · Discount > 8%",
+        event: "Invoice #9488 applied 12.5% without supervisor PIN",
         severity: "Blocked",
       },
       {
-        rule: "RULE-04 · Duplicate Supplier Bill Check",
-        event: "Ref #SUP-7741 matches paid voucher from 14 Nov (Rs. 84,500)",
+        rule: "RULE-04 · Duplicate Supplier Bill",
+        event: "Ref #SUP-7741 matches paid voucher (Rs. 84,500)",
         severity: "Flagged",
       },
       {
-        rule: "RULE-09 · Stock Variance > 2 Units",
-        event: "Warehouse transfer #TRF-411 short 4 units on GRN scan",
+        rule: "RULE-09 · Stock Variance",
+        event: "Transfer #TRF-411 short 4 units on GRN scan",
         severity: "Escalated",
       },
     ];
@@ -195,7 +188,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs text-zinc-700 dark:text-zinc-300">
-            Visual Rule Pipeline · Zero Code
+            Visual Rule Pipeline
           </span>
           <button
             type="button"
@@ -207,18 +200,18 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
                 : "bg-zinc-200 text-zinc-600 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-400 dark:border-white/10"
             )}
           >
-            {workflowActive ? "STATUS: ACTIVE" : "STATUS: PAUSED"}
+            {workflowActive ? "ACTIVE" : "PAUSED"}
           </button>
         </div>
         <div className="grid gap-2.5 sm:grid-cols-3">
           {[
-            { step: "TRIGGER", title: "Stock < Minimum", sub: "Any branch SKU drops below 7-day buffer" },
-            { step: "CONDITION", title: "Supplier Lead > 3d", sub: "Verify open POs don't already exist" },
-            { step: "ACTION", title: "Draft PO + Notify", sub: "Route to Director Approval Center" },
+            { step: "TRIGGER", title: "Stock < Minimum", sub: "SKU drops below 7d buffer" },
+            { step: "CONDITION", title: "Lead > 3 Days", sub: "No open PO exists" },
+            { step: "ACTION", title: "Draft PO + Alert", sub: "Send to Approval Center" },
           ].map((node, i) => (
             <div
               key={node.step}
-              className="relative rounded-xl border border-violet-200 bg-violet-50/60 p-3.5 dark:border-violet-500/25 dark:bg-violet-500/[0.05]"
+              className="rounded-xl border border-violet-200 bg-violet-50/60 p-3.5 dark:border-violet-500/25 dark:bg-violet-500/[0.05]"
             >
               <span className="font-mono text-[10px] font-semibold text-[#8A64D6] dark:text-violet-300">
                 0{i + 1} · {node.step}
@@ -241,7 +234,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
             <div className="flex justify-between text-xs">
-              <span className="text-zinc-600 dark:text-zinc-400">Avg. Debtor Collection</span>
+              <span className="text-zinc-600 dark:text-zinc-400">Debtor Collection</span>
               <span className="font-mono font-medium text-zinc-950 dark:text-white">{collectionDays} days</span>
             </div>
             <Slider
@@ -255,7 +248,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
           </div>
           <div className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
             <div className="flex justify-between text-xs">
-              <span className="text-zinc-600 dark:text-zinc-400">Planned Inventory Spend</span>
+              <span className="text-zinc-600 dark:text-zinc-400">Inventory Spend</span>
               <span className="font-mono font-medium text-zinc-950 dark:text-white">{formatLKR(restockSpend)}</span>
             </div>
             <Slider
@@ -284,7 +277,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
                 : "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
             )}
           >
-            {projectedBalance > 1200000 ? "Healthy Liquidity Buffer" : "Tight Working Capital"}
+            {projectedBalance > 1200000 ? "Healthy Liquidity" : "Tight Capital"}
           </span>
         </div>
       </div>
@@ -318,7 +311,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
                       : "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
                   )}
                 >
-                  {decision === "approved" ? "Approved by Director" : "Rejected"}
+                  {decision === "approved" ? "Approved" : "Rejected"}
                 </span>
               ) : (
                 <div className="flex items-center gap-2">
@@ -353,10 +346,10 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
 
   if (featureId === "traceability") {
     const chain = [
-      { stage: "01 · Order Created", meta: "ORD-8820 · 09:14 AM · Rep #04" },
-      { stage: "02 · Credit Check Passed", meta: "Limit Rs. 500k · Current Bal Rs. 110k" },
-      { stage: "03 · Warehouse Dispatched", meta: "Batch #B-402 · Van 02 Loaded" },
-      { stage: "04 · Invoice & Settlement", meta: "INV-9482 · Cheque #4412 Cleared" },
+      { stage: "01 · Order Created", meta: "ORD-8820 · 09:14 AM" },
+      { stage: "02 · Credit Passed", meta: "Limit Rs. 500k" },
+      { stage: "03 · Dispatched", meta: "Batch #B-402 · Van 02" },
+      { stage: "04 · Settled", meta: "INV-9482 · Cleared" },
     ];
     return (
       <div className="grid gap-2 sm:grid-cols-2">
@@ -377,9 +370,9 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
 
   if (featureId === "inventory") {
     const buckets = [
-      { label: "Expiring < 30 Days", count: "7 Batches", value: "Rs. 64,200" },
-      { label: "Dead Stock (> 90d No Sale)", count: "14 SKUs", value: "Rs. 142,000" },
-      { label: "Reorder Required Now", count: "12 SKUs", value: "Cover < 36h" },
+      { label: "Expiring < 30d", count: "7 Batches", value: "Rs. 64,200" },
+      { label: "Dead Stock (> 90d)", count: "14 SKUs", value: "Rs. 142,000" },
+      { label: "Reorder Now", count: "12 SKUs", value: "Cover < 36h" },
     ];
     return (
       <div className="grid gap-3 sm:grid-cols-3">
@@ -398,18 +391,12 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
   }
 
   const timeline = [
-    { time: "10:04 AM", actor: "Cashier 01", action: "Created Invoice #9480 · Rs. 14,500", diff: "Price: Standard Tier" },
-    { time: "10:18 AM", actor: "Cashier 01", action: "Edited Item Qty & Applied 5% Promo", diff: "Total: Rs. 13,775" },
-    { time: "11:02 AM", actor: "Branch Mgr", action: "Approved Stock Adjustment (+2 Units)", diff: "Reason: Damaged Return" },
+    { time: "10:04 AM", actor: "Cashier 01", action: "Created Invoice #9480 · Rs. 14,500", diff: "Standard Tier" },
+    { time: "10:18 AM", actor: "Cashier 01", action: "Edited Qty & Applied 5% Promo", diff: "Total: Rs. 13,775" },
+    { time: "11:02 AM", actor: "Branch Mgr", action: "Approved Stock Adj (+2 Units)", diff: "Damaged Return" },
   ];
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
-        <span>Historical Record Scrubber</span>
-        <span className="font-mono font-medium text-[#8A64D6] dark:text-violet-300">
-          EVENT {replayIndex + 1} OF {timeline.length}
-        </span>
-      </div>
       <div className="flex gap-2">
         {timeline.map((ev, idx) => (
           <button
@@ -431,7 +418,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
       <div className="rounded-xl border border-zinc-200 bg-white p-3.5 text-xs dark:border-white/10 dark:bg-black/50">
         <p className="font-medium text-zinc-950 dark:text-white">{timeline[replayIndex].action}</p>
         <p className="mt-1 font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-300">
-          State Snapshot: {timeline[replayIndex].diff}
+          Snapshot: {timeline[replayIndex].diff}
         </p>
       </div>
     </div>
@@ -448,67 +435,42 @@ export function SignatureFeaturesSection() {
       id="signature-features"
       className="relative border-t border-zinc-200/80 bg-white dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeader
-            eyebrow="Deterministic Software Capabilities"
-            title="Built to do more than manage."
-            description="Every capability below is engineered as transparent, rule-based enterprise software—giving owners strict financial governance without guesswork."
-          />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Deterministic Software Capabilities"
+          title="Built to do more than manage."
+          description="Rule-based enterprise controls—click any capability pill below to test its interactive interface."
+          align="center"
+        />
+
+        {/* Compact Horizontal Pill Dock (Zero Text Wall) */}
+        <div className="mt-10 flex flex-wrap justify-center gap-2">
+          {signatureCapabilities.map((item) => {
+            const Icon = item.icon;
+            const active = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveId(item.id)}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all cursor-pointer",
+                  active
+                    ? "border-[#8A64D6] bg-[#8A64D6] text-white shadow-[0_8px_24px_rgba(138,100,214,0.28)]"
+                    : "border-zinc-200 bg-[#FAFAFC] text-zinc-700 hover:border-zinc-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/25"
+                )}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span>{item.name}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="grid gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {signatureCapabilities.map((item) => {
-              const Icon = item.icon;
-              const active = item.id === activeId;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveId(item.id)}
-                  className={cn(
-                    "group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer",
-                    active
-                      ? "border-[#8A64D6] bg-violet-50/80 shadow-[0_10px_28px_rgba(138,100,214,0.12)] dark:border-violet-500/45 dark:bg-violet-500/[0.09] dark:shadow-[0_10px_30px_rgba(139,92,246,0.12)]"
-                      : "border-zinc-200 bg-[#FAFAFC] hover:border-zinc-300 hover:bg-white dark:border-white/8 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
-                  )}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div
-                      className={cn(
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors",
-                        active
-                          ? "border-[#8A64D6] bg-[#8A64D6] text-white dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-violet-200"
-                          : "border-zinc-200 bg-white text-zinc-500 group-hover:text-zinc-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:group-hover:text-white"
-                      )}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-zinc-950 dark:text-white">
-                        {item.name}
-                      </p>
-                      <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
-                        {item.tag}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight
-                    className={cn(
-                      "h-4 w-4 shrink-0 transition-transform",
-                      active
-                        ? "text-[#8A64D6] dark:text-violet-300 translate-x-0.5"
-                        : "text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-700 dark:group-hover:text-zinc-300"
-                    )}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="lg:col-span-7">
-            <div className="sticky top-28 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#0a0a11] dark:shadow-2xl">
+        {/* Centered 3D Tilted Interactive Stage */}
+        <div className="mt-8">
+          <TiltCard3D intensity={5} className="group">
+            <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#0a0a11] dark:shadow-2xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeFeature.id}
@@ -517,7 +479,7 @@ export function SignatureFeaturesSection() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 dark:border-white/8 pb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 dark:border-white/8 pb-4">
                     <div>
                       <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#8A64D6] dark:text-violet-300">
                         {activeFeature.tag}
@@ -528,11 +490,11 @@ export function SignatureFeaturesSection() {
                     </div>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[10px] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400">
                       <AlertTriangle className="h-3 w-3 text-[#8A64D6] dark:text-violet-300" />
-                      INTERACTIVE DEMO
+                      3D INTERACTIVE SANDBOX
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                  <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-300">
                     {activeFeature.description}
                   </p>
 
@@ -542,7 +504,7 @@ export function SignatureFeaturesSection() {
                 </motion.div>
               </AnimatePresence>
             </div>
-          </div>
+          </TiltCard3D>
         </div>
       </div>
     </section>

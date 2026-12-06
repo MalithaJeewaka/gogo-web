@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AudioLines,
   Bot,
-  BrainCircuit,
   Database,
   Eye,
   FileText,
@@ -18,72 +17,73 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
+import { Ai3dCore } from "@/components/ui/ai-3d-core";
 import { cn } from "@/lib/utils";
 
 const aiConcepts = [
   {
     id: "predictive",
-    title: "Predictive business intelligence",
-    description:
-      "Forecast seasonal demand spikes, stockout windows, and cash-flow pressure using historical business patterns.",
+    title: "Predictive BI",
+    description: "Forecast demand spikes, stockouts, and cash pressure.",
     icon: LineChart,
-    pipeline: "Historical Ledger → Time-Series Feature Model → Reorder & Cash Advisories",
+    colorHex: 0x8a64d6,
+    pipeline: "Historical Ledger → Forecast Model → Reorder Advisories",
   },
   {
     id: "anomaly",
-    title: "Intelligent financial anomaly detection",
-    description:
-      "Spot subtle margin drift, irregular void patterns, and outlier expense entries beyond static threshold rules.",
+    title: "Anomaly Detection",
+    description: "Spot subtle margin drift and irregular voids automatically.",
     icon: ShieldAlert,
-    pipeline: "Live Transaction Stream → Behavioural Baseline → Exception Review Queue",
+    colorHex: 0xf43f5e,
+    pipeline: "Live Transactions → Baseline Check → Exception Queue",
   },
   {
     id: "engagement",
-    title: "AI-powered customer engagement",
-    description:
-      "Automate context-aware product inquiries, order status responses, and smart follow-ups across customer channels.",
+    title: "Customer AI",
+    description: "Context-aware product inquiries and order status replies.",
     icon: MessageSquareText,
-    pipeline: "Customer Inquiry → Inventory & Order Context → Guided Response Draft",
+    colorHex: 0x6366f1,
+    pipeline: "Customer Message → Live Stock Context → Guided Draft",
   },
   {
     id: "voice",
-    title: "Sinhala, Tamil and English voice processing",
-    description:
-      "Enable field teams and business owners to dictate stock checks, expense logs, or operational queries in local languages.",
+    title: "Sinhala · Tamil · English Voice",
+    description: "Dictate stock checks and expenses in local languages.",
     icon: AudioLines,
-    pipeline: "Trilingual Speech Input → Intent & Entity Extraction → Structured System Entry",
+    colorHex: 0xf59e0b,
+    pipeline: "Trilingual Speech → Intent Extraction → Structured Entry",
   },
   {
     id: "document",
-    title: "Document intelligence",
-    description:
-      "Extract supplier invoice line items, delivery notes, and purchase orders from scanned PDFs and photos into ERP records.",
+    title: "Document Intelligence",
+    description: "Extract supplier invoice lines from PDFs and scans.",
     icon: FileText,
-    pipeline: "Supplier Bill Scan → OCR & Line Validation → Draft GRN / Payable Entry",
+    colorHex: 0x3b82f6,
+    pipeline: "Supplier Bill → OCR Validation → Draft GRN Entry",
   },
   {
     id: "vision",
-    title: "Computer vision",
-    description:
-      "Support automated shelf monitoring, warehouse pallet verification, and quality inspection in industrial environments.",
+    title: "Computer Vision",
+    description: "Shelf monitoring, pallet verification, and QA checks.",
     icon: Eye,
-    pipeline: "Camera Feed → Visual Object Verification → Inventory / QA Event Log",
+    colorHex: 0x10b981,
+    pipeline: "Camera Feed → Visual Check → Inventory / QA Event",
   },
   {
     id: "assistants",
-    title: "Intelligent business assistants",
-    description:
-      "Ask natural-language questions about branch performance, overdue accounts, or slow SKUs with cited database answers.",
+    title: "Business Assistants",
+    description: "Ask natural questions about branch profit with cited data.",
     icon: Bot,
-    pipeline: "Executive Query → Read-Only SQL & Permission Guard → Verified Summary",
+    colorHex: 0xa855f7,
+    pipeline: "Executive Query → Read-Only Guard → Verified Summary",
   },
   {
     id: "agents",
-    title: "Autonomous workflows with human approval",
-    description:
-      "Multi-step agents that prepare draft purchase orders, reconciliations, and schedules—always gated by human sign-off.",
+    title: "Human-Approved Agents",
+    description: "Draft POs and reconciliations gated by human sign-off.",
     icon: Workflow,
-    pipeline: "Signal Detection → Draft Execution Plan → Mandatory Human Approval Gate",
+    colorHex: 0x14b8a6,
+    pipeline: "Signal → Draft Action Plan → Director Approval Gate",
   },
 ];
 
@@ -105,131 +105,106 @@ export function AiSection() {
           <SectionHeader
             eyebrow="Applied AI Engineering · R&D & Custom Solutions"
             title="Beyond automation. Towards intelligence."
-            description="The next generation of business software doesn't simply record what happened. It helps businesses understand, anticipate and act."
+            description="Software that doesn't simply record what happened—it helps businesses understand, anticipate, and act."
           />
           <Badge variant="amber" className="w-fit shrink-0">
             Custom Engineered &amp; Staged R&amp;D Capabilities
           </Badge>
         </div>
 
-        <div className="mt-12 rounded-3xl border border-violet-300/80 bg-white/95 p-6 sm:p-8 shadow-[0_24px_70px_rgba(138,100,214,0.1)] dark:border-indigo-500/25 dark:bg-[#090912]/90 dark:shadow-[0_30px_90px_rgba(79,70,229,0.12)]">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+        {/* Interactive 3D Neural Core + Compact Concept Switcher */}
+        <div className="mt-10 rounded-3xl border border-violet-300/80 bg-white/95 p-6 sm:p-8 shadow-[0_24px_70px_rgba(138,100,214,0.1)] dark:border-indigo-500/25 dark:bg-[#090912]/90 dark:shadow-[0_30px_90px_rgba(79,70,229,0.12)]">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            {/* Left: Connected Data Sources + Governance Pill */}
             <div className="lg:col-span-3 space-y-3">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                01 · Connected Sources
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
+                Connected Layers
               </p>
               {[
-                { label: "Business Data", sub: "POS, ERP, Financial Ledgers", icon: Database },
-                { label: "Operational Systems", sub: "Warehouses, Fleet, Approvals", icon: Network },
-                { label: "External Integrations", sub: "Banks, WhatsApp, Sensors", icon: BrainCircuit },
-              ].map((src) => {
-                const Icon = src.icon;
+                { label: "Business Data", icon: Database },
+                { label: "Operational Systems", icon: Network },
+                { label: "Human Approval Gate", icon: ShieldCheck },
+              ].map((item) => {
+                const Icon = item.icon;
                 return (
                   <div
-                    key={src.label}
-                    className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-[#FAFAFC] p-3.5 dark:border-white/10 dark:bg-white/[0.03]"
+                    key={item.label}
+                    className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-[#FAFAFC] px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]"
                   >
                     <Icon className="h-4 w-4 shrink-0 text-[#8A64D6] dark:text-violet-300" />
-                    <div>
-                      <p className="text-xs font-semibold text-zinc-950 dark:text-white">{src.label}</p>
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{src.sub}</p>
-                    </div>
+                    <span className="text-xs font-semibold text-zinc-900 dark:text-white">
+                      {item.label}
+                    </span>
                   </div>
                 );
               })}
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative w-full rounded-3xl border border-violet-300 bg-gradient-to-b from-violet-50 to-amber-50/40 p-6 text-center dark:border-violet-500/35 dark:from-violet-950/30 dark:to-black/60">
-                <motion.div
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-400/60 bg-[#8A64D6] text-white shadow-[0_10px_30px_rgba(138,100,214,0.3)] dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-violet-200"
-                >
-                  <BrainCircuit className="h-7 w-7" />
-                </motion.div>
-
-                <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8A64D6] dark:text-violet-300">
-                  GOGO Intelligence Layer
-                </p>
-                <h3 className="mt-1.5 text-lg font-semibold text-zinc-950 dark:text-white">
-                  {selectedAi.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-                  {selectedAi.description}
-                </p>
-
-                <div className="mt-4 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 font-mono text-[10px] text-violet-700 dark:border-white/10 dark:bg-black/50 dark:text-indigo-200">
-                  {selectedAi.pipeline}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 space-y-3">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                03 · Outcome &amp; Governance
+              <p className="pt-1 text-[11px] leading-relaxed text-zinc-500">
+                Delivered via custom engineering &amp; R&amp;D—never unverified black-box automation.
               </p>
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-500/25 dark:bg-emerald-500/[0.04]">
-                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  <ShieldCheck className="h-4 w-4" />
-                  Human-Supervised Execution
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-                  We design AI modules around verifiable business data and explicit human approval gates—never deploying unverified black-box automation on financial ledgers.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 text-xs text-zinc-700 dark:border-white/10 dark:bg-white/[0.02] dark:text-zinc-400">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                  Transparent Roadmap Notice
-                </span>
-                <p className="mt-1 leading-relaxed">
-                  Capabilities shown here are engineered through custom AI implementation projects and ongoing R&amp;D engagements tailored to client readiness.
-                </p>
+            </div>
+
+            {/* Center: Live Three.js 3D Interactive Neural Core */}
+            <div className="lg:col-span-5 flex flex-col items-center text-center">
+              <Ai3dCore accentHex={selectedAi.colorHex} />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedAi.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2 }}
+                  className="mt-2 max-w-md space-y-2"
+                >
+                  <h3 className="text-lg font-semibold text-zinc-950 dark:text-white">
+                    {selectedAi.title}
+                  </h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300">
+                    {selectedAi.description}
+                  </p>
+                  <div className="inline-block rounded-full border border-zinc-200 bg-[#FAFAFC] px-3.5 py-1.5 font-mono text-[10px] text-violet-700 dark:border-white/10 dark:bg-black/50 dark:text-indigo-200">
+                    {selectedAi.pipeline}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Right: 8 Interactive AI Concept Pills */}
+            <div className="lg:col-span-4 space-y-2.5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
+                Select AI Capability (Updates 3D Core)
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                {aiConcepts.map((concept) => {
+                  const Icon = concept.icon;
+                  const active = selectedAi.id === concept.id;
+                  return (
+                    <button
+                      key={concept.id}
+                      type="button"
+                      onClick={() => setSelectedAi(concept)}
+                      className={cn(
+                        "flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer",
+                        active
+                          ? "border-[#8A64D6] bg-violet-50/90 text-zinc-950 shadow-sm dark:border-violet-400/60 dark:bg-violet-500/15 dark:text-white"
+                          : "border-zinc-200 bg-[#FAFAFC] text-zinc-700 hover:border-zinc-300 dark:border-white/8 dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/20"
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          "h-4 w-4 shrink-0",
+                          active
+                            ? "text-[#8A64D6] dark:text-violet-300"
+                            : "text-zinc-500 dark:text-zinc-400"
+                        )}
+                      />
+                      <span className="text-xs font-medium">{concept.title}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {aiConcepts.map((concept) => {
-            const Icon = concept.icon;
-            const active = selectedAi.id === concept.id;
-            return (
-              <button
-                key={concept.id}
-                type="button"
-                onClick={() => setSelectedAi(concept)}
-                className={cn(
-                  "group rounded-2xl border p-5 text-left transition-all cursor-pointer",
-                  active
-                    ? "border-[#8A64D6] bg-violet-50/80 shadow-sm dark:border-violet-400/55 dark:bg-violet-500/[0.1]"
-                    : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-white/8 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
-                )}
-              >
-                <div className="flex items-center justify-between">
-                  <div
-                    className={cn(
-                      "flex h-9 w-9 items-center justify-center rounded-xl border",
-                      active
-                        ? "border-[#8A64D6] bg-[#8A64D6] text-white dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-violet-200"
-                        : "border-zinc-200 bg-zinc-50 text-zinc-600 group-hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 dark:group-hover:text-white"
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
-                    CONCEPT
-                  </span>
-                </div>
-                <h4 className="mt-4 text-sm font-semibold text-zinc-950 dark:text-white">
-                  {concept.title}
-                </h4>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {concept.description}
-                </p>
-              </button>
-            );
-          })}
         </div>
       </div>
     </section>

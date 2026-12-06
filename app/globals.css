@@ -3,6 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --font-geist-sans: "Geist", "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
   --background: #050507;
   --foreground: #f4f4f6;
   --surface: #0b0b10;

@@ -10,8 +10,9 @@ interface ConnectedFieldCanvasProps {
 }
 
 /**
- * Theme-aware Three.js ambient particle & data-lattice field.
- * Uses subtle violet/amber particles in Cover.webp light mode and luminous violet in dark mode.
+ * Upgraded 3D WebGL Spatial Scene:
+ * Renders a depth-layered 3D particle lattice, dynamic neural filaments,
+ * and floating architectural 3D wireframe rings & polyhedra with smooth pointer parallax.
  */
 export function ConnectedFieldCanvas({
   className = "",
@@ -34,12 +35,12 @@ export function ConnectedFieldCanvas({
     try {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(
-        55,
+        52,
         container.clientWidth / Math.max(container.clientHeight, 1),
         0.1,
-        100
+        120
       );
-      camera.position.z = variant === "hero" ? 18 : 15;
+      camera.position.z = variant === "hero" ? 19 : 16;
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -51,22 +52,25 @@ export function ConnectedFieldCanvas({
       renderer.setClearColor(0x000000, 0);
       container.appendChild(renderer.domElement);
 
-      const nodeCount = variant === "hero" ? 90 : 70;
+      const isLight = theme === "light";
+
+      // 1. 3D Particle Constellation + Dynamic Filaments
+      const nodeCount = variant === "hero" ? 85 : 65;
       const positions = new Float32Array(nodeCount * 3);
       const velocities: Array<{ x: number; y: number; z: number }> = [];
 
-      const spreadX = 28;
-      const spreadY = 14;
-      const spreadZ = 8;
+      const spreadX = 30;
+      const spreadY = 15;
+      const spreadZ = 10;
 
       for (let i = 0; i < nodeCount; i++) {
         positions[i * 3] = (Math.random() - 0.5) * spreadX;
         positions[i * 3 + 1] = (Math.random() - 0.5) * spreadY;
         positions[i * 3 + 2] = (Math.random() - 0.5) * spreadZ;
         velocities.push({
-          x: (Math.random() - 0.5) * 0.008,
-          y: (Math.random() - 0.5) * 0.006,
-          z: (Math.random() - 0.5) * 0.004,
+          x: (Math.random() - 0.5) * 0.01,
+          y: (Math.random() - 0.5) * 0.007,
+          z: (Math.random() - 0.5) * 0.006,
         });
       }
 
@@ -76,12 +80,11 @@ export function ConnectedFieldCanvas({
         new THREE.BufferAttribute(positions, 3)
       );
 
-      const isLight = theme === "light";
       const particleMat = new THREE.PointsMaterial({
         color: isLight ? 0x8a64d6 : variant === "hero" ? 0xa78bfa : 0x818cf8,
-        size: isLight ? 0.13 : 0.11,
+        size: isLight ? 0.14 : 0.12,
         transparent: true,
-        opacity: isLight ? 0.45 : 0.6,
+        opacity: isLight ? 0.5 : 0.65,
       });
 
       const particles = new THREE.Points(particleGeom, particleMat);
@@ -97,14 +100,51 @@ export function ConnectedFieldCanvas({
       const lineMat = new THREE.LineBasicMaterial({
         color: isLight ? 0x8a64d6 : 0x7c5ce6,
         transparent: true,
-        opacity: isLight ? 0.13 : 0.14,
+        opacity: isLight ? 0.14 : 0.16,
       });
       const lines = new THREE.LineSegments(lineGeom, lineMat);
       scene.add(lines);
 
+      // 2. Floating 3D Architectural Polyhedra & Orbital Rings
+      const sculptGroup = new THREE.Group();
+      scene.add(sculptGroup);
+
+      const ringGeo1 = new THREE.TorusGeometry(6.8, 0.025, 12, 120);
+      const ringMat1 = new THREE.MeshBasicMaterial({
+        color: isLight ? 0x8a64d6 : 0x8b5cf6,
+        transparent: true,
+        opacity: isLight ? 0.14 : 0.18,
+      });
+      const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+      ring1.position.set(variant === "hero" ? 5.2 : 0, 0.4, -4);
+      ring1.rotation.set(1.15, 0.35, 0);
+      sculptGroup.add(ring1);
+
+      const ringGeo2 = new THREE.TorusGeometry(4.6, 0.02, 12, 100);
+      const ringMat2 = new THREE.MeshBasicMaterial({
+        color: isLight ? 0xf59e0b : 0x6366f1,
+        transparent: true,
+        opacity: isLight ? 0.18 : 0.16,
+      });
+      const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+      ring2.position.set(variant === "hero" ? 5.2 : 0, 0.4, -4);
+      ring2.rotation.set(-0.85, 0.7, 0.4);
+      sculptGroup.add(ring2);
+
+      const wireGeo = new THREE.OctahedronGeometry(2.4, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: isLight ? 0x7c3aed : 0xa78bfa,
+        wireframe: true,
+        transparent: true,
+        opacity: isLight ? 0.1 : 0.12,
+      });
+      const wirePoly = new THREE.Mesh(wireGeo, wireMat);
+      wirePoly.position.set(variant === "hero" ? -8.5 : 6.5, -2.2, -5);
+      sculptGroup.add(wirePoly);
+
       const updateConnections = () => {
         let vertexIdx = 0;
-        const maxDistSq = 18.5;
+        const maxDistSq = 20;
         for (let i = 0; i < nodeCount; i++) {
           for (let j = i + 1; j < nodeCount; j++) {
             const dx = positions[i * 3] - positions[j * 3];
@@ -132,8 +172,8 @@ export function ConnectedFieldCanvas({
       let pointerX = 0;
       let pointerY = 0;
       const onPointerMove = (e: PointerEvent) => {
-        pointerX = (e.clientX / window.innerWidth - 0.5) * 0.8;
-        pointerY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+        pointerX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+        pointerY = (e.clientY / window.innerHeight - 0.5) * 0.9;
       };
 
       const onResize = () => {
@@ -166,8 +206,14 @@ export function ConnectedFieldCanvas({
           particleGeom.attributes.position.needsUpdate = true;
           updateConnections();
 
-          camera.position.x += (pointerX - camera.position.x) * 0.03;
-          camera.position.y += (-pointerY - camera.position.y) * 0.03;
+          ring1.rotation.z += 0.0022;
+          ring2.rotation.z -= 0.003;
+          ring2.rotation.x += 0.001;
+          wirePoly.rotation.y += 0.0035;
+          wirePoly.rotation.x += 0.002;
+
+          camera.position.x += (pointerX - camera.position.x) * 0.035;
+          camera.position.y += (-pointerY - camera.position.y) * 0.035;
           camera.lookAt(0, 0, 0);
         }
 
@@ -188,6 +234,12 @@ export function ConnectedFieldCanvas({
         particleMat.dispose();
         lineGeom.dispose();
         lineMat.dispose();
+        ringGeo1.dispose();
+        ringMat1.dispose();
+        ringGeo2.dispose();
+        ringMat2.dispose();
+        wireGeo.dispose();
+        wireMat.dispose();
         if (renderer) {
           renderer.dispose();
           if (renderer.domElement.parentElement === container) {
