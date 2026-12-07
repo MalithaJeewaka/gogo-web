@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { useTheme } from "@/components/layout/theme-provider";
 
 interface Ai3dCoreProps {
   accentHex?: number;
@@ -10,13 +9,10 @@ interface Ai3dCoreProps {
 }
 
 /**
- * Interactive 3D Three.js Neural Core:
- * Counter-rotating geodesic polyhedra, tilted gyroscopic rings,
- * orbiting satellite data nodes, and pointer-reactive camera tilt.
+ * Interactive Three.js 3D Neural Core for the AI service & Intelligence showcase.
  */
-export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps) {
+export function Ai3dCore({ accentHex = 0x8c67ce, className = "" }: Ai3dCoreProps) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const { theme } = useTheme();
   const accentRef = useRef(accentHex);
 
   useEffect(() => {
@@ -35,12 +31,12 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
     let renderer: THREE.WebGLRenderer | null = null;
 
     try {
-      const width = container.clientWidth || 320;
-      const height = container.clientHeight || 320;
+      const width = container.clientWidth || 260;
+      const height = container.clientHeight || 220;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-      camera.position.z = 7.4;
+      camera.position.z = 7.2;
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -55,45 +51,39 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
       const coreGroup = new THREE.Group();
       scene.add(coreGroup);
 
-      const isLight = theme === "light";
-
-      // 1. Outer wireframe icosahedron shell
-      const outerGeo = new THREE.IcosahedronGeometry(1.75, 1);
+      const outerGeo = new THREE.IcosahedronGeometry(1.65, 1);
       const outerMat = new THREE.MeshBasicMaterial({
         color: accentRef.current,
         wireframe: true,
         transparent: true,
-        opacity: isLight ? 0.5 : 0.42,
+        opacity: 0.55,
       });
       const outerMesh = new THREE.Mesh(outerGeo, outerMat);
       coreGroup.add(outerMesh);
 
-      // 2. Inner glowing dodecahedron core
-      const innerGeo = new THREE.DodecahedronGeometry(0.95, 0);
+      const innerGeo = new THREE.DodecahedronGeometry(0.9, 0);
       const innerMat = new THREE.MeshBasicMaterial({
-        color: isLight ? 0x6d28d9 : 0xc4b5fd,
+        color: 0x18181b,
         wireframe: true,
         transparent: true,
-        opacity: isLight ? 0.65 : 0.55,
+        opacity: 0.45,
       });
       const innerMesh = new THREE.Mesh(innerGeo, innerMat);
       coreGroup.add(innerMesh);
 
-      // 3. Solid glowing nucleus sphere
-      const nucleusGeo = new THREE.SphereGeometry(0.42, 24, 24);
+      const nucleusGeo = new THREE.SphereGeometry(0.4, 24, 24);
       const nucleusMat = new THREE.MeshBasicMaterial({
         color: accentRef.current,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.88,
       });
       const nucleus = new THREE.Mesh(nucleusGeo, nucleusMat);
       coreGroup.add(nucleus);
 
-      // 4. Three tilted gyroscopic rings + orbiting satellites
       const ringConfigs = [
-        { radius: 2.35, tiltX: 1.05, tiltY: 0.35, speed: 0.012, color: accentRef.current },
-        { radius: 2.65, tiltX: -0.75, tiltY: 0.9, speed: -0.009, color: 0x38bdf8 },
-        { radius: 2.95, tiltX: 0.4, tiltY: -1.1, speed: 0.007, color: 0xf59e0b },
+        { radius: 2.25, tiltX: 1.05, tiltY: 0.35, speed: 0.012, color: 0x8c67ce },
+        { radius: 2.55, tiltX: -0.75, tiltY: 0.9, speed: -0.009, color: 0x15ad41 },
+        { radius: 2.85, tiltX: 0.4, tiltY: -1.1, speed: 0.007, color: 0xfbca00 },
       ];
 
       const ringGroups: Array<{ group: THREE.Group; speed: number }> = [];
@@ -111,17 +101,16 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
         rg.rotation.x = cfg.tiltX;
         rg.rotation.y = cfg.tiltY;
 
-        const torusGeo = new THREE.TorusGeometry(cfg.radius, 0.016, 12, 96);
+        const torusGeo = new THREE.TorusGeometry(cfg.radius, 0.018, 12, 90);
         const torusMat = new THREE.MeshBasicMaterial({
           color: cfg.color,
           transparent: true,
-          opacity: isLight ? 0.45 : 0.35,
+          opacity: 0.5,
         });
         const torus = new THREE.Mesh(torusGeo, torusMat);
         rg.add(torus);
 
-        // Orbiting satellite node
-        const satGeo = new THREE.SphereGeometry(0.085, 12, 12);
+        const satGeo = new THREE.SphereGeometry(0.09, 12, 12);
         const satMat = new THREE.MeshBasicMaterial({ color: cfg.color });
         const sat = new THREE.Mesh(satGeo, satMat);
         sat.position.set(cfg.radius, 0, 0);
@@ -131,29 +120,6 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
         coreGroup.add(rg);
         ringGroups.push({ group: rg, speed: cfg.speed });
       });
-
-      // 5. Floating neural particle cloud
-      const pCount = 80;
-      const pPos = new Float32Array(pCount * 3);
-      for (let i = 0; i < pCount; i++) {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const r = 2.0 + Math.random() * 1.4;
-        pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-        pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-        pPos[i * 3 + 2] = r * Math.cos(phi);
-      }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: isLight ? 0x7c3aed : 0xa78bfa,
-        size: 0.06,
-        transparent: true,
-        opacity: 0.7,
-      });
-      const points = new THREE.Points(pGeo, pMat);
-      coreGroup.add(points);
-      disposables.push(pGeo, pMat);
 
       let hoverBoost = 1;
       let targetTiltX = 0;
@@ -167,7 +133,7 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
         targetTiltX = ny * 0.35;
       };
       const onPointerEnter = () => {
-        hoverBoost = 2.1;
+        hoverBoost = 2.0;
       };
       const onPointerLeave = () => {
         hoverBoost = 1;
@@ -176,8 +142,8 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
       };
       const onResize = () => {
         if (!container || !renderer) return;
-        const w = container.clientWidth || 320;
-        const h = container.clientHeight || 320;
+        const w = container.clientWidth || 260;
+        const h = container.clientHeight || 220;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
@@ -200,11 +166,9 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
 
         if (!prefersReducedMotion) {
           t += 0.016;
-          outerMesh.rotation.y += 0.0045 * hoverBoost;
+          outerMesh.rotation.y += 0.005 * hoverBoost;
           outerMesh.rotation.x += 0.002 * hoverBoost;
           innerMesh.rotation.y -= 0.007 * hoverBoost;
-          innerMesh.rotation.z += 0.004 * hoverBoost;
-          points.rotation.y += 0.0025;
 
           const pulse = 1 + Math.sin(t * 2.4) * 0.08;
           nucleus.scale.set(pulse, pulse, pulse);
@@ -243,13 +207,13 @@ export function Ai3dCore({ accentHex = 0x8a64d6, className = "" }: Ai3dCoreProps
     } catch {
       return undefined;
     }
-  }, [theme]);
+  }, []);
 
   return (
     <div
       ref={mountRef}
-      className={`h-[260px] w-full sm:h-[310px] cursor-grab active:cursor-grabbing ${className}`}
-      aria-label="Interactive 3D GOGO AI Intelligence Core"
+      className={`h-[210px] w-full sm:h-[240px] cursor-grab active:cursor-grabbing ${className}`}
+      aria-label="Interactive 3D GOGO AI Neural Core"
     />
   );
 }

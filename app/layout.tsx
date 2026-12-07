@@ -4,14 +4,14 @@ import { companyConfig } from "@/lib/company";
 import { SiteShell } from "@/components/layout/site-shell";
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   title: {
-    default: `${companyConfig.name} — Engineering Intelligent Businesses`,
+    default: `${companyConfig.name} — Build Smarter. Grow Faster.`,
     template: `%s | ${companyConfig.name}`,
   },
   description: companyConfig.description,
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     "Enterprise Software Sri Lanka",
     "POS Software Sri Lanka",
     "ERP Sri Lanka",
-    "Business Automation",
-    "Artificial Intelligence Solutions",
-    "Digital Transformation",
+    "AI Solutions Sri Lanka",
+    "Web Development Sri Lanka",
+    "Branding Sri Lanka",
   ],
   openGraph: {
-    title: `${companyConfig.name} — Engineering Intelligent Businesses`,
+    title: `${companyConfig.name} — Build Smarter. Grow Faster.`,
     description: companyConfig.description,
     type: "website",
     locale: "en_LK",
@@ -34,12 +34,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className="dark h-full antialiased"
-    >
-      <body className="min-h-full flex flex-col bg-white text-[#0B0B10] dark:bg-[#050507] dark:text-[#F4F4F6] selection:bg-violet-500/30">
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-white text-[#18181B]">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

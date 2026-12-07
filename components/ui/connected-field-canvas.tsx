@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { useTheme } from "@/components/layout/theme-provider";
 
 interface ConnectedFieldCanvasProps {
   className?: string;
@@ -10,16 +9,15 @@ interface ConnectedFieldCanvasProps {
 }
 
 /**
- * Upgraded 3D WebGL Spatial Scene:
- * Renders a depth-layered 3D particle lattice, dynamic neural filaments,
- * and floating architectural 3D wireframe rings & polyhedra with smooth pointer parallax.
+ * 3D WebGL Spatial Lattice:
+ * - On white studio hero: restrained #8C67CE purple & #FBCA00 yellow spatial geometry
+ * - On #18181B dark closing CTA: luminous #8C67CE & #FBCA00 constellation
  */
 export function ConnectedFieldCanvas({
   className = "",
   variant = "hero",
 }: ConnectedFieldCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { theme } = useTheme();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -35,7 +33,7 @@ export function ConnectedFieldCanvas({
     try {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(
-        52,
+        50,
         container.clientWidth / Math.max(container.clientHeight, 1),
         0.1,
         120
@@ -52,10 +50,8 @@ export function ConnectedFieldCanvas({
       renderer.setClearColor(0x000000, 0);
       container.appendChild(renderer.domElement);
 
-      const isLight = theme === "light";
-
-      // 1. 3D Particle Constellation + Dynamic Filaments
-      const nodeCount = variant === "hero" ? 85 : 65;
+      const isCta = variant === "cta";
+      const nodeCount = isCta ? 60 : 75;
       const positions = new Float32Array(nodeCount * 3);
       const velocities: Array<{ x: number; y: number; z: number }> = [];
 
@@ -68,9 +64,9 @@ export function ConnectedFieldCanvas({
         positions[i * 3 + 1] = (Math.random() - 0.5) * spreadY;
         positions[i * 3 + 2] = (Math.random() - 0.5) * spreadZ;
         velocities.push({
-          x: (Math.random() - 0.5) * 0.01,
-          y: (Math.random() - 0.5) * 0.007,
-          z: (Math.random() - 0.5) * 0.006,
+          x: (Math.random() - 0.5) * 0.009,
+          y: (Math.random() - 0.5) * 0.006,
+          z: (Math.random() - 0.5) * 0.005,
         });
       }
 
@@ -81,10 +77,10 @@ export function ConnectedFieldCanvas({
       );
 
       const particleMat = new THREE.PointsMaterial({
-        color: isLight ? 0x8a64d6 : variant === "hero" ? 0xa78bfa : 0x818cf8,
-        size: isLight ? 0.14 : 0.12,
+        color: isCta ? 0xa78bfa : 0x8c67ce,
+        size: isCta ? 0.13 : 0.12,
         transparent: true,
-        opacity: isLight ? 0.5 : 0.65,
+        opacity: isCta ? 0.6 : 0.42,
       });
 
       const particles = new THREE.Points(particleGeom, particleMat);
@@ -98,53 +94,39 @@ export function ConnectedFieldCanvas({
         new THREE.BufferAttribute(linePositions, 3)
       );
       const lineMat = new THREE.LineBasicMaterial({
-        color: isLight ? 0x8a64d6 : 0x7c5ce6,
+        color: 0x8c67ce,
         transparent: true,
-        opacity: isLight ? 0.14 : 0.16,
+        opacity: isCta ? 0.16 : 0.11,
       });
       const lines = new THREE.LineSegments(lineGeom, lineMat);
       scene.add(lines);
 
-      // 2. Floating 3D Architectural Polyhedra & Orbital Rings
-      const sculptGroup = new THREE.Group();
-      scene.add(sculptGroup);
-
-      const ringGeo1 = new THREE.TorusGeometry(6.8, 0.025, 12, 120);
+      // Subtle floating 3D orbital torus rings
+      const ringGeo1 = new THREE.TorusGeometry(6.5, 0.025, 12, 110);
       const ringMat1 = new THREE.MeshBasicMaterial({
-        color: isLight ? 0x8a64d6 : 0x8b5cf6,
+        color: 0x8c67ce,
         transparent: true,
-        opacity: isLight ? 0.14 : 0.18,
+        opacity: isCta ? 0.22 : 0.14,
       });
       const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
-      ring1.position.set(variant === "hero" ? 5.2 : 0, 0.4, -4);
-      ring1.rotation.set(1.15, 0.35, 0);
-      sculptGroup.add(ring1);
+      ring1.position.set(isCta ? 0 : 4.5, 0.3, -4);
+      ring1.rotation.set(1.1, 0.35, 0);
+      scene.add(ring1);
 
-      const ringGeo2 = new THREE.TorusGeometry(4.6, 0.02, 12, 100);
+      const ringGeo2 = new THREE.TorusGeometry(4.4, 0.022, 12, 96);
       const ringMat2 = new THREE.MeshBasicMaterial({
-        color: isLight ? 0xf59e0b : 0x6366f1,
+        color: 0xfbca00,
         transparent: true,
-        opacity: isLight ? 0.18 : 0.16,
+        opacity: isCta ? 0.22 : 0.22,
       });
       const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
-      ring2.position.set(variant === "hero" ? 5.2 : 0, 0.4, -4);
-      ring2.rotation.set(-0.85, 0.7, 0.4);
-      sculptGroup.add(ring2);
-
-      const wireGeo = new THREE.OctahedronGeometry(2.4, 1);
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: isLight ? 0x7c3aed : 0xa78bfa,
-        wireframe: true,
-        transparent: true,
-        opacity: isLight ? 0.1 : 0.12,
-      });
-      const wirePoly = new THREE.Mesh(wireGeo, wireMat);
-      wirePoly.position.set(variant === "hero" ? -8.5 : 6.5, -2.2, -5);
-      sculptGroup.add(wirePoly);
+      ring2.position.set(isCta ? 0 : 4.5, 0.3, -4);
+      ring2.rotation.set(-0.8, 0.7, 0.4);
+      scene.add(ring2);
 
       const updateConnections = () => {
         let vertexIdx = 0;
-        const maxDistSq = 20;
+        const maxDistSq = 19;
         for (let i = 0; i < nodeCount; i++) {
           for (let j = i + 1; j < nodeCount; j++) {
             const dx = positions[i * 3] - positions[j * 3];
@@ -172,8 +154,8 @@ export function ConnectedFieldCanvas({
       let pointerX = 0;
       let pointerY = 0;
       const onPointerMove = (e: PointerEvent) => {
-        pointerX = (e.clientX / window.innerWidth - 0.5) * 1.4;
-        pointerY = (e.clientY / window.innerHeight - 0.5) * 0.9;
+        pointerX = (e.clientX / window.innerWidth - 0.5) * 1.2;
+        pointerY = (e.clientY / window.innerHeight - 0.5) * 0.8;
       };
 
       const onResize = () => {
@@ -206,11 +188,8 @@ export function ConnectedFieldCanvas({
           particleGeom.attributes.position.needsUpdate = true;
           updateConnections();
 
-          ring1.rotation.z += 0.0022;
-          ring2.rotation.z -= 0.003;
-          ring2.rotation.x += 0.001;
-          wirePoly.rotation.y += 0.0035;
-          wirePoly.rotation.x += 0.002;
+          ring1.rotation.z += 0.002;
+          ring2.rotation.z -= 0.0028;
 
           camera.position.x += (pointerX - camera.position.x) * 0.035;
           camera.position.y += (-pointerY - camera.position.y) * 0.035;
@@ -238,8 +217,6 @@ export function ConnectedFieldCanvas({
         ringMat1.dispose();
         ringGeo2.dispose();
         ringMat2.dispose();
-        wireGeo.dispose();
-        wireMat.dispose();
         if (renderer) {
           renderer.dispose();
           if (renderer.domElement.parentElement === container) {
@@ -250,7 +227,7 @@ export function ConnectedFieldCanvas({
     } catch {
       return undefined;
     }
-  }, [variant, theme]);
+  }, [variant]);
 
   return (
     <div
