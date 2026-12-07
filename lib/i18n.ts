@@ -176,7 +176,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: "Interactive Transformation Centerpiece",
       title: "Without GOGO vs. With GOGO.",
       subtitle:
-        "Switch services and drag the slider to experience the operational shift in real time.",
+        "Sweep your cursor or drag the divider to compare both worlds live.",
       withoutLabel: "Without GOGO",
       withLabel: "With GOGO",
       sliderHint: "Slide to transform",
@@ -358,7 +358,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: "සජීවී පරිවර්තන අත්දැකීම",
       title: "GOGO නොමැතිව vs. GOGO සමඟ.",
       subtitle:
-        "සේවා 4 තෝරා ස්ලයිඩරය චලනය කර ව්‍යාපාරයේ වෙනස සජීවීව අත්විඳින්න.",
+        "මැද බෙදුම් රේඛාව මූසිකයෙන් හෝ ඇඟිල්ලෙන් අදිමින් වෙනස සජීවීව බලන්න.",
       withoutLabel: "GOGO නොමැතිව",
       withLabel: "GOGO සමඟ",
       sliderHint: "වෙනස බැලීමට අදින්න",
