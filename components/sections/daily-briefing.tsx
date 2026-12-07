@@ -33,13 +33,13 @@ export function DailyBriefingSection() {
       amount: "12 SKUs",
       text: "require immediate restock.",
       tag: "Inventory",
-      tone: "text-[#8C67CE]",
+      tone: "text-[#B79CF0]",
     },
     {
       amount: formatAmount(84000),
       text: "in dispatches need invoice match.",
       tag: "Dispatch",
-      tone: "text-[#9A7400]",
+      tone: "text-[#FBCA00]",
     },
     {
       amount: "4 Requests",
@@ -75,21 +75,21 @@ export function DailyBriefingSection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative bg-white py-20 sm:py-28 overflow-hidden">
+    <section ref={sectionRef} className="relative bg-[#060609] py-20 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[36px] bg-[#F7F7FA] p-6 sm:p-12">
+        <div className="rounded-[36px] bg-[#0F0F16] p-6 sm:p-12">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C67CE]">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#171722] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B79CF0]">
                 <BellRing className="h-3.5 w-3.5" />
                 {t.briefing.eyebrow}
               </div>
 
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#18181B] sm:text-5xl lg:leading-[1.08]">
+              <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:leading-[1.08]">
                 {t.briefing.title}
               </h2>
 
-              <p className="max-w-md text-base leading-relaxed text-zinc-600">
+              <p className="max-w-md text-base leading-relaxed text-zinc-400">
                 {t.briefing.subtitle}
               </p>
 
@@ -130,10 +130,10 @@ export function DailyBriefingSection() {
                     <span className="h-1 w-8 rounded-full bg-zinc-700" />
                   </div>
 
-                  <div className="rounded-[34px] bg-white p-5">
+                  <div className="rounded-[34px] bg-[#171722] p-5">
                     <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500">
                       <span className="flex items-center gap-1">
-                        <Clock className="h-3 w-3 text-[#8C67CE]" />
+                        <Clock className="h-3 w-3 text-[#B79CF0]" />
                         07:30 AM
                       </span>
                       <div className="flex items-center gap-2">
@@ -143,7 +143,7 @@ export function DailyBriefingSection() {
                     </div>
 
                     <div className="mt-4 pb-3">
-                      <h3 className="text-lg font-bold text-[#18181B]">
+                      <h3 className="text-lg font-bold text-white">
                         {t.briefing.greeting}
                       </h3>
                       <p className="text-xs text-zinc-500">{t.briefing.prompt}</p>
@@ -160,7 +160,7 @@ export function DailyBriefingSection() {
                             stiffness: 220,
                             damping: 22,
                           }}
-                          className="rounded-2xl bg-[#F7F7FA] p-3"
+                          className="rounded-2xl bg-[#0F0F16] p-3"
                         >
                           <div className="flex items-center justify-between text-[10px]">
                             <span className={`font-mono font-semibold uppercase ${item.tone}`}>
@@ -170,8 +170,8 @@ export function DailyBriefingSection() {
                               07:{24 + index}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-zinc-700">
-                            <strong className="font-mono text-[#18181B]">
+                          <p className="mt-1 text-xs text-zinc-300">
+                            <strong className="font-mono text-white">
                               {item.amount}
                             </strong>{" "}
                             {item.text}
@@ -180,7 +180,7 @@ export function DailyBriefingSection() {
                       ))}
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between rounded-xl bg-[#15AD41]/12 px-3 py-2 text-[11px] font-semibold text-[#0F8A33]">
+                    <div className="mt-4 flex items-center justify-between rounded-xl bg-[#15AD41]/12 px-3 py-2 text-[11px] font-semibold text-[#6EE794]">
                       <span className="flex items-center gap-1.5">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         Synced across branches

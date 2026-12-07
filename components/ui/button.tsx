@@ -4,22 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C67CE] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C67CE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060609] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-[#18181B] text-white hover:bg-[#27272A] shadow-[0_8px_24px_rgba(24,24,27,0.16)]",
+          "bg-white text-[#060609] hover:bg-zinc-100 shadow-[0_0_28px_rgba(255,255,255,0.14)]",
         violet:
-          "bg-[#8C67CE] text-white hover:bg-[#7A54BE] shadow-[0_10px_28px_rgba(140,103,206,0.28)]",
+          "bg-[#8C67CE] text-white hover:bg-[#7A54BE] shadow-[0_10px_28px_rgba(140,103,206,0.32)]",
         secondary:
-          "bg-[#F7F7FA] text-[#18181B] hover:bg-[#EEEEF4]",
+          "bg-[#14141D] text-zinc-100 border border-white/10 hover:bg-[#1C1C28] hover:border-white/20",
         ghost:
-          "text-zinc-600 hover:text-[#18181B] hover:bg-[#F7F7FA]",
+          "text-zinc-400 hover:text-white hover:bg-white/[0.06]",
         outline:
-          "bg-white text-[#18181B] shadow-[0_2px_12px_rgba(24,24,27,0.08)] hover:bg-[#F7F7FA]",
+          "bg-[#14141D] text-zinc-100 border border-white/10 hover:border-[#8C67CE]/60 hover:text-white",
         lightOnDark:
-          "bg-white text-[#18181B] hover:bg-zinc-100 shadow-[0_8px_24px_rgba(0,0,0,0.25)]",
+          "bg-white text-[#060609] hover:bg-zinc-100 shadow-[0_8px_28px_rgba(255,255,255,0.16)]",
       },
       size: {
         sm: "h-9 px-4 text-xs",

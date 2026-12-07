@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 
 export default function SolutionsPage() {
   return (
-    <div className="bg-white pt-28 pb-24 sm:pt-36">
+    <div className="bg-[#060609] pt-28 pb-24 sm:pt-36">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="inline-block rounded-full bg-[#F7F7FA] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#8C67CE]">
+          <span className="inline-block rounded-full bg-[#0F0F16] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B79CF0]">
             Solutions Architecture
           </span>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#18181B] sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Connected systems built around real operations.
           </h1>
-          <p className="mt-3 text-base text-zinc-600 sm:text-lg">
+          <p className="mt-3 text-base text-zinc-400 sm:text-lg">
             POS, ERP, custom automation, web platforms, and applied AI tailored to your scale.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -39,19 +39,19 @@ export default function SolutionsPage() {
           {productsData.map((product) => (
             <div
               key={product.slug}
-              className="rounded-3xl bg-[#F7F7FA] p-6 sm:p-7 flex flex-col justify-between"
+              className="rounded-3xl bg-[#0F0F16] p-6 sm:p-7 flex flex-col justify-between"
             >
               <div>
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#8C67CE]">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#B79CF0]">
                   {product.status}
                 </span>
-                <h2 className="mt-2 text-xl font-bold text-[#18181B]">
+                <h2 className="mt-2 text-xl font-bold text-white">
                   {product.name}
                 </h2>
-                <p className="mt-2 text-sm text-zinc-600">{product.tagline}</p>
+                <p className="mt-2 text-sm text-zinc-400">{product.tagline}</p>
                 <ul className="mt-4 space-y-1.5">
                   {product.outcomes.slice(0, 2).map((out) => (
-                    <li key={out} className="flex items-start gap-2 text-xs text-zinc-700">
+                    <li key={out} className="flex items-start gap-2 text-xs text-zinc-300">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15AD41]" />
                       <span>{out}</span>
                     </li>
@@ -61,7 +61,7 @@ export default function SolutionsPage() {
               <div className="mt-6 pt-4">
                 <Link
                   href={`/products/${product.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C67CE] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B79CF0] hover:underline"
                 >
                   Inspect {product.shortName}
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -71,8 +71,8 @@ export default function SolutionsPage() {
           ))}
         </div>
 
-        <div className="mt-12 rounded-3xl bg-[#F7F7FA] p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-[#18181B]">
+        <div className="mt-12 rounded-3xl bg-[#0F0F16] p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-white">
             Explore by Industry
           </h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -80,7 +80,7 @@ export default function SolutionsPage() {
               <Link
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
-                className="rounded-xl bg-white px-4 py-3 text-xs font-semibold text-[#18181B] shadow-xs hover:text-[#8C67CE] transition-colors"
+                className="rounded-xl bg-[#171722] px-4 py-3 text-xs font-semibold text-white shadow-xs hover:text-[#B79CF0] transition-colors"
               >
                 {ind.shortName} →
               </Link>

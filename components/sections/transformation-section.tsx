@@ -80,7 +80,7 @@ export function TransformationSection() {
             description="Slide between manual chaos and unified clarity, or tap any capability pill to compare the shift."
           />
 
-          <div className="inline-flex w-fit items-center gap-1 rounded-full border border-zinc-200 bg-white p-1 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+          <div className="inline-flex w-fit items-center gap-1 rounded-full border border-zinc-200 bg-[#171722] p-1 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
             <button
               type="button"
               onClick={() => setClarityLevel(10)}
@@ -88,7 +88,7 @@ export function TransformationSection() {
                 "rounded-full px-4 py-1.5 text-xs font-medium transition-all cursor-pointer",
                 !isUnified
                   ? "bg-rose-500 text-white shadow-sm"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                  : "text-zinc-400 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
               )}
             >
               Before
@@ -100,7 +100,7 @@ export function TransformationSection() {
                 "rounded-full px-4 py-1.5 text-xs font-medium transition-all cursor-pointer",
                 isUnified
                   ? "bg-[#8A64D6] text-white shadow-sm"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                  : "text-zinc-400 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
               )}
             >
               After (GOGO OS)
@@ -112,7 +112,7 @@ export function TransformationSection() {
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Left: Clean Interactive Chip Matrix (Minimal Text!) */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.02]">
+            <div className="rounded-2xl border border-zinc-200 bg-[#171722] p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.02]">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-mono font-semibold text-rose-600 dark:text-rose-300">
                   MANUAL CHAOS
@@ -150,7 +150,7 @@ export function TransformationSection() {
                         ? isUnified
                           ? "border-[#8A64D6] bg-[#8A64D6] text-white shadow-sm"
                           : "border-rose-500 bg-rose-500 text-white shadow-sm"
-                        : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/25"
+                        : "border-zinc-200 bg-[#171722] text-zinc-300 hover:border-zinc-300 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/25"
                     )}
                   >
                     {isUnified ? (
@@ -183,7 +183,7 @@ export function TransformationSection() {
                     ) : (
                       <Unplug className="h-5 w-5 text-rose-500 dark:text-rose-400" />
                     )}
-                    <span className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-800 dark:text-zinc-200">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-200 dark:text-zinc-200">
                       {isUnified ? "Unified System State" : "Traditional Siloed State"}
                     </span>
                   </div>
@@ -208,7 +208,7 @@ export function TransformationSection() {
                       <p className="mt-1 text-base font-semibold text-zinc-950 dark:text-white">
                         {activePair.before}
                       </p>
-                      <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-1 text-xs text-zinc-400 dark:text-zinc-400">
                         {activePair.beforeNote}
                       </p>
                     </div>
@@ -226,7 +226,7 @@ export function TransformationSection() {
                       <p className="mt-1 text-base font-semibold text-zinc-950 dark:text-white">
                         {activePair.after}
                       </p>
-                      <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">
+                      <p className="mt-1 text-xs text-zinc-300 dark:text-zinc-300">
                         {activePair.afterNote}
                       </p>
                     </div>

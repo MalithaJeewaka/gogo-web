@@ -63,7 +63,7 @@ export function HeroSection() {
       key: "web",
       label: t.hero.pills.web,
       bg: "bg-[#FBCA00]",
-      text: "text-[#18181B]",
+      text: "text-white",
       icon: Link2,
       position: "md:left-12 md:-bottom-10",
       rotate: 6,
@@ -82,7 +82,7 @@ export function HeroSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-white pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section className="relative overflow-hidden bg-[#060609] pt-32 pb-20 sm:pt-40 sm:pb-28">
       {/* Crisp White Studio Grid Canvas (Cover.webp) */}
       <div className="pointer-events-none absolute inset-0 bg-studio-grid" />
       <ConnectedFieldCanvas variant="hero" />
@@ -110,7 +110,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-2 rounded-full bg-[#F7F7FA] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8C67CE]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0F0F16] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B79CF0]"
         >
           <span className="h-2 w-2 rounded-full bg-[#8C67CE]" />
           {t.hero.eyebrow}
@@ -157,7 +157,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="text-4xl font-bold tracking-[-0.04em] text-[#18181B] sm:text-6xl lg:text-[68px] lg:leading-[1.06]"
+            className="text-4xl font-bold tracking-[-0.04em] text-white sm:text-6xl lg:text-[68px] lg:leading-[1.06]"
           >
             <span className="block">{t.hero.titleTop}</span>
             <span className="relative mt-1 grid justify-items-center">
@@ -212,7 +212,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.18 }}
-          className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg"
+          className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg"
         >
           {t.hero.subtitle}
         </motion.p>

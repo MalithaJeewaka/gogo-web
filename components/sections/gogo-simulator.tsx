@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Ai3dCore } from "@/components/ui/ai-3d-core";
+import LaserFlow from "@/components/ui/LaserFlow";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
 import { cn } from "@/lib/utils";
@@ -34,31 +35,36 @@ const serviceStyles: Record<
     bg: string;
     text: string;
     accentText: string;
+    laserColor: string;
     icon: React.ComponentType<{ className?: string }>;
   }
 > = {
   web: {
     bg: "bg-[#FBCA00]",
     text: "text-[#18181B]",
-    accentText: "text-[#9A7400]",
+    accentText: "text-[#FBCA00]",
+    laserColor: "#F59E0B",
     icon: Link2,
   },
   ai: {
     bg: "bg-[#8C67CE]",
     text: "text-white",
-    accentText: "text-[#8C67CE]",
+    accentText: "text-[#B79CF0]",
+    laserColor: "#7C3AED",
     icon: Sparkles,
   },
   software: {
     bg: "bg-[#15AD41]",
     text: "text-white",
     accentText: "text-[#15AD41]",
+    laserColor: "#15AD41",
     icon: Terminal,
   },
   branding: {
     bg: "bg-[#FC5A78]",
     text: "text-white",
     accentText: "text-[#FC5A78]",
+    laserColor: "#F43F5E",
     icon: Asterisk,
   },
 };
@@ -68,7 +74,7 @@ function WithoutGogoStage({ service }: { service: ServiceKey }) {
   const copy = t.simulator.services[service];
 
   return (
-    <div className="h-full min-h-[430px] rounded-[32px] bg-[#ECECF2] px-8 py-8 sm:px-14 sm:py-10 select-none flex flex-col justify-between">
+    <div className="h-full min-h-[430px] rounded-[32px] bg-[#0A0A10] px-8 py-8 sm:px-14 sm:py-10 select-none flex flex-col justify-between">
       {/* Top Status Bar (Mirrors WithGogoStage) */}
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FC5A78] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
@@ -83,12 +89,12 @@ function WithoutGogoStage({ service }: { service: ServiceKey }) {
       {/* Central Visual + Aligned Metrics */}
       <div className="my-6 grid gap-6 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5 space-y-4">
-          <h3 className="text-2xl font-bold tracking-tight text-zinc-700 sm:text-3xl leading-tight">
+          <h3 className="text-2xl font-bold tracking-tight text-zinc-300 sm:text-3xl leading-tight">
             {copy.withoutTitle}
           </h3>
           <ul className="space-y-2.5">
             {copy.withoutPoints.map((pt) => (
-              <li key={pt} className="flex items-center gap-2.5 text-sm text-zinc-600">
+              <li key={pt} className="flex items-center gap-2.5 text-sm text-zinc-400">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-[#FC5A78]" />
                 <span>{pt}</span>
               </li>
@@ -121,7 +127,7 @@ function WithoutGogoStage({ service }: { service: ServiceKey }) {
           {service === "ai" && (
             <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/65 p-8 text-center">
               <AlertTriangle className="mx-auto h-10 w-10 text-[#FC5A78]" />
-              <p className="mt-3 font-mono text-sm font-semibold text-zinc-700">
+              <p className="mt-3 font-mono text-sm font-semibold text-zinc-300">
                 27 Unread DMs · 18 Unentered Bills
               </p>
               <p className="mt-1 text-xs text-zinc-500">
@@ -133,14 +139,14 @@ function WithoutGogoStage({ service }: { service: ServiceKey }) {
           {service === "software" && (
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3 font-mono text-xs">
-                <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/65 p-4 text-zinc-600">
+                <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/65 p-4 text-zinc-400">
                   Stock_Final_v4.xlsx
                 </div>
-                <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/65 p-4 text-zinc-600">
+                <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/65 p-4 text-zinc-400">
                   Paper Receipt #402
                 </div>
               </div>
-              <div className="rounded-2xl bg-[#FC5A78]/15 px-4 py-3.5 text-center font-mono text-xs font-semibold text-[#D93654]">
+              <div className="rounded-2xl bg-[#FC5A78]/15 px-4 py-3.5 text-center font-mono text-xs font-semibold text-[#FDA4AF]">
                 14 Stock Discrepancies · Unreconciled Cash
               </div>
             </div>
@@ -148,7 +154,7 @@ function WithoutGogoStage({ service }: { service: ServiceKey }) {
 
           {service === "branding" && (
             <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/65 p-8 text-center space-y-3">
-              <p className="font-mono text-sm font-semibold text-zinc-600">
+              <p className="font-mono text-sm font-semibold text-zinc-400">
                 Mismatched Flyers · Low Recall
               </p>
               <div className="flex justify-center gap-2.5 opacity-60">
@@ -188,10 +194,10 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
   const ServiceIcon = style.icon;
 
   return (
-    <div className="h-full min-h-[430px] rounded-[32px] bg-[#F7F7FA] px-8 py-8 sm:px-14 sm:py-10 select-none flex flex-col justify-between">
+    <div className="h-full min-h-[430px] rounded-[32px] bg-[#0F0F16] px-8 py-8 sm:px-14 sm:py-10 select-none flex flex-col justify-between">
       {/* Top Status Bar */}
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[11px] font-semibold text-[#8C67CE]">
+        <span className="font-mono text-[11px] font-semibold text-[#B79CF0]">
           GOGO UNIFIED SYSTEM
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#15AD41] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
@@ -209,13 +215,13 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
             >
               <ServiceIcon className="h-4 w-4" />
             </span>
-            <h3 className="text-2xl font-bold tracking-tight text-[#18181B] sm:text-3xl leading-tight">
+            <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl leading-tight">
               {copy.withTitle}
             </h3>
           </div>
           <ul className="space-y-2.5">
             {copy.withPoints.map((pt) => (
-              <li key={pt} className="flex items-center gap-2.5 text-sm text-zinc-700">
+              <li key={pt} className="flex items-center gap-2.5 text-sm text-zinc-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15AD41]" />
                 <span>{pt}</span>
               </li>
@@ -226,10 +232,10 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
         <div className="lg:col-span-7">
           {service === "web" && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-2xl bg-white p-4 shadow-xs">
+              <div className="flex items-center justify-between rounded-2xl bg-[#171722] p-4 shadow-xs">
                 <div className="flex items-center gap-2.5">
                   <Globe className="h-4 w-4 text-[#FBCA00]" />
-                  <span className="font-mono text-xs font-semibold text-[#18181B]">
+                  <span className="font-mono text-xs font-semibold text-white">
                     store.ceylonbrand.lk · 0.4s
                   </span>
                 </div>
@@ -238,13 +244,13 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                   <span className="text-[11px] text-zinc-500">Live Cart Orders</span>
-                  <p className="mt-1 font-mono text-xl font-bold text-[#18181B]">
+                  <p className="mt-1 font-mono text-xl font-bold text-white">
                     {formatAmount(284500)}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                   <span className="text-[11px] text-zinc-500">WhatsApp Leads</span>
                   <p className="mt-1 font-mono text-xl font-bold text-[#15AD41]">
                     +42 Synced
@@ -257,11 +263,11 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
           {service === "ai" && (
             <div className="space-y-3">
               <Ai3dCore accentHex={0x8c67ce} className="h-[165px] sm:h-[180px]" />
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-3.5 shadow-xs text-xs">
-                <span className="font-medium text-[#18181B]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#171722] p-3.5 shadow-xs text-xs">
+                <span className="font-medium text-white">
                   Voice: &ldquo;Colombo stock check&rdquo; → 14 SKUs verified
                 </span>
-                <span className="rounded-full bg-[#8C67CE]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#8C67CE]">
+                <span className="rounded-full bg-[#8C67CE]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#B79CF0]">
                   &lt; 2s
                 </span>
               </div>
@@ -271,27 +277,27 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
           {service === "software" && (
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                   <div className="flex items-center justify-between text-[11px] text-zinc-500">
                     <span>Live Revenue</span>
                     <TrendingUp className="h-3.5 w-3.5 text-[#15AD41]" />
                   </div>
-                  <p className="mt-1.5 font-mono text-xl font-bold text-[#18181B]">
+                  <p className="mt-1.5 font-mono text-xl font-bold text-white">
                     {formatAmount(842500)}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                   <div className="flex items-center justify-between text-[11px] text-zinc-500">
                     <span>Net Profit</span>
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#8C67CE]" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#B79CF0]" />
                   </div>
                   <p className="mt-1.5 font-mono text-xl font-bold text-[#15AD41]">
                     {formatAmount(186400)}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 shadow-xs text-xs">
-                <span className="font-medium text-[#18181B]">
+              <div className="flex items-center justify-between rounded-2xl bg-[#171722] px-4 py-3.5 shadow-xs text-xs">
+                <span className="font-medium text-white">
                   POS → Warehouse → General Ledger
                 </span>
                 <span className="font-mono font-semibold text-[#15AD41]">
@@ -330,7 +336,7 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
 
       {/* Bottom Metric Strip */}
       <div className="flex items-center justify-between pt-2">
-        <div className="inline-flex items-baseline gap-3 rounded-2xl bg-white px-5 py-2.5 shadow-xs">
+        <div className="inline-flex items-baseline gap-3 rounded-2xl bg-[#171722] px-5 py-2.5 shadow-xs">
           <span className="text-xs font-medium text-zinc-500">
             {copy.withMetricLabel}
           </span>
@@ -352,6 +358,7 @@ export function GogoSimulatorSection() {
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+  const surfaceCardRef = useRef<HTMLDivElement>(null);
 
   // GPU-accelerated spring motion value (50% default center split)
   const rawSplit = useMotionValue(50);
@@ -455,8 +462,34 @@ export function GogoSimulatorSection() {
   };
 
   return (
-    <section id="simulator" className="relative bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="simulator"
+      className="relative overflow-hidden bg-[#060609] pt-20 pb-24 sm:pt-28 sm:pb-32"
+    >
+      {/* Section-wide LaserFlow: beam fades in from the hero above and lands on the split-screen card */}
+      <div className="laser-seamless-mask pointer-events-none absolute inset-0 z-0">
+        <LaserFlow
+          surfaceRef={surfaceCardRef}
+          beamPosition={0.7}
+          color={serviceStyles[activeService].laserColor}
+          intensity={2}
+          beamWidth={1.5}
+          flare={1.5}
+          spread={1.6}
+          spill={1.15}
+          fog={0.3}
+          dust={1.6}
+          streaks={1.5}
+          pulse={1.5}
+          speed={1.5}
+          revealImage="/references/Cover.webp"
+          revealRadius={220}
+          revealOpacity={0.3}
+          theme="dark"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={t.simulator.eyebrow}
           title={t.simulator.title}
@@ -479,7 +512,7 @@ export function GogoSimulatorSection() {
                   "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all cursor-pointer",
                   active
                     ? `${sStyle.bg} ${sStyle.text} shadow-[0_12px_30px_rgba(24,24,27,0.14)] scale-105`
-                    : "bg-[#F7F7FA] text-zinc-700 hover:bg-[#EEEEF4]"
+                    : "bg-[#0F0F16] text-zinc-300 hover:bg-[#1C1C28]"
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -488,9 +521,12 @@ export function GogoSimulatorSection() {
             );
           })}
         </div>
+      </div>
 
+      {/* Full-Width LaserFlow Arena Connecting Directly Onto Split-Screen Surface */}
+      <div className="relative mt-10 pb-12 sm:pb-16">
         {/* Cursor-Sweep & Draggable Split-Screen Comparison Stage */}
-        <div className="mt-8 px-3 sm:px-6">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-12 lg:px-16">
           <div
             ref={stageRef}
             onPointerMove={handlePointerMove}
@@ -500,8 +536,11 @@ export function GogoSimulatorSection() {
             onPointerLeave={handlePointerLeave}
             className="relative rounded-[32px] cursor-ew-resize touch-pan-y"
           >
-            {/* Inner Clipped Cards Container */}
-            <div className="relative overflow-hidden rounded-[32px] shadow-[0_24px_70px_rgba(24,24,27,0.08)]">
+            {/* Inner Clipped Cards Container (LaserFlow landing surface) */}
+            <div
+              ref={surfaceCardRef}
+              className="relative overflow-hidden rounded-[32px] shadow-[0_24px_70px_rgba(24,24,27,0.09)]"
+            >
               {/* Right Side (Base): With GOGO */}
               <WithGogoStage service={activeService} />
 
@@ -554,7 +593,7 @@ export function GogoSimulatorSection() {
           </div>
 
           {/* Quick Snap Controls */}
-          <div className="mt-4 flex items-center justify-between px-2 text-xs text-zinc-500">
+          <div className="mt-5 flex items-center justify-between px-2 text-xs text-zinc-500">
             <button
               type="button"
               onClick={() => {
@@ -571,7 +610,7 @@ export function GogoSimulatorSection() {
                 rawSplit.set(50);
                 setHasInteracted(true);
               }}
-              className="font-mono text-[11px] text-zinc-500 hover:text-[#18181B] cursor-pointer"
+              className="font-mono text-[11px] text-zinc-500 hover:text-white cursor-pointer"
             >
               50 / 50 Split
             </button>

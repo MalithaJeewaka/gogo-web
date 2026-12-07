@@ -14,7 +14,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <LocaleCurrencyProvider>
         <SimulatorProvider>
           <DemoModalProvider>
-            <div className="flex min-h-screen flex-col bg-white text-[#18181B]">
+            <div className="flex min-h-screen flex-col bg-[#060609] text-[#F4F4F6]">
               <Navbar />
               <main className="flex-1">{children}</main>
               <Footer />

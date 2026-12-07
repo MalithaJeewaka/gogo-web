@@ -73,7 +73,7 @@ export function BiCommandCenter() {
   const moneyPrefix = currency === "LKR" ? "Rs. " : "$";
 
   return (
-    <section id="bi-command" className="relative bg-white py-20 sm:py-28">
+    <section id="bi-command" className="relative bg-[#060609] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
@@ -86,7 +86,7 @@ export function BiCommandCenter() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#FBCA00]" />
               {t.bi.demoTag} · {currency}
             </Badge>
-            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#F7F7FA] p-1">
+            <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#0F0F16] p-1">
               {modes.map((m) => (
                 <button
                   key={m.key}
@@ -96,7 +96,7 @@ export function BiCommandCenter() {
                     "rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                     activeMode === m.key
                       ? "bg-[#18181B] text-white shadow-xs"
-                      : "text-zinc-600 hover:text-[#18181B]"
+                      : "text-zinc-400 hover:text-white"
                   )}
                 >
                   {m.label}
@@ -112,16 +112,16 @@ export function BiCommandCenter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.45 }}
-          className="mt-10 rounded-[32px] bg-[#F7F7FA] p-5 sm:p-8"
+          className="mt-10 rounded-[32px] bg-[#0F0F16] p-5 sm:p-8"
         >
           {/* 4 KPI Cards (Borderless white islands inside #F7F7FA) */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl bg-white p-5 shadow-xs">
+            <div className="rounded-2xl bg-[#171722] p-5 shadow-xs">
               <div className="flex items-center justify-between text-xs text-zinc-500">
                 <span>{t.bi.revenue}</span>
                 <TrendingUp className="h-4 w-4 text-[#15AD41]" />
               </div>
-              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#18181B]">
+              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-white">
                 <AnimatedCounter value={revVal} prefix={moneyPrefix} />
               </p>
               <p className="mt-1 text-[11px] font-medium text-[#15AD41]">
@@ -129,25 +129,25 @@ export function BiCommandCenter() {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-xs">
+            <div className="rounded-2xl bg-[#171722] p-5 shadow-xs">
               <div className="flex items-center justify-between text-xs text-zinc-500">
                 <span>{t.bi.profit}</span>
-                <Activity className="h-4 w-4 text-[#8C67CE]" />
+                <Activity className="h-4 w-4 text-[#B79CF0]" />
               </div>
-              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#18181B]">
+              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-white">
                 <AnimatedCounter value={profVal} prefix={moneyPrefix} />
               </p>
-              <p className="mt-1 text-[11px] font-medium text-[#8C67CE]">
+              <p className="mt-1 text-[11px] font-medium text-[#B79CF0]">
                 {dataset.kpis.marginPct}
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-xs">
+            <div className="rounded-2xl bg-[#171722] p-5 shadow-xs">
               <div className="flex items-center justify-between text-xs text-zinc-500">
                 <span>{t.bi.collected}</span>
-                <Wallet className="h-4 w-4 text-[#8C67CE]" />
+                <Wallet className="h-4 w-4 text-[#B79CF0]" />
               </div>
-              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#18181B]">
+              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-white">
                 <AnimatedCounter value={cashVal} prefix={moneyPrefix} />
               </p>
               <p className="mt-1 text-[11px] text-zinc-500">
@@ -155,12 +155,12 @@ export function BiCommandCenter() {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-xs">
+            <div className="rounded-2xl bg-[#171722] p-5 shadow-xs">
               <div className="flex items-center justify-between text-xs text-zinc-500">
                 <span>{t.bi.outstanding}</span>
                 <Clock className="h-4 w-4 text-[#FC5A78]" />
               </div>
-              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#18181B]">
+              <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-white">
                 <AnimatedCounter value={outVal} prefix={moneyPrefix} />
               </p>
               <p className="mt-1 text-[11px] font-medium text-[#FC5A78]">
@@ -171,12 +171,12 @@ export function BiCommandCenter() {
 
           {/* Chart + Interactive Action Centre */}
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7 rounded-2xl bg-white p-5 shadow-xs">
+            <div className="lg:col-span-7 rounded-2xl bg-[#171722] p-5 shadow-xs">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-[#18181B]">
+                <h3 className="text-sm font-semibold text-white">
                   Sales &amp; Gross Profit ({currency})
                 </h3>
-                <div className="flex items-center gap-3 text-[11px] text-zinc-600">
+                <div className="flex items-center gap-3 text-[11px] text-zinc-400">
                   <span className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-[#8C67CE]" />
                     Revenue
@@ -260,8 +260,8 @@ export function BiCommandCenter() {
                 </ResponsiveContainer>
               </div>
 
-              <div className="mt-4 flex items-center justify-between rounded-xl bg-[#F7F7FA] px-4 py-2.5 text-xs">
-                <span className="text-zinc-600">Inventory Health</span>
+              <div className="mt-4 flex items-center justify-between rounded-xl bg-[#0F0F16] px-4 py-2.5 text-xs">
+                <span className="text-zinc-400">Inventory Health</span>
                 <span className="font-mono font-semibold text-[#15AD41]">
                   {dataset.inventoryHealth.healthyPct}% Optimal ·{" "}
                   {dataset.inventoryHealth.lowStockCount} Low Stock
@@ -269,16 +269,16 @@ export function BiCommandCenter() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-white p-5 shadow-xs flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-2xl bg-[#171722] p-5 shadow-xs flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-[#8C67CE]" />
-                    <h3 className="text-sm font-semibold text-[#18181B]">
+                    <ShieldAlert className="h-4 w-4 text-[#B79CF0]" />
+                    <h3 className="text-sm font-semibold text-white">
                       {t.bi.actionTitle}
                     </h3>
                   </div>
-                  <span className="font-mono text-[10px] font-semibold text-[#8C67CE]">
+                  <span className="font-mono text-[10px] font-semibold text-[#B79CF0]">
                     TAP TO ACT
                   </span>
                 </div>
@@ -295,8 +295,8 @@ export function BiCommandCenter() {
                         className={cn(
                           "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-all cursor-pointer",
                           isSelected
-                            ? "bg-[#8C67CE]/12 text-[#18181B]"
-                            : "bg-[#F7F7FA] hover:bg-[#EFEFF6]"
+                            ? "bg-[#8C67CE]/12 text-white"
+                            : "bg-[#0F0F16] hover:bg-[#1C1C28]"
                         )}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -310,7 +310,7 @@ export function BiCommandCenter() {
                           <span
                             className={cn(
                               "truncate text-xs font-medium",
-                              isResolved ? "text-zinc-400 line-through" : "text-[#18181B]"
+                              isResolved ? "text-zinc-400 line-through" : "text-white"
                             )}
                           >
                             {item.label}
@@ -330,9 +330,9 @@ export function BiCommandCenter() {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mt-4 rounded-xl bg-[#F7F7FA] p-3.5 text-xs"
+                    className="mt-4 rounded-xl bg-[#0F0F16] p-3.5 text-xs"
                   >
-                    <p className="text-zinc-700">{selectedAction.recommendedAction}</p>
+                    <p className="text-zinc-300">{selectedAction.recommendedAction}</p>
                     <div className="mt-3 flex items-center justify-between">
                       <span className="font-mono text-[10px] font-semibold text-[#15AD41]">
                         {formatAmount(

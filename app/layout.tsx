@@ -4,7 +4,7 @@ import { companyConfig } from "@/lib/company";
 import { SiteShell } from "@/components/layout/site-shell";
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#060609",
   width: "device-width",
   initialScale: 1,
 };
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-white text-[#18181B]">
+    <html lang="en" className="dark h-full antialiased">
+      <body className="min-h-full flex flex-col bg-[#060609] text-[#F4F4F6]">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

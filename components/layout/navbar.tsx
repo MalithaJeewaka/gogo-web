@@ -126,10 +126,10 @@ export function Navbar() {
     >
       <div
         className={cn(
-          "mx-auto max-w-7xl rounded-full transition-all duration-300 pointer-events-auto",
+          "mx-auto max-w-7xl rounded-full border transition-all duration-300 pointer-events-auto",
           scrolled || activeMenu
-            ? "bg-white/90 shadow-[0_14px_40px_rgba(24,24,27,0.08)] backdrop-blur-2xl"
-            : "bg-white/75 shadow-[0_6px_24px_rgba(24,24,27,0.04)] backdrop-blur-xl"
+            ? "border-white/12 bg-[#0B0B11]/88 shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-2xl"
+            : "border-white/8 bg-[#0B0B11]/65 backdrop-blur-xl"
         )}
       >
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
@@ -138,24 +138,24 @@ export function Navbar() {
             className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C67CE]"
             onClick={() => setActiveMenu(null)}
           >
-            <GogoLogo size="sm" variant="light" />
+            <GogoLogo size="sm" variant="dark" />
           </Link>
 
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 text-[13px] font-medium text-zinc-600"
+            className="hidden lg:flex items-center gap-1 text-[13px] font-medium text-zinc-300"
           >
             <Link
               href={homePrefix}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-[#F7F7FA] hover:text-[#18181B]"
+              className="rounded-full px-3.5 py-2 transition-colors hover:bg-white/[0.07] hover:text-white"
             >
               {t.nav.home}
             </Link>
 
             <Link
               href={`${anchorPrefix}/#simulator`}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-[#F7F7FA] hover:text-[#18181B]"
+              className="rounded-full px-3.5 py-2 transition-colors hover:bg-white/[0.07] hover:text-white"
             >
               {t.nav.simulator}
             </Link>
@@ -167,8 +167,8 @@ export function Navbar() {
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors cursor-pointer",
                 activeMenu === "products"
-                  ? "bg-[#F7F7FA] text-[#8C67CE]"
-                  : "hover:bg-[#F7F7FA] hover:text-[#18181B]"
+                  ? "bg-white/10 text-white"
+                  : "hover:bg-white/[0.07] hover:text-white"
               )}
             >
               {t.nav.products}
@@ -187,8 +187,8 @@ export function Navbar() {
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors cursor-pointer",
                 activeMenu === "industries"
-                  ? "bg-[#F7F7FA] text-[#8C67CE]"
-                  : "hover:bg-[#F7F7FA] hover:text-[#18181B]"
+                  ? "bg-white/10 text-white"
+                  : "hover:bg-white/[0.07] hover:text-white"
               )}
             >
               {t.nav.industries}
@@ -202,14 +202,14 @@ export function Navbar() {
 
             <Link
               href={`${anchorPrefix}/#roi-calculator`}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-[#F7F7FA] hover:text-[#18181B]"
+              className="rounded-full px-3.5 py-2 transition-colors hover:bg-white/[0.07] hover:text-white"
             >
               {t.nav.roi}
             </Link>
 
             <Link
               href={`${anchorPrefix}/#assessment`}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-[#F7F7FA] hover:text-[#18181B]"
+              className="rounded-full px-3.5 py-2 transition-colors hover:bg-white/[0.07] hover:text-white"
             >
               {t.nav.contact}
             </Link>
@@ -217,26 +217,24 @@ export function Navbar() {
 
           {/* Language (EN/සිං), Currency (LKR/USD), Demo CTA */}
           <div className="flex items-center gap-2">
-            {/* Currency Auto-Detect Toggle */}
             <button
               type="button"
               onClick={toggleCurrency}
               title="Toggle Sri Lanka LKR / International USD"
-              className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F7F7FA] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#18181B] transition-colors hover:bg-[#EEEEF4] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-200 transition-colors hover:bg-white/10 cursor-pointer"
             >
               <Globe className="h-3 w-3 text-[#8C67CE]" />
               {currency === "LKR" ? "LKR Rs." : "USD $"}
             </button>
 
-            {/* EN / සිං Language Switcher */}
-            <div className="inline-flex rounded-full bg-[#F7F7FA] p-0.5 text-[11px] font-semibold">
+            <div className="inline-flex rounded-full border border-white/10 bg-white/[0.05] p-0.5 text-[11px] font-semibold">
               <Link
                 href="/"
                 className={cn(
                   "rounded-full px-2.5 py-1 transition-colors",
                   locale === "en"
-                    ? "bg-[#18181B] text-white"
-                    : "text-zinc-600 hover:text-[#18181B]"
+                    ? "bg-white text-[#060609]"
+                    : "text-zinc-400 hover:text-white"
                 )}
               >
                 EN
@@ -247,7 +245,7 @@ export function Navbar() {
                   "rounded-full px-2.5 py-1 transition-colors",
                   locale === "si"
                     ? "bg-[#8C67CE] text-white"
-                    : "text-zinc-600 hover:text-[#18181B]"
+                    : "text-zinc-400 hover:text-white"
                 )}
               >
                 සිං
@@ -268,7 +266,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F7F7FA] text-[#18181B] hover:bg-[#EEEEF4] lg:hidden cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white hover:bg-white/10 lg:hidden cursor-pointer"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -276,7 +274,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Desktop Mega Menus (Borderless #F7F7FA surfaces) */}
+      {/* Desktop Mega Menus */}
       <AnimatePresence>
         {activeMenu && (
           <motion.div
@@ -284,7 +282,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.985 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="mx-auto mt-2.5 hidden max-w-6xl rounded-3xl bg-white/95 p-6 shadow-[0_30px_80px_rgba(24,24,27,0.12)] backdrop-blur-2xl lg:block pointer-events-auto"
+            className="mx-auto mt-2.5 hidden max-w-6xl rounded-3xl border border-white/12 bg-[#0B0B12]/95 p-6 shadow-[0_30px_90px_rgba(0,0,0,0.85)] backdrop-blur-2xl lg:block pointer-events-auto"
           >
             {activeMenu === "products" && (
               <div className="grid grid-cols-3 gap-3">
@@ -295,20 +293,20 @@ export function Navbar() {
                       key={product.slug}
                       href={`/products/${product.slug}`}
                       onClick={() => setActiveMenu(null)}
-                      className="group rounded-2xl bg-[#F7F7FA] p-4 transition-all hover:bg-[#EFEFF6]"
+                      className="group rounded-2xl bg-[#14141E] p-4 transition-all hover:bg-[#1B1B28]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#8C67CE] shadow-xs">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.06] text-[#D8C4FF]">
                           <Icon className="h-4 w-4" />
                         </div>
-                        <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-zinc-700">
+                        <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-zinc-300">
                           {product.status}
                         </span>
                       </div>
-                      <h4 className="mt-3 text-sm font-semibold text-[#18181B] group-hover:text-[#8C67CE]">
+                      <h4 className="mt-3 text-sm font-semibold text-white group-hover:text-[#D8C4FF]">
                         {product.shortName}
                       </h4>
-                      <p className="mt-1 text-xs text-zinc-600 line-clamp-1">
+                      <p className="mt-1 text-xs text-zinc-400 line-clamp-1">
                         {product.tagline}
                       </p>
                     </Link>
@@ -326,12 +324,12 @@ export function Navbar() {
                       key={ind.slug}
                       href={`/industries/${ind.slug}`}
                       onClick={() => setActiveMenu(null)}
-                      className="group flex items-center gap-3 rounded-xl bg-[#F7F7FA] p-3 transition-all hover:bg-[#EFEFF6]"
+                      className="group flex items-center gap-3 rounded-xl bg-[#14141E] p-3 transition-all hover:bg-[#1B1B28]"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#8C67CE]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-[#D8C4FF]">
                         <Icon className="h-4 w-4" />
                       </div>
-                      <p className="truncate text-xs font-semibold text-[#18181B] group-hover:text-[#8C67CE]">
+                      <p className="truncate text-xs font-semibold text-white group-hover:text-[#D8C4FF]">
                         {ind.shortName}
                       </p>
                     </Link>
@@ -351,51 +349,51 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-h-[82vh] overflow-y-auto rounded-3xl bg-white/95 p-5 shadow-2xl backdrop-blur-2xl lg:hidden pointer-events-auto"
+            className="mx-auto mt-2 max-h-[82vh] overflow-y-auto rounded-3xl border border-white/12 bg-[#0B0B12]/95 p-5 shadow-2xl backdrop-blur-2xl lg:hidden pointer-events-auto"
           >
             <div className="flex flex-col gap-1.5">
               <Link
                 href={homePrefix}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#18181B] hover:bg-[#F7F7FA]"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
               >
                 {t.nav.home}
               </Link>
               <Link
                 href={`${anchorPrefix}/#simulator`}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#18181B] hover:bg-[#F7F7FA]"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
               >
                 {t.nav.simulator}
               </Link>
               <Link
                 href={`${anchorPrefix}/#products`}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#18181B] hover:bg-[#F7F7FA]"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
               >
                 {t.nav.products}
               </Link>
               <Link
                 href={`${anchorPrefix}/#industries`}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#18181B] hover:bg-[#F7F7FA]"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
               >
                 {t.nav.industries}
               </Link>
               <Link
                 href={`${anchorPrefix}/#roi-calculator`}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#18181B] hover:bg-[#F7F7FA]"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
               >
                 {t.nav.roi}
               </Link>
 
-              <div className="mt-2 flex items-center justify-between rounded-xl bg-[#F7F7FA] px-3.5 py-2.5">
-                <span className="text-xs font-medium text-zinc-600">Currency</span>
+              <div className="mt-2 flex items-center justify-between rounded-xl bg-white/[0.05] px-3.5 py-2.5">
+                <span className="text-xs font-medium text-zinc-400">Currency</span>
                 <button
                   type="button"
                   onClick={toggleCurrency}
-                  className="rounded-full bg-white px-3 py-1 font-mono text-xs font-semibold text-[#18181B] shadow-xs cursor-pointer"
+                  className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-white cursor-pointer"
                 >
                   {currency === "LKR" ? "Sri Lanka (LKR)" : "International (USD)"}
                 </button>

@@ -54,12 +54,12 @@ export function AssessmentSection() {
   };
 
   const fieldClass =
-    "w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-zinc-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8C67CE]";
+    "w-full rounded-xl bg-[#171722] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8C67CE]";
 
   return (
-    <section id="assessment" className="relative bg-white py-20 sm:py-28">
+    <section id="assessment" className="relative bg-[#060609] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[36px] bg-[#F7F7FA] p-6 sm:p-12">
+        <div className="rounded-[36px] bg-[#0F0F16] p-6 sm:p-12">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-6">
               <SectionHeader
@@ -68,8 +68,8 @@ export function AssessmentSection() {
                 description={t.assessment.subtitle}
               />
 
-              <div className="rounded-2xl bg-white p-5 shadow-xs space-y-3">
-                <p className="text-xs font-semibold text-[#18181B]">
+              <div className="rounded-2xl bg-[#171722] p-5 shadow-xs space-y-3">
+                <p className="text-xs font-semibold text-white">
                   Prefer instant messaging?
                 </p>
                 <Button variant="secondary" size="md" className="w-full" asChild>
@@ -88,15 +88,15 @@ export function AssessmentSection() {
 
             <div className="lg:col-span-7">
               {submittedRef ? (
-                <div className="rounded-3xl bg-white p-10 text-center shadow-xs space-y-4">
+                <div className="rounded-3xl bg-[#171722] p-10 text-center shadow-xs space-y-4">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-[#15AD41]" />
                   <span className="inline-block rounded-full bg-[#15AD41]/12 px-3 py-1 font-mono text-xs font-semibold text-[#15AD41]">
                     REF: {submittedRef}
                   </span>
-                  <h3 className="text-2xl font-bold text-[#18181B]">
+                  <h3 className="text-2xl font-bold text-white">
                     Assessment Request Confirmed
                   </h3>
-                  <p className="text-sm text-zinc-600">
+                  <p className="text-sm text-zinc-400">
                     Thank you, {formState.fullName}. Our team will contact you shortly.
                   </p>
                   <Button
@@ -110,14 +110,14 @@ export function AssessmentSection() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {error && (
-                    <div className="rounded-xl bg-[#FC5A78]/12 px-4 py-3 text-xs font-medium text-[#D93654]">
+                    <div className="rounded-xl bg-[#FC5A78]/12 px-4 py-3 text-xs font-medium text-[#FDA4AF]">
                       {error}
                     </div>
                   )}
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="assess-name" className="mb-1.5 block text-xs font-medium text-zinc-700">
+                      <label htmlFor="assess-name" className="mb-1.5 block text-xs font-medium text-zinc-300">
                         Full name *
                       </label>
                       <input
@@ -133,7 +133,7 @@ export function AssessmentSection() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="assess-company" className="mb-1.5 block text-xs font-medium text-zinc-700">
+                      <label htmlFor="assess-company" className="mb-1.5 block text-xs font-medium text-zinc-300">
                         Company name *
                       </label>
                       <input
@@ -152,7 +152,7 @@ export function AssessmentSection() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="assess-industry" className="mb-1.5 block text-xs font-medium text-zinc-700">
+                      <label htmlFor="assess-industry" className="mb-1.5 block text-xs font-medium text-zinc-300">
                         Industry *
                       </label>
                       <select
@@ -172,7 +172,7 @@ export function AssessmentSection() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="assess-phone" className="mb-1.5 block text-xs font-medium text-zinc-700">
+                      <label htmlFor="assess-phone" className="mb-1.5 block text-xs font-medium text-zinc-300">
                         Contact number *
                       </label>
                       <input
@@ -194,7 +194,7 @@ export function AssessmentSection() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="assess-email" className="mb-1.5 block text-xs font-medium text-zinc-700">
+                      <label htmlFor="assess-email" className="mb-1.5 block text-xs font-medium text-zinc-300">
                         Email *
                       </label>
                       <input
@@ -210,7 +210,7 @@ export function AssessmentSection() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="assess-solution" className="mb-1.5 block text-xs font-medium text-zinc-700">
+                      <label htmlFor="assess-solution" className="mb-1.5 block text-xs font-medium text-zinc-300">
                         Preferred solution *
                       </label>
                       <select
@@ -236,7 +236,7 @@ export function AssessmentSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="assess-challenge" className="mb-1.5 block text-xs font-medium text-zinc-700">
+                    <label htmlFor="assess-challenge" className="mb-1.5 block text-xs font-medium text-zinc-300">
                       Biggest business challenge *
                     </label>
                     <textarea
@@ -257,7 +257,7 @@ export function AssessmentSection() {
 
                   <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                     <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#8C67CE]" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#B79CF0]" />
                       Confidential &amp; secure
                     </span>
                     <Button

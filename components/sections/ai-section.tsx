@@ -159,7 +159,7 @@ export function AiSection() {
                   <h3 className="text-lg font-semibold text-zinc-950 dark:text-white">
                     {selectedAi.title}
                   </h3>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-300">
+                  <p className="text-xs text-zinc-400 dark:text-zinc-300">
                     {selectedAi.description}
                   </p>
                   <div className="inline-block rounded-full border border-zinc-200 bg-[#FAFAFC] px-3.5 py-1.5 font-mono text-[10px] text-violet-700 dark:border-white/10 dark:bg-black/50 dark:text-indigo-200">
@@ -187,7 +187,7 @@ export function AiSection() {
                         "flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer",
                         active
                           ? "border-[#8A64D6] bg-violet-50/90 text-zinc-950 shadow-sm dark:border-violet-400/60 dark:bg-violet-500/15 dark:text-white"
-                          : "border-zinc-200 bg-[#FAFAFC] text-zinc-700 hover:border-zinc-300 dark:border-white/8 dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/20"
+                          : "border-zinc-200 bg-[#FAFAFC] text-zinc-300 hover:border-zinc-300 dark:border-white/8 dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/20"
                       )}
                     >
                       <Icon

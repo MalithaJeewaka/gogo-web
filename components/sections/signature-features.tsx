@@ -113,7 +113,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
         {rows.map((r) => (
           <div
             key={r.label}
-            className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/8 dark:bg-white/[0.02]"
+            className="rounded-xl border border-zinc-200 bg-[#171722] p-3.5 dark:border-white/8 dark:bg-white/[0.02]"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-medium text-zinc-950 dark:text-white">{r.label}</span>
@@ -172,7 +172,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
               <p className="font-mono text-[11px] font-semibold text-rose-700 dark:text-rose-300">
                 {item.rule}
               </p>
-              <p className="mt-1 text-xs text-zinc-800 dark:text-zinc-200">{item.event}</p>
+              <p className="mt-1 text-xs text-zinc-200 dark:text-zinc-200">{item.event}</p>
             </div>
             <span className="shrink-0 rounded-full border border-rose-300 bg-rose-100 px-2.5 py-0.5 font-mono text-[10px] font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200">
               {item.severity}
@@ -187,7 +187,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs text-zinc-700 dark:text-zinc-300">
+          <span className="font-mono text-xs text-zinc-300 dark:text-zinc-300">
             Visual Rule Pipeline
           </span>
           <button
@@ -197,7 +197,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
               "rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition-colors cursor-pointer",
               workflowActive
                 ? "bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30"
-                : "bg-zinc-200 text-zinc-600 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-400 dark:border-white/10"
+                : "bg-zinc-200 text-zinc-400 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-400 dark:border-white/10"
             )}
           >
             {workflowActive ? "ACTIVE" : "PAUSED"}
@@ -217,7 +217,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
                 0{i + 1} · {node.step}
               </span>
               <p className="mt-1 text-xs font-semibold text-zinc-950 dark:text-white">{node.title}</p>
-              <p className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400">{node.sub}</p>
+              <p className="mt-1 text-[11px] text-zinc-400 dark:text-zinc-400">{node.sub}</p>
             </div>
           ))}
         </div>
@@ -232,9 +232,9 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
     return (
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+          <div className="rounded-xl border border-zinc-200 bg-[#171722] p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
             <div className="flex justify-between text-xs">
-              <span className="text-zinc-600 dark:text-zinc-400">Debtor Collection</span>
+              <span className="text-zinc-400 dark:text-zinc-400">Debtor Collection</span>
               <span className="font-mono font-medium text-zinc-950 dark:text-white">{collectionDays} days</span>
             </div>
             <Slider
@@ -246,9 +246,9 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
               onValueChange={(v) => setCollectionDays(v[0] ?? 21)}
             />
           </div>
-          <div className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+          <div className="rounded-xl border border-zinc-200 bg-[#171722] p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
             <div className="flex justify-between text-xs">
-              <span className="text-zinc-600 dark:text-zinc-400">Inventory Spend</span>
+              <span className="text-zinc-400 dark:text-zinc-400">Inventory Spend</span>
               <span className="font-mono font-medium text-zinc-950 dark:text-white">{formatLKR(restockSpend)}</span>
             </div>
             <Slider
@@ -264,7 +264,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
 
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-violet-200 bg-violet-50/70 p-4 dark:border-violet-500/25 dark:bg-violet-500/[0.06]">
           <div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">Projected 30-Day Closing Cash (Demo)</p>
+            <p className="text-xs text-zinc-400 dark:text-zinc-400">Projected 30-Day Closing Cash (Demo)</p>
             <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-white">
               {formatLKR(projectedBalance)}
             </p>
@@ -296,7 +296,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
           return (
             <div
               key={item.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.03]"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-[#171722] p-3.5 dark:border-white/10 dark:bg-white/[0.03]"
             >
               <div>
                 <p className="text-xs font-semibold text-zinc-950 dark:text-white">{item.title}</p>
@@ -356,12 +356,12 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
         {chain.map((step) => (
           <div
             key={step.stage}
-            className="rounded-xl border border-zinc-200 bg-white p-3 dark:border-white/10 dark:bg-white/[0.02]"
+            className="rounded-xl border border-zinc-200 bg-[#171722] p-3 dark:border-white/10 dark:bg-white/[0.02]"
           >
             <p className="font-mono text-[11px] font-semibold text-[#8A64D6] dark:text-violet-300">
               {step.stage}
             </p>
-            <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">{step.meta}</p>
+            <p className="mt-1 text-xs text-zinc-300 dark:text-zinc-300">{step.meta}</p>
           </div>
         ))}
       </div>
@@ -379,9 +379,9 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
         {buckets.map((b) => (
           <div
             key={b.label}
-            className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.02]"
+            className="rounded-xl border border-zinc-200 bg-[#171722] p-3.5 dark:border-white/10 dark:bg-white/[0.02]"
           >
-            <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{b.label}</p>
+            <p className="text-[11px] text-zinc-400 dark:text-zinc-400">{b.label}</p>
             <p className="mt-2 font-mono text-lg font-bold text-zinc-950 dark:text-white">{b.count}</p>
             <p className="mt-1 font-mono text-[11px] font-medium text-[#8A64D6] dark:text-violet-300">{b.value}</p>
           </div>
@@ -407,7 +407,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
               "flex-1 rounded-xl border p-2.5 text-left transition-all cursor-pointer",
               replayIndex === idx
                 ? "border-[#8A64D6] bg-violet-50 dark:border-violet-400/60 dark:bg-violet-500/15"
-                : "border-zinc-200 bg-white opacity-75 hover:opacity-100 dark:border-white/8 dark:bg-white/[0.02] dark:opacity-70"
+                : "border-zinc-200 bg-[#171722] opacity-75 hover:opacity-100 dark:border-white/8 dark:bg-white/[0.02] dark:opacity-70"
             )}
           >
             <p className="font-mono text-[10px] font-semibold text-[#8A64D6] dark:text-violet-300">{ev.time}</p>
@@ -415,7 +415,7 @@ function FeatureInteractiveStage({ featureId }: { featureId: string }) {
           </button>
         ))}
       </div>
-      <div className="rounded-xl border border-zinc-200 bg-white p-3.5 text-xs dark:border-white/10 dark:bg-black/50">
+      <div className="rounded-xl border border-zinc-200 bg-[#171722] p-3.5 text-xs dark:border-white/10 dark:bg-black/50">
         <p className="font-medium text-zinc-950 dark:text-white">{timeline[replayIndex].action}</p>
         <p className="mt-1 font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-300">
           Snapshot: {timeline[replayIndex].diff}
@@ -433,7 +433,7 @@ export function SignatureFeaturesSection() {
   return (
     <section
       id="signature-features"
-      className="relative border-t border-zinc-200/80 bg-white dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32"
+      className="relative border-t border-zinc-200/80 bg-[#171722] dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -457,7 +457,7 @@ export function SignatureFeaturesSection() {
                   "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all cursor-pointer",
                   active
                     ? "border-[#8A64D6] bg-[#8A64D6] text-white shadow-[0_8px_24px_rgba(138,100,214,0.28)]"
-                    : "border-zinc-200 bg-[#FAFAFC] text-zinc-700 hover:border-zinc-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/25"
+                    : "border-zinc-200 bg-[#FAFAFC] text-zinc-300 hover:border-zinc-300 hover:bg-[#171722] dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/25"
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -470,7 +470,7 @@ export function SignatureFeaturesSection() {
         {/* Centered 3D Tilted Interactive Stage */}
         <div className="mt-8">
           <TiltCard3D intensity={5} className="group">
-            <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#0a0a11] dark:shadow-2xl">
+            <div className="rounded-3xl border border-zinc-200 bg-[#171722] p-6 sm:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#0a0a11] dark:shadow-2xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeFeature.id}
@@ -488,13 +488,13 @@ export function SignatureFeaturesSection() {
                         {activeFeature.name}
                       </h3>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[10px] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[10px] text-zinc-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400">
                       <AlertTriangle className="h-3 w-3 text-[#8A64D6] dark:text-violet-300" />
                       3D INTERACTIVE SANDBOX
                     </span>
                   </div>
 
-                  <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-300">
+                  <p className="mt-3 text-sm text-zinc-400 dark:text-zinc-300">
                     {activeFeature.description}
                   </p>
 

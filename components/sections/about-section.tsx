@@ -8,7 +8,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-t border-zinc-200/80 bg-white dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32"
+      className="relative border-t border-zinc-200/80 bg-[#171722] dark:border-white/8 dark:bg-[#050507] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -27,7 +27,7 @@ export function AboutSection() {
               Building tomorrow&apos;s businesses, today.
             </h2>
 
-            <p className="text-base leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-lg">
+            <p className="text-base leading-relaxed text-zinc-300 dark:text-zinc-300 sm:text-lg">
               We are a Sri Lankan technology company combining modern software engineering, commercial insight, thoughtful design, and artificial intelligence to redefine how businesses operate and grow.
             </p>
           </motion.div>
@@ -63,7 +63,7 @@ export function AboutSection() {
                     <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    <p className="text-xs text-zinc-400 dark:text-zinc-400">
                       {pillar.micro}
                     </p>
                   </div>

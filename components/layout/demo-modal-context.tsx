@@ -75,13 +75,16 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
+  const inputClass =
+    "w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#8C67CE] focus:outline-none";
+
   return (
     <DemoModalContext.Provider value={{ openDemoModal }}>
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full bg-[#8C67CE]/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#6F48B5]">
+            <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full bg-[#8C67CE]/18 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#D8C4FF]">
               Private Walkthrough
             </div>
             <DialogTitle className="text-2xl">Book a Free Live Demo</DialogTitle>
@@ -91,15 +94,15 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
           </DialogHeader>
 
           {submitted ? (
-            <div className="mt-4 rounded-2xl bg-[#15AD41]/10 p-6 text-center">
+            <div className="mt-4 rounded-2xl border border-[#15AD41]/30 bg-[#15AD41]/12 p-6 text-center">
               <CheckCircle2 className="mx-auto h-10 w-10 text-[#15AD41]" />
-              <h4 className="mt-3 text-lg font-semibold text-[#18181B]">
+              <h4 className="mt-3 text-lg font-semibold text-white">
                 Demo Request Received
               </h4>
-              <p className="mt-2 text-sm text-zinc-700">
+              <p className="mt-2 text-sm text-zinc-300">
                 Thank you, {fullName}. We will contact{" "}
-                <span className="font-semibold text-[#18181B]">{phone}</span> shortly regarding{" "}
-                <span className="font-medium text-[#8C67CE]">{interest}</span>.
+                <span className="font-semibold text-white">{phone}</span> shortly regarding{" "}
+                <span className="font-medium text-[#D8C4FF]">{interest}</span>.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>
@@ -122,14 +125,14 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
           ) : (
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               {error && (
-                <div className="rounded-xl bg-[#FC5A78]/12 px-4 py-3 text-xs text-[#D93654]">
+                <div className="rounded-xl bg-[#FC5A78]/15 px-4 py-3 text-xs text-[#FDA4AF]">
                   {error}
                 </div>
               )}
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
                     Full Name *
                   </label>
                   <input
@@ -138,11 +141,11 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Kasun Perera"
-                    className="w-full rounded-xl bg-[#F7F7FA] px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8C67CE]"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
                     Company Name *
                   </label>
                   <input
@@ -151,14 +154,14 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Ceylon Enterprises"
-                    className="w-full rounded-xl bg-[#F7F7FA] px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8C67CE]"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
                     WhatsApp / Phone *
                   </label>
                   <input
@@ -167,11 +170,11 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+94 77 123 4567"
-                    className="w-full rounded-xl bg-[#F7F7FA] px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8C67CE]"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+                  <label className="mb-1.5 block text-xs font-medium text-zinc-300">
                     Email *
                   </label>
                   <input
@@ -180,19 +183,19 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="director@company.lk"
-                    className="w-full rounded-xl bg-[#F7F7FA] px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8C67CE]"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+                <label className="mb-1.5 block text-xs font-medium text-zinc-300">
                   Primary Area of Interest
                 </label>
                 <select
                   value={interest}
                   onChange={(e) => setInterest(e.target.value)}
-                  className="w-full rounded-xl bg-[#F7F7FA] px-3.5 py-2.5 text-sm text-[#18181B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8C67CE]"
+                  className={inputClass}
                 >
                   <option value="Point of Sale & Retail Management">
                     Point of Sale &amp; Retail Management
@@ -216,7 +219,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#8C67CE]" />
                   Zero obligation · Confidential
                 </span>

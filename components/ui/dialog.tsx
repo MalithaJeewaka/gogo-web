@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-[#18181B]/35 backdrop-blur-md transition-opacity",
+      "fixed inset-0 z-50 bg-black/75 backdrop-blur-md transition-opacity",
       className
     )}
     {...props}
@@ -34,14 +34,14 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-white p-6 sm:p-8 shadow-[0_32px_90px_rgba(24,24,27,0.18)] focus:outline-none max-h-[90vh] overflow-y-auto",
+        "fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-white/12 bg-[#0C0C12] p-6 sm:p-8 shadow-[0_32px_90px_rgba(0,0,0,0.85)] focus:outline-none max-h-[90vh] overflow-y-auto",
         className
       )}
       {...props}
     >
       {children}
       <DialogPrimitive.Close
-        className="absolute right-5 top-5 rounded-full bg-[#F7F7FA] p-2 text-zinc-600 hover:bg-[#EEEEF4] hover:text-[#18181B] transition-colors focus:outline-none focus:ring-2 focus:ring-[#8C67CE] cursor-pointer"
+        className="absolute right-5 top-5 rounded-full bg-white/[0.06] p-2 text-zinc-400 hover:bg-white/12 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#8C67CE] cursor-pointer"
         aria-label="Close dialog"
       >
         <X className="h-4 w-4" />
@@ -65,7 +65,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-xl font-semibold tracking-tight text-[#18181B]",
+      "text-xl font-semibold tracking-tight text-white",
       className
     )}
     {...props}
@@ -79,7 +79,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-zinc-600", className)}
+    className={cn("text-sm text-zinc-400", className)}
     {...props}
   />
 ));

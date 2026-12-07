@@ -49,7 +49,7 @@ export function IndustriesSection() {
   const ActiveIcon = industryIcons[activeIndustry.iconName];
 
   return (
-    <section id="industries" className="relative bg-white py-20 sm:py-28">
+    <section id="industries" className="relative bg-[#060609] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={t.industries.eyebrow}
@@ -70,7 +70,7 @@ export function IndustriesSection() {
                   "inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer",
                   isSelected
                     ? "bg-[#8C67CE] text-white shadow-[0_8px_22px_rgba(140,103,206,0.28)]"
-                    : "bg-[#F7F7FA] text-zinc-700 hover:bg-[#EEEEF4]"
+                    : "bg-[#0F0F16] text-zinc-300 hover:bg-[#1C1C28]"
                 )}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -89,39 +89,39 @@ export function IndustriesSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
-                className="rounded-[32px] bg-[#F7F7FA] p-6 sm:p-10"
+                className="rounded-[32px] bg-[#0F0F16] p-6 sm:p-10"
               >
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-7 space-y-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#8C67CE] shadow-xs">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#171722] text-[#B79CF0] shadow-xs">
                         <ActiveIcon className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#8C67CE]">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B79CF0]">
                           {activeIndustry.name}
                         </span>
-                        <h3 className="text-xl font-bold text-[#18181B] sm:text-2xl">
+                        <h3 className="text-xl font-bold text-white sm:text-2xl">
                           {activeIndustry.headline}
                         </h3>
                       </div>
                     </div>
 
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-2xl bg-white p-4 shadow-xs">
+                      <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                         <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FC5A78]">
                           Friction Solved
                         </p>
-                        <p className="mt-1.5 text-xs text-zinc-700">
+                        <p className="mt-1.5 text-xs text-zinc-300">
                           {activeIndustry.problems[0]}
                         </p>
                       </div>
 
-                      <div className="rounded-2xl bg-white p-4 shadow-xs">
+                      <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                         <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#15AD41]">
                           Outcome
                         </p>
-                        <p className="mt-1.5 flex items-start gap-2 text-xs text-zinc-800">
+                        <p className="mt-1.5 flex items-start gap-2 text-xs text-zinc-200">
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15AD41]" />
                           <span>{activeIndustry.outcomes[0]}</span>
                         </p>
@@ -136,12 +136,12 @@ export function IndustriesSection() {
                     </Button>
                   </div>
 
-                  <div className="lg:col-span-5 rounded-2xl bg-white p-5 shadow-xs space-y-2.5">
+                  <div className="lg:col-span-5 rounded-2xl bg-[#171722] p-5 shadow-xs space-y-2.5">
                     <div className="flex items-center justify-between pb-2">
                       <span className="font-mono text-[11px] text-zinc-500">
                         {activeIndustry.previewMetricLabel}
                       </span>
-                      <span className="rounded-full bg-[#8C67CE]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#8C67CE]">
+                      <span className="rounded-full bg-[#8C67CE]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#B79CF0]">
                         {activeIndustry.previewMetricValue}
                       </span>
                     </div>
@@ -149,10 +149,10 @@ export function IndustriesSection() {
                     {activeIndustry.previewModules.map((mod, i) => (
                       <div
                         key={mod}
-                        className="flex items-center justify-between rounded-xl bg-[#F7F7FA] px-3.5 py-2.5 text-xs"
+                        className="flex items-center justify-between rounded-xl bg-[#0F0F16] px-3.5 py-2.5 text-xs"
                       >
-                        <span className="font-semibold text-[#18181B]">{mod}</span>
-                        <span className="font-mono text-[10px] font-semibold text-[#8C67CE]">
+                        <span className="font-semibold text-white">{mod}</span>
+                        <span className="font-mono text-[10px] font-semibold text-[#B79CF0]">
                           0{i + 1}
                         </span>
                       </div>

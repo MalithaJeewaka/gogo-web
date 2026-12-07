@@ -63,12 +63,12 @@ export function RoiCalculatorSection() {
   ]);
 
   const inputClass =
-    "mt-1.5 w-full rounded-xl bg-white px-3.5 py-2.5 font-mono text-sm text-[#18181B] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8C67CE]";
+    "mt-1.5 w-full rounded-xl bg-[#171722] px-3.5 py-2.5 font-mono text-sm text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8C67CE]";
 
   const unitLabel = currency === "LKR" ? "Rs." : "$";
 
   return (
-    <section id="roi-calculator" className="relative bg-white py-20 sm:py-28">
+    <section id="roi-calculator" className="relative bg-[#060609] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
@@ -83,10 +83,10 @@ export function RoiCalculatorSection() {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
           {/* Borderless #F7F7FA Inputs */}
-          <div className="lg:col-span-7 rounded-[32px] bg-[#F7F7FA] p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-[32px] bg-[#0F0F16] p-6 sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="roi-rev" className="block text-xs font-medium text-zinc-600">
+                <label htmlFor="roi-rev" className="block text-xs font-medium text-zinc-400">
                   Monthly Revenue ({unitLabel})
                 </label>
                 <input
@@ -102,7 +102,7 @@ export function RoiCalculatorSection() {
               </div>
 
               <div>
-                <label htmlFor="roi-emp" className="block text-xs font-medium text-zinc-600">
+                <label htmlFor="roi-emp" className="block text-xs font-medium text-zinc-400">
                   Employees
                 </label>
                 <input
@@ -116,7 +116,7 @@ export function RoiCalculatorSection() {
               </div>
 
               <div>
-                <label htmlFor="roi-hrs" className="block text-xs font-medium text-zinc-600">
+                <label htmlFor="roi-hrs" className="block text-xs font-medium text-zinc-400">
                   Admin Hours / Staff / Week
                 </label>
                 <input
@@ -133,7 +133,7 @@ export function RoiCalculatorSection() {
               </div>
 
               <div>
-                <label htmlFor="roi-cost" className="block text-xs font-medium text-zinc-600">
+                <label htmlFor="roi-cost" className="block text-xs font-medium text-zinc-400">
                   Hourly Labour Cost ({unitLabel})
                 </label>
                 <input
@@ -149,7 +149,7 @@ export function RoiCalculatorSection() {
               </div>
 
               <div>
-                <label htmlFor="roi-loss" className="block text-xs font-medium text-zinc-600">
+                <label htmlFor="roi-loss" className="block text-xs font-medium text-zinc-400">
                   Avoidable Losses (%)
                 </label>
                 <input
@@ -165,7 +165,7 @@ export function RoiCalculatorSection() {
               </div>
 
               <div>
-                <label htmlFor="roi-impl" className="block text-xs font-medium text-zinc-600">
+                <label htmlFor="roi-impl" className="block text-xs font-medium text-zinc-400">
                   Setup Cost ({unitLabel})
                 </label>
                 <input
@@ -181,7 +181,7 @@ export function RoiCalculatorSection() {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="roi-sub" className="block text-xs font-medium text-zinc-600">
+                <label htmlFor="roi-sub" className="block text-xs font-medium text-zinc-400">
                   Monthly Software Cost ({unitLabel})
                 </label>
                 <input
@@ -201,45 +201,45 @@ export function RoiCalculatorSection() {
           </div>
 
           {/* Borderless #F7F7FA Outputs */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-[32px] bg-[#F7F7FA] p-6 sm:p-8">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-[32px] bg-[#0F0F16] p-6 sm:p-8">
             <div className="space-y-4">
-              <div className="rounded-2xl bg-white p-5 shadow-xs">
+              <div className="rounded-2xl bg-[#171722] p-5 shadow-xs">
                 <div className="flex items-center justify-between text-xs text-zinc-500">
                   <span>{t.roi.monthlySavings}</span>
                   <Wallet className="h-4 w-4 text-[#15AD41]" />
                 </div>
-                <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#18181B]">
+                <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-white">
                   {formatAmount(metrics.netMonthlySavings)}
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-white p-5 shadow-xs">
+              <div className="rounded-2xl bg-[#171722] p-5 shadow-xs">
                 <div className="flex items-center justify-between text-xs text-zinc-500">
                   <span>{t.roi.annualSavings}</span>
-                  <TrendingUp className="h-4 w-4 text-[#8C67CE]" />
+                  <TrendingUp className="h-4 w-4 text-[#B79CF0]" />
                 </div>
-                <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#8C67CE]">
+                <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#B79CF0]">
                   {formatAmount(metrics.netAnnualSavings)}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                   <div className="flex items-center justify-between text-[11px] text-zinc-500">
                     <span>{t.roi.timeRecovered}</span>
-                    <Clock className="h-3.5 w-3.5 text-[#8C67CE]" />
+                    <Clock className="h-3.5 w-3.5 text-[#B79CF0]" />
                   </div>
-                  <p className="mt-2 font-mono text-xl font-bold text-[#18181B]">
+                  <p className="mt-2 font-mono text-xl font-bold text-white">
                     {Math.round(metrics.estimatedTimeRecoveredHours)} hrs/mo
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-[#171722] p-4 shadow-xs">
                   <div className="flex items-center justify-between text-[11px] text-zinc-500">
                     <span>{t.roi.payback}</span>
                     <Calculator className="h-3.5 w-3.5 text-[#15AD41]" />
                   </div>
-                  <p className="mt-2 font-mono text-xl font-bold text-[#18181B]">
+                  <p className="mt-2 font-mono text-xl font-bold text-white">
                     {metrics.paybackMonths !== null
                       ? `${metrics.paybackMonths.toFixed(1)} mo`
                       : "N/A"}
