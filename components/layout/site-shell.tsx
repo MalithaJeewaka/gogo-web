@@ -20,10 +20,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <div className="pointer-events-none fixed inset-0 z-[45]">
                 <GlowCursor
                   color="#8C67CE"
-                  intensity={1.3}
-                  trailWidth={3}
-                  linger={1.2}
-                  glow={1.2}
+                  intensity={0.55}
+                  trailWidth={2}
+                  linger={0.85}
+                  glow={0.65}
+                  hotspot={0.35}
                   clickBurst
                   theme="dark"
                 />
