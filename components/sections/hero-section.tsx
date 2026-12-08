@@ -14,11 +14,13 @@ import { Button } from "@/components/ui/button";
 import LightRays from "@/components/ui/LightRays";
 import { useDemoModal } from "@/components/layout/demo-modal-context";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
+import { useTheme } from "@/components/layout/theme-context";
 import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
 
 export function HeroSection() {
   const { openDemoModal } = useDemoModal();
   const { t } = useLocaleCurrency();
+  const { theme } = useTheme();
   const { jumpToService } = useSimulator();
   const [headlineIndex, setHeadlineIndex] = useState(0);
 
@@ -99,11 +101,12 @@ export function HeroSection() {
           raysSpeed={0.9}
           lightSpread={0.75}
           rayLength={2.4}
-          glow={0.6}
+          glow={theme === "light" ? 0.42 : 0.6}
           haze={0.28}
-          intensity={1.25}
+          intensity={theme === "light" ? 0.95 : 1.25}
           followMouse
           mouseInfluence={0.12}
+          lightMode={theme === "light"}
           opacity={0.9}
         />
       </div>

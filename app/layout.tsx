@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="dark h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#060609] text-[#F4F4F6]">
+    <html lang="en" className="dark h-full antialiased" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-[#FAFAFC] text-[#18181B] dark:bg-[#060609] dark:text-[#F4F4F6]">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

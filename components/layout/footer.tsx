@@ -8,18 +8,20 @@ import { companyConfig, getWhatsAppUrl } from "@/lib/company";
 import { productsData } from "@/lib/products-data";
 import { industriesData } from "@/lib/industries-data";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
+import { useTheme } from "@/components/layout/theme-context";
 
 export function Footer() {
   const { t } = useLocaleCurrency();
+  const { theme } = useTheme();
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-black text-zinc-400">
+    <footer className="relative z-10 border-t border-zinc-200 bg-[#F4F4F8] text-zinc-600 dark:border-white/10 dark:bg-black dark:text-zinc-400">
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block">
-              <GogoLogo size="md" variant="dark" />
+              <GogoLogo size="md" variant={theme === "dark" ? "dark" : "light"} />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-zinc-400">
               Sri Lankan software, web, AI, and branding studio engineered for ambitious businesses.

@@ -1,15 +1,22 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --font-geist-sans: "Geist", "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
   --font-geist-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
-  --background: #060609;
-  --foreground: #f4f4f6;
-  --surface-soft: #101017;
+  --background: #fafafc;
+  --foreground: #18181b;
+  --surface-soft: #f4f4f8;
   --gogo-yellow: #fbca00;
   --gogo-purple: #8c67ce;
   --gogo-green: #15ad41;
   --gogo-pink: #fc5a78;
+}
+
+html.dark {
+  --background: #060609;
+  --foreground: #f4f4f6;
+  --surface-soft: #101017;
 }
 
 @theme inline {
@@ -21,6 +28,10 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
   color-scheme: dark;
 }
 
@@ -31,12 +42,13 @@ html {
 }
 
 body {
-  background-color: #060609;
-  color: #f4f4f6;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Subtle precision dark architectural grid */
@@ -94,5 +106,68 @@ body {
 
 ::selection {
   background: rgba(140, 103, 206, 0.35);
+  color: inherit;
+}
+
+/* Light-mode surface & typography adaptation across sections and subpages */
+html:not(.dark) .bg-\[\#060609\] {
+  background-color: #fafafc;
+}
+
+html:not(.dark) .bg-\[\#0F0F16\] {
+  background-color: #f3f3f8;
+}
+
+html:not(.dark) .bg-\[\#171722\] {
+  background-color: #ffffff;
+}
+
+html:not(.dark) .bg-\[\#1C1C28\],
+html:not(.dark) .hover\:bg-\[\#1C1C28\]:hover {
+  background-color: #e9e9f2;
+}
+
+html:not(.dark) .text-white {
+  color: #18181b;
+}
+
+html:not(.dark) .bg-\[\#8C67CE\],
+html:not(.dark) .bg-\[\#15AD41\],
+html:not(.dark) .bg-\[\#FC5A78\],
+html:not(.dark) .bg-\[\#18181B\],
+html:not(.dark) .bg-\[\#8C67CE\] .text-white,
+html:not(.dark) .bg-\[\#15AD41\] .text-white,
+html:not(.dark) .bg-\[\#FC5A78\] .text-white,
+html:not(.dark) .bg-\[\#18181B\] .text-white {
   color: #ffffff;
 }
+
+html:not(.dark) .bg-\[\#FBCA00\],
+html:not(.dark) .bg-\[\#FBCA00\] .text-\[\#18181B\] {
+  color: #18181b;
+}
+
+html:not(.dark) .text-zinc-200 {
+  color: #27272a;
+}
+
+html:not(.dark) .text-zinc-300 {
+  color: #3f3f46;
+}
+
+html:not(.dark) .text-zinc-400 {
+  color: #52525b;
+}
+
+html:not(.dark) .text-\[\#B79CF0\] {
+  color: #6d48b6;
+}
+
+html:not(.dark) .text-\[\#6EE794\] {
+  color: #128032;
+}
+
+html:not(.dark) .text-\[\#FDA4AF\] {
+  color: #be123c;
+}
+

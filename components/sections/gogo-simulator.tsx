@@ -27,6 +27,7 @@ import { Ai3dCore } from "@/components/ui/ai-3d-core";
 import LaserFlow from "@/components/ui/LaserFlow";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
+import { useTheme } from "@/components/layout/theme-context";
 import { cn } from "@/lib/utils";
 
 const serviceStyles: Record<
@@ -74,7 +75,7 @@ function WithoutGogoStage({ service }: { service: ServiceKey }) {
   const copy = t.simulator.services[service];
 
   return (
-    <div className="h-full min-h-[430px] rounded-[32px] bg-[#0A0A10] px-8 py-8 sm:px-14 sm:py-10 select-none flex flex-col justify-between">
+    <div className="h-full min-h-[430px] rounded-[32px] bg-[#EFEFF5] dark:bg-[#0A0A10] px-8 py-8 sm:px-14 sm:py-10 select-none flex flex-col justify-between">
       {/* Top Status Bar (Mirrors WithGogoStage) */}
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FC5A78] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
@@ -355,6 +356,7 @@ function WithGogoStage({ service }: { service: ServiceKey }) {
 export function GogoSimulatorSection() {
   const { t } = useLocaleCurrency();
   const { activeService, setActiveService } = useSimulator();
+  const { theme } = useTheme();
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -472,28 +474,28 @@ export function GogoSimulatorSection() {
           surfaceRef={surfaceCardRef}
           beamPosition={0.7}
           color={serviceStyles[activeService].laserColor}
-          intensity={2}
+          intensity={theme === "light" ? 1.1 : 2}
           beamWidth={1.5}
-          flare={1.5}
+          flare={theme === "light" ? 1.1 : 1.5}
           spread={1.6}
-          spill={1.15}
-          fog={0.3}
-          dust={1.6}
+          spill={theme === "light" ? 0.85 : 1.15}
+          fog={theme === "light" ? 0.16 : 0.3}
+          dust={theme === "light" ? 1.1 : 1.6}
           streaks={1.5}
           pulse={1.5}
           speed={1.5}
           revealImage="/references/Cover.webp"
           revealRadius={220}
           revealOpacity={0.3}
-          theme="dark"
+          theme={theme}
         />
       </div>
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-[#060609] via-[#060609]/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-[#FAFAFC] via-[#FAFAFC]/60 dark:from-[#060609] dark:via-[#060609]/60 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-36 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-36 bg-gradient-to-t from-[#FAFAFC] via-[#FAFAFC]/60 dark:from-[#060609] dark:via-[#060609]/60 to-transparent"
         aria-hidden="true"
       />
 
