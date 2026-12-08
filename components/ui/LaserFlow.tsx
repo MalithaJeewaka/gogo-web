@@ -445,7 +445,160 @@ const locate = (
   return result;
 };
 
+export type LaserFlowPreset =
+  | "waterfall"
+  | "twin-falls"
+  | "floor"
+  | "ember"
+  | "glacier"
+  | "quiet";
+
+export interface LaserFlowPresetConfig {
+  beamPosition: number;
+  color: string;
+  intensity: number;
+  beamWidth: number;
+  flare: number;
+  spread: number;
+  spill: number;
+  fog: number;
+  dust: number;
+  streaks: number;
+  dots: number;
+  pulse: number;
+  speed: number;
+  seed: number;
+  revealRadius: number;
+  revealOpacity: number;
+  mouseInteraction: boolean;
+  intro: boolean;
+}
+
+export const LASER_FLOW_PRESETS: Record<LaserFlowPreset, LaserFlowPresetConfig> = {
+  waterfall: {
+    beamPosition: 0.6,
+    color: "#3847ff",
+    intensity: 1.8,
+    beamWidth: 1.5,
+    flare: 1.5,
+    spread: 1.5,
+    spill: 1,
+    fog: 0.2,
+    dust: 1.6,
+    streaks: 1.5,
+    dots: 1,
+    pulse: 1.5,
+    speed: 1.5,
+    seed: 3,
+    revealRadius: 220,
+    revealOpacity: 0.6,
+    mouseInteraction: true,
+    intro: true,
+  },
+  "twin-falls": {
+    beamPosition: 0.5,
+    color: "#3847ff",
+    intensity: 1.8,
+    beamWidth: 1.5,
+    flare: 1.5,
+    spread: 1.5,
+    spill: 1,
+    fog: 0.2,
+    dust: 1.6,
+    streaks: 1.5,
+    dots: 1,
+    pulse: 1.5,
+    speed: 1.5,
+    seed: 3,
+    revealRadius: 220,
+    revealOpacity: 0.6,
+    mouseInteraction: true,
+    intro: true,
+  },
+  floor: {
+    beamPosition: 0.5,
+    color: "#3847ff",
+    intensity: 1.8,
+    beamWidth: 1.5,
+    flare: 1.5,
+    spread: 1.5,
+    spill: 1,
+    fog: 0.2,
+    dust: 1.6,
+    streaks: 1.5,
+    dots: 1,
+    pulse: 1.5,
+    speed: 1.5,
+    seed: 3,
+    revealRadius: 220,
+    revealOpacity: 0.6,
+    mouseInteraction: true,
+    intro: true,
+  },
+  ember: {
+    beamPosition: 0.6,
+    color: "#ff5a1f",
+    intensity: 1.8,
+    beamWidth: 1.5,
+    flare: 1.5,
+    spread: 1.5,
+    spill: 1,
+    fog: 0.5,
+    dust: 1.6,
+    streaks: 1.5,
+    dots: 1,
+    pulse: 1.5,
+    speed: 1.5,
+    seed: 3,
+    revealRadius: 220,
+    revealOpacity: 0.6,
+    mouseInteraction: true,
+    intro: true,
+  },
+  glacier: {
+    beamPosition: 0.45,
+    color: "#1fb6ff",
+    intensity: 1.8,
+    beamWidth: 1.5,
+    flare: 1.5,
+    spread: 1.5,
+    spill: 1,
+    fog: 0.2,
+    dust: 1.6,
+    streaks: 1.5,
+    dots: 1,
+    pulse: 1.5,
+    speed: 1.5,
+    seed: 3,
+    revealRadius: 220,
+    revealOpacity: 0.6,
+    mouseInteraction: true,
+    intro: true,
+  },
+  quiet: {
+    beamPosition: 0.6,
+    color: "#3847ff",
+    intensity: 1.2,
+    beamWidth: 1,
+    flare: 1.5,
+    spread: 1.5,
+    spill: 1,
+    fog: 0,
+    dust: 0,
+    streaks: 0.6,
+    dots: 0,
+    pulse: 1,
+    speed: 1.5,
+    seed: 3,
+    revealRadius: 220,
+    revealOpacity: 0.6,
+    mouseInteraction: true,
+    intro: true,
+  },
+};
+
 export interface LaserFlowProps extends React.HTMLAttributes<HTMLDivElement> {
+  preset?: LaserFlowPreset;
   surfaceRef?: React.RefObject<HTMLElement | null>;
   beamPosition?: number;
   surfaceLevel?: number;
@@ -473,27 +626,28 @@ export interface LaserFlowProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const LaserFlow = ({
+  preset = "waterfall",
   surfaceRef,
-  beamPosition = 0.6,
+  beamPosition,
   surfaceLevel = 1,
-  color = "#3847ff",
-  intensity = 1.8,
-  beamWidth = 1.5,
-  flare = 1.5,
-  spread = 1.5,
-  spill = 1,
-  fog = 0.2,
-  dust = 1.6,
-  streaks = 1.5,
-  dots = 1,
-  pulse = 1.5,
-  speed = 1.5,
-  seed = 3,
-  mouseInteraction = true,
+  color,
+  intensity,
+  beamWidth,
+  flare,
+  spread,
+  spill,
+  fog,
+  dust,
+  streaks,
+  dots,
+  pulse,
+  speed,
+  seed,
+  mouseInteraction,
   revealImage,
-  revealRadius = 220,
-  revealOpacity = 0.6,
-  intro = true,
+  revealRadius,
+  revealOpacity,
+  intro,
   theme = "dark",
   paused = false,
   dpr,
@@ -505,28 +659,48 @@ export const LaserFlow = ({
   const wakeRef = useRef<(() => void) | null>(null);
   const releaseRef = useRef(0);
 
+  const base = LASER_FLOW_PRESETS[preset] ?? LASER_FLOW_PRESETS.waterfall;
+  const resolvedBeamPosition = beamPosition ?? base.beamPosition;
+  const resolvedColor = color ?? base.color;
+  const resolvedIntensity = intensity ?? base.intensity;
+  const resolvedBeamWidth = beamWidth ?? base.beamWidth;
+  const resolvedFlare = flare ?? base.flare;
+  const resolvedSpread = spread ?? base.spread;
+  const resolvedSpill = spill ?? base.spill;
+  const resolvedFog = fog ?? base.fog;
+  const resolvedDust = dust ?? base.dust;
+  const resolvedStreaks = streaks ?? base.streaks;
+  const resolvedDots = dots ?? base.dots;
+  const resolvedPulse = pulse ?? base.pulse;
+  const resolvedSpeed = speed ?? base.speed;
+  const resolvedSeed = seed ?? base.seed;
+  const resolvedMouseInteraction = mouseInteraction ?? base.mouseInteraction;
+  const resolvedRevealRadius = revealRadius ?? base.revealRadius;
+  const resolvedRevealOpacity = revealOpacity ?? base.revealOpacity;
+  const resolvedIntro = intro ?? base.intro;
+
   const settingsRef = useRef({
     surfaceRef,
-    beamPosition: clamp(beamPosition, 0, 1),
+    beamPosition: clamp(resolvedBeamPosition, 0, 1),
     surfaceLevel: clamp(surfaceLevel, 0, 1),
-    color: String(color),
-    intensity: Math.max(0, intensity),
-    beamWidth: clamp(beamWidth, 0.2, 5),
-    flare: clamp(flare, 0.2, 4),
-    spread: clamp(spread, 0.1, 4),
-    spill: Math.max(0, spill),
-    fog: Math.max(0, fog),
-    dust: Math.max(0, dust),
-    streaks: Math.max(0, streaks),
-    dots: Math.max(0, dots),
-    pulse: Math.max(0, pulse),
-    speed,
-    seed,
-    mouseInteraction,
+    color: String(resolvedColor),
+    intensity: Math.max(0, resolvedIntensity),
+    beamWidth: clamp(resolvedBeamWidth, 0.2, 5),
+    flare: clamp(resolvedFlare, 0.2, 4),
+    spread: clamp(resolvedSpread, 0.1, 4),
+    spill: Math.max(0, resolvedSpill),
+    fog: Math.max(0, resolvedFog),
+    dust: Math.max(0, resolvedDust),
+    streaks: Math.max(0, resolvedStreaks),
+    dots: Math.max(0, resolvedDots),
+    pulse: Math.max(0, resolvedPulse),
+    speed: resolvedSpeed,
+    seed: resolvedSeed,
+    mouseInteraction: resolvedMouseInteraction,
     revealImage,
-    revealRadius: Math.max(1, revealRadius),
-    revealOpacity: clamp(revealOpacity, 0, 1),
-    intro,
+    revealRadius: Math.max(1, resolvedRevealRadius),
+    revealOpacity: clamp(resolvedRevealOpacity, 0, 1),
+    intro: resolvedIntro,
     theme,
     paused,
     dpr,
@@ -535,26 +709,26 @@ export const LaserFlow = ({
   useEffect(() => {
     settingsRef.current = {
       surfaceRef,
-      beamPosition: clamp(beamPosition, 0, 1),
+      beamPosition: clamp(resolvedBeamPosition, 0, 1),
       surfaceLevel: clamp(surfaceLevel, 0, 1),
-      color: String(color),
-      intensity: Math.max(0, intensity),
-      beamWidth: clamp(beamWidth, 0.2, 5),
-      flare: clamp(flare, 0.2, 4),
-      spread: clamp(spread, 0.1, 4),
-      spill: Math.max(0, spill),
-      fog: Math.max(0, fog),
-      dust: Math.max(0, dust),
-      streaks: Math.max(0, streaks),
-      dots: Math.max(0, dots),
-      pulse: Math.max(0, pulse),
-      speed,
-      seed,
-      mouseInteraction,
+      color: String(resolvedColor),
+      intensity: Math.max(0, resolvedIntensity),
+      beamWidth: clamp(resolvedBeamWidth, 0.2, 5),
+      flare: clamp(resolvedFlare, 0.2, 4),
+      spread: clamp(resolvedSpread, 0.1, 4),
+      spill: Math.max(0, resolvedSpill),
+      fog: Math.max(0, resolvedFog),
+      dust: Math.max(0, resolvedDust),
+      streaks: Math.max(0, resolvedStreaks),
+      dots: Math.max(0, resolvedDots),
+      pulse: Math.max(0, resolvedPulse),
+      speed: resolvedSpeed,
+      seed: resolvedSeed,
+      mouseInteraction: resolvedMouseInteraction,
       revealImage,
-      revealRadius: Math.max(1, revealRadius),
-      revealOpacity: clamp(revealOpacity, 0, 1),
-      intro,
+      revealRadius: Math.max(1, resolvedRevealRadius),
+      revealOpacity: clamp(resolvedRevealOpacity, 0, 1),
+      intro: resolvedIntro,
       theme,
       paused,
       dpr,

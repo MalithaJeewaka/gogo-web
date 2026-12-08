@@ -184,7 +184,7 @@ export function HeroSection() {
           opacity={theme === "light" ? 0.55 : 0.85}
         /> */}
       </div>
-
+ 
       {/* Interactive WebThreads weaving across the middle of the hero */}
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
