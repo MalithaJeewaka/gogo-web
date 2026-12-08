@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Layers, Sparkles, Store } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { TiltCard3D } from "@/components/ui/tilt-card-3d";
+import LightRays from "@/components/ui/LightRays";
 import { useTheme } from "@/components/layout/theme-context";
 import { cn } from "@/lib/utils";
 
@@ -83,11 +84,32 @@ export function SelectedWorkSection() {
     <section
       id="selected-work"
       className={cn(
-        "relative py-20 sm:py-28",
+        "relative overflow-hidden py-20 sm:py-28",
         isDark ? "bg-[#060609]" : "bg-[#FAFAFC]"
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Purple Sunbeam LightRays falling from top-right corner with smooth vertical edge fade */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      >
+        <LightRays
+          preset="sunbeam"
+          raysOrigin="top-right"
+          tilt={32}
+          raysColor="#8C67CE"
+          lightMode={!isDark}
+          opacity={isDark ? 0.78 : 0.55}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader
             eyebrow="Selected Work"

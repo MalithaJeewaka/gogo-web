@@ -12,6 +12,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
+import LightRays from "@/components/ui/LightRays";
 import { useTheme } from "@/components/layout/theme-context";
 import { cn } from "@/lib/utils";
 
@@ -91,11 +92,29 @@ export function WhatWeDoSection() {
     <section
       id="what-we-do"
       className={cn(
-        "relative py-20 sm:py-28",
+        "relative overflow-hidden py-20 sm:py-28",
         isDark ? "bg-[#060609]" : "bg-[#FAFAFC]"
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Sunbeam LightRays falling from top-left corner with smooth vertical edge fade */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      >
+        <LightRays
+          preset="sunbeam"
+          lightMode={!isDark}
+          opacity={isDark ? 0.78 : 0.55}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="What We Do"
           title="Four capabilities. One connected engine."

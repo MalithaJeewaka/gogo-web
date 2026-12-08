@@ -13,7 +13,163 @@ export type RaysOrigin =
   | 'bottom-left'
   | 'bottom-right';
 
+export type LightRaysPreset =
+  | 'spotlight'
+  | 'sunbeam'
+  | 'cathedral'
+  | 'underwater'
+  | 'horizon';
+
+export interface LightRaysPresetConfig {
+  raysOrigin: RaysOrigin;
+  raysColor: string;
+  raysSpeed: number;
+  lightSpread: number;
+  rayLength: number;
+  rayDensity: number;
+  tilt: number;
+  raySharpness: number;
+  glow: number;
+  haze: number;
+  atmosphere: number;
+  intensity: number;
+  pulsating: boolean;
+  fadeDistance: number;
+  saturation: number;
+  followMouse: boolean;
+  mouseInfluence: number;
+  cursorShadow: boolean;
+  clickPulse: boolean;
+  noiseAmount: number;
+  distortion: number;
+  intro: boolean;
+}
+
+export const LIGHT_RAYS_PRESETS: Record<LightRaysPreset, LightRaysPresetConfig> = {
+  spotlight: {
+    raysOrigin: 'top-center',
+    raysColor: '#8C67CE',
+    raysSpeed: 1,
+    lightSpread: 0.5,
+    rayLength: 3,
+    rayDensity: 1,
+    tilt: 0,
+    raySharpness: 0.35,
+    glow: 0.6,
+    haze: 0.25,
+    atmosphere: 1,
+    intensity: 1,
+    pulsating: false,
+    fadeDistance: 1,
+    saturation: 1,
+    followMouse: true,
+    mouseInfluence: 0.1,
+    cursorShadow: true,
+    clickPulse: true,
+    noiseAmount: 0,
+    distortion: 0,
+    intro: true,
+  },
+  sunbeam: {
+    raysOrigin: 'top-left',
+    raysColor: '#8C67CE',
+    raysSpeed: 1,
+    lightSpread: 1,
+    rayLength: 3,
+    rayDensity: 1.3,
+    tilt: -32,
+    raySharpness: 0.35,
+    glow: 0.9,
+    haze: 0.45,
+    atmosphere: 0,
+    intensity: 1.3,
+    pulsating: false,
+    fadeDistance: 1,
+    saturation: 1,
+    followMouse: true,
+    mouseInfluence: 0.1,
+    cursorShadow: true,
+    clickPulse: true,
+    noiseAmount: 0,
+    distortion: 0,
+    intro: true,
+  },
+  cathedral: {
+    raysOrigin: 'top-right',
+    raysColor: '#8C67CE',
+    raysSpeed: 1,
+    lightSpread: 0.7,
+    rayLength: 3,
+    rayDensity: 1.8,
+    tilt: 25,
+    raySharpness: 0.75,
+    glow: 0.4,
+    haze: 0.5,
+    atmosphere: 1,
+    intensity: 1.2,
+    pulsating: false,
+    fadeDistance: 1,
+    saturation: 1,
+    followMouse: true,
+    mouseInfluence: 0.1,
+    cursorShadow: true,
+    clickPulse: true,
+    noiseAmount: 0,
+    distortion: 0,
+    intro: true,
+  },
+  underwater: {
+    raysOrigin: 'top-center',
+    raysColor: '#8C67CE',
+    raysSpeed: 0.5,
+    lightSpread: 1,
+    rayLength: 3,
+    rayDensity: 1.6,
+    tilt: 0,
+    raySharpness: 0.5,
+    glow: 0.6,
+    haze: 0.5,
+    atmosphere: 0.7,
+    intensity: 1,
+    pulsating: false,
+    fadeDistance: 1,
+    saturation: 1,
+    followMouse: true,
+    mouseInfluence: 0.1,
+    cursorShadow: true,
+    clickPulse: true,
+    noiseAmount: 0,
+    distortion: 0.12,
+    intro: true,
+  },
+  horizon: {
+    raysOrigin: 'bottom-center',
+    raysColor: '#8C67CE',
+    raysSpeed: 1,
+    lightSpread: 1.4,
+    rayLength: 2,
+    rayDensity: 1,
+    tilt: 0,
+    raySharpness: 0.35,
+    glow: 1,
+    haze: 0.2,
+    atmosphere: 0,
+    intensity: 1,
+    pulsating: false,
+    fadeDistance: 1,
+    saturation: 1,
+    followMouse: true,
+    mouseInfluence: 0.1,
+    cursorShadow: true,
+    clickPulse: true,
+    noiseAmount: 0,
+    distortion: 0,
+    intro: true,
+  },
+};
+
 export interface LightRaysProps {
+  preset?: LightRaysPreset;
   raysOrigin?: RaysOrigin;
   raysColor?: string;
   raysSpeed?: number;
@@ -296,28 +452,29 @@ interface LightRaysSettings {
 }
 
 export default function LightRays({
-  raysOrigin = 'top-center',
-  raysColor = '#ffffff',
-  raysSpeed = 1,
-  lightSpread = 0.5,
-  rayLength = 3,
-  rayDensity = 1,
-  tilt = 0,
-  raySharpness = 0.35,
-  glow = 0.6,
-  haze = 0.25,
-  atmosphere = 1,
-  intensity = 1,
-  pulsating = false,
-  fadeDistance = 1,
-  saturation = 1,
-  followMouse = true,
-  mouseInfluence = 0.1,
-  cursorShadow = true,
-  clickPulse = true,
-  noiseAmount = 0,
-  distortion = 0,
-  intro = true,
+  preset = 'spotlight',
+  raysOrigin,
+  raysColor,
+  raysSpeed,
+  lightSpread,
+  rayLength,
+  rayDensity,
+  tilt,
+  raySharpness,
+  glow,
+  haze,
+  atmosphere,
+  intensity,
+  pulsating,
+  fadeDistance,
+  saturation,
+  followMouse,
+  mouseInfluence,
+  cursorShadow,
+  clickPulse,
+  noiseAmount,
+  distortion,
+  intro,
   lightMode = false,
   opacity = 1,
   maxDevicePixelRatio = 2,
@@ -329,29 +486,53 @@ export default function LightRays({
   const wakeRef = useRef<(() => void) | null>(null);
   const [generation, setGeneration] = useState(0);
 
+  const base = LIGHT_RAYS_PRESETS[preset] ?? LIGHT_RAYS_PRESETS.spotlight;
+  const resolvedOrigin = raysOrigin ?? base.raysOrigin;
+  const resolvedColor = raysColor ?? base.raysColor;
+  const resolvedSpeed = raysSpeed ?? base.raysSpeed;
+  const resolvedSpread = lightSpread ?? base.lightSpread;
+  const resolvedLength = rayLength ?? base.rayLength;
+  const resolvedDensity = rayDensity ?? base.rayDensity;
+  const resolvedTilt = tilt ?? base.tilt;
+  const resolvedSharpness = raySharpness ?? base.raySharpness;
+  const resolvedGlow = glow ?? base.glow;
+  const resolvedHaze = haze ?? base.haze;
+  const resolvedAtmosphere = atmosphere ?? base.atmosphere;
+  const resolvedIntensity = intensity ?? base.intensity;
+  const resolvedPulsating = pulsating ?? base.pulsating;
+  const resolvedFade = fadeDistance ?? base.fadeDistance;
+  const resolvedSaturation = saturation ?? base.saturation;
+  const resolvedFollow = followMouse ?? base.followMouse;
+  const resolvedInfluence = mouseInfluence ?? base.mouseInfluence;
+  const resolvedShadow = cursorShadow ?? base.cursorShadow;
+  const resolvedPulse = clickPulse ?? base.clickPulse;
+  const resolvedNoise = noiseAmount ?? base.noiseAmount;
+  const resolvedDistortion = distortion ?? base.distortion;
+  const resolvedIntro = intro ?? base.intro;
+
   const settings: LightRaysSettings = {
-    origin: ORIGINS[raysOrigin] || ORIGINS['top-center'],
-    color: parseColor(raysColor) || [1, 1, 1],
-    speed: Math.max(0, raysSpeed),
-    spread: Math.max(0.001, lightSpread),
-    length: Math.max(0.01, rayLength),
-    density: clamp(rayDensity, 0.1, 6),
-    tilt: (clamp(tilt, -90, 90) * Math.PI) / 180,
-    sharpness: clamp(raySharpness, 0, 1),
-    glow: Math.max(0, glow),
-    haze: clamp(haze, 0, 1),
-    atmosphere: clamp(atmosphere, 0, 1),
-    intensity: Math.max(0, intensity),
-    pulsating,
-    fade: Math.max(0.01, fadeDistance),
-    saturation: Math.max(0, saturation),
-    follow: followMouse,
-    influence: clamp(mouseInfluence, 0, 1),
-    cursorShadow,
-    clickPulse,
-    noise: clamp(noiseAmount, 0, 1),
-    distortion,
-    intro,
+    origin: ORIGINS[resolvedOrigin] || ORIGINS['top-center'],
+    color: parseColor(resolvedColor) || [1, 1, 1],
+    speed: Math.max(0, resolvedSpeed),
+    spread: Math.max(0.001, resolvedSpread),
+    length: Math.max(0.01, resolvedLength),
+    density: clamp(resolvedDensity, 0.1, 6),
+    tilt: (clamp(resolvedTilt, -90, 90) * Math.PI) / 180,
+    sharpness: clamp(resolvedSharpness, 0, 1),
+    glow: Math.max(0, resolvedGlow),
+    haze: clamp(resolvedHaze, 0, 1),
+    atmosphere: clamp(resolvedAtmosphere, 0, 1),
+    intensity: Math.max(0, resolvedIntensity),
+    pulsating: resolvedPulsating,
+    fade: Math.max(0.01, resolvedFade),
+    saturation: Math.max(0, resolvedSaturation),
+    follow: resolvedFollow,
+    influence: clamp(resolvedInfluence, 0, 1),
+    cursorShadow: resolvedShadow,
+    clickPulse: resolvedPulse,
+    noise: clamp(resolvedNoise, 0, 1),
+    distortion: resolvedDistortion,
+    intro: resolvedIntro,
     light: lightMode,
     opacity: clamp(opacity, 0, 1),
     maxRatio: clamp(maxDevicePixelRatio, 0.5, 3),

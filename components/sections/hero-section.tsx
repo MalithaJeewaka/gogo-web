@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -72,6 +72,15 @@ export function HeroSection() {
   const { locale, t } = useLocaleCurrency();
   const { theme } = useTheme();
   const { jumpToService } = useSimulator();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const floatingPills: Array<{
     key: ServiceKey;
@@ -204,9 +213,9 @@ export function HeroSection() {
           lightMode={theme === "light"}
           threadCount={6}
           speed={0.2}
-          frequency={5}
-          spread={0.18}
-          taper={1}
+          frequency={isMobile ? 3.4 : 5}
+          spread={isMobile ? 0.08 : 0.18}
+          taper={isMobile ? 0.55 : 1}
           position={0.5}
           pinch={0.5}
           nodes={1}
