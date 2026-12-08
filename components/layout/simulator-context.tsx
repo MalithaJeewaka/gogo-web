@@ -11,7 +11,7 @@ interface SimulatorContextValue {
 }
 
 const SimulatorContext = createContext<SimulatorContextValue>({
-  activeService: "software",
+  activeService: "AI",
   setActiveService: () => {},
   jumpToService: () => {},
 });

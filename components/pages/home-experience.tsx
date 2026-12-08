@@ -14,8 +14,10 @@ export function HomeExperience() {
       <GogoSimulatorSection />
       <WhatWeDoSection />
       <SelectedWorkSection />
-      <WhoWeAreSection />
-      <ProcessSection />
+      <div className="relative overflow-hidden bg-[#FAFAFC] dark:bg-[#060609]">
+        <WhoWeAreSection />
+        <ProcessSection />
+      </div>
       <FinalCtaSection />
     </>
   );

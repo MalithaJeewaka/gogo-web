@@ -61,19 +61,16 @@ export function WhoWeAreSection() {
   return (
     <section
       id="who-we-are"
-      className={cn(
-        "relative overflow-hidden py-20 sm:py-28",
-        isDark ? "bg-[#060609]" : "bg-[#FAFAFC]"
-      )}
+      className="relative bg-transparent py-20 sm:py-28"
     >
-      {/* Purple Horizon LightRays rising upwards from the bottom with smooth edge fade */}
+      {/* Purple Horizon LightRays rising upwards, cross-fading smoothly into ProcessSection below */}
       <div
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-x-0 top-0 -bottom-28 z-0"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 22%, #000000 84%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 20%, #000000 65%, transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 22%, #000000 84%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 20%, #000000 65%, transparent 100%)",
         }}
         aria-hidden="true"
       >

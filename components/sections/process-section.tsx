@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Layers, Search } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
+import LightRays from "@/components/ui/LightRays";
 import { useTheme } from "@/components/layout/theme-context";
 import { cn } from "@/lib/utils";
 
@@ -44,12 +45,29 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className={cn(
-        "relative py-20 sm:py-28",
-        isDark ? "bg-[#060609]" : "bg-[#FAFAFC]"
-      )}
+      className="relative bg-transparent py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Mirrored purple Horizon LightRays shining downward, cross-fading smoothly from WhoWeAreSection */}
+      <div
+        className="pointer-events-none absolute inset-x-0 -top-28 bottom-0 z-0"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 35%, #000000 72%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 35%, #000000 72%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      >
+        <LightRays
+          preset="horizon"
+          raysOrigin="top-center"
+          raysColor="#8C67CE"
+          lightMode={!isDark}
+          opacity={isDark ? 0.78 : 0.55}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="How It Works"
           title="Simple 3-Step Process"
