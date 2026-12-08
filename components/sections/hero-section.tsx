@@ -140,7 +140,7 @@ export function HeroSection() {
   return (
     <section
       className={cn(
-        "relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32",
+        "relative flex min-h-[100dvh] items-center justify-center overflow-hidden pt-24 pb-16",
         theme === "dark" ? "bg-[#060609]" : "bg-white"
       )}
     >
@@ -199,18 +199,47 @@ export function HeroSection() {
         aria-hidden="true"
       >
         <WebThreads
-          colors={["#8C67CE", "#FC5A78", "#FBCA00"]}
-          coreColor={theme === "dark" ? "#FFFFFF" : "#8C67CE"}
+          colors={["#5227FF", "#FF9FFC"]}
+          coreColor="#ffffff"
           lightMode={theme === "light"}
           threadCount={6}
-          spread={0.14}
+          speed={0.2}
+          frequency={5}
+          spread={0.18}
+          taper={1}
           position={0.5}
-          fade={0.35}
-          opacity={theme === "light" ? 0.55 : 0.72}
+          pinch={0.5}
+          nodes={1}
+          angle={0}
+          glow={0.02}
+          falloff={0.6}
+          thickness={1.1}
+          brightness={0.5}
+          opacity={0.85}
+          depth={0}
+          pulses={0}
+          fade={0}
+          grain={0.05}
+          mouseStrength={0.5}
+          mirror
+          shimmer={false}
+          intro
           mouseInteraction
           pulseOnClick
+          paused={false}
         />
       </div>
+
+      {/* Soft radial readability scrim right behind the center headline */}
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 z-[2]",
+          theme === "dark"
+            ? "bg-[radial-gradient(ellipse_55%_42%_at_50%_46%,rgba(6,6,9,0.72)_0%,rgba(6,6,9,0.32)_55%,transparent_100%)]"
+            : "bg-[radial-gradient(ellipse_55%_42%_at_50%_46%,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.4)_55%,transparent_100%)]"
+        )}
+        aria-hidden="true"
+      />
 
       {/* Smooth bottom blend into the page canvas */}
       <div
@@ -221,7 +250,7 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -238,7 +267,7 @@ export function HeroSection() {
         </motion.div>
 
         {/* Focal Headline Stage with 4 Outer Floating Service Pills + Tiny Cursor Pointers */}
-        <div className="relative mx-auto mt-10 max-w-5xl py-6 md:py-10">
+        <div className="relative mx-auto mt-10 w-full max-w-5xl py-8 md:py-12">
           {floatingPills.map((pill) => {
             const Icon = pill.icon;
             return (
@@ -281,7 +310,12 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="mx-auto max-w-2xl text-4xl font-bold tracking-[-0.04em] text-[#18181B] dark:text-white sm:text-6xl lg:text-[72px] lg:leading-[1.06]"
+            className={cn(
+              "mx-auto max-w-2xl text-4xl font-bold tracking-[-0.04em] text-[#18181B] dark:text-white sm:text-6xl lg:text-[72px] lg:leading-[1.06]",
+              theme === "dark"
+                ? "drop-shadow-[0_4px_26px_rgba(6,6,9,0.9)]"
+                : "drop-shadow-[0_2px_18px_rgba(255,255,255,0.95)]"
+            )}
           >
             {isEn ? (
               <>
@@ -334,7 +368,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.26 }}
-          className="relative mt-8 flex flex-wrap items-center justify-center gap-3.5"
+          className="relative mx-auto mt-9 flex w-full max-w-5xl flex-wrap items-center justify-center gap-3.5"
         >
           <Button variant="primary" size="lg" asChild>
             <Link href="#simulator">
@@ -349,11 +383,11 @@ export function HeroSection() {
             </Link>
           </Button>
 
-          {/* Real GOGO Mascot standing beside the CTAs guiding visitors to the Simulator */}
+          {/* Real GOGO Mascot standing cleanly to the right of the CTAs */}
           <Link
             href="#simulator"
             aria-label="Jump to interactive simulator"
-            className="hidden lg:block absolute right-0 -bottom-10 xl:right-6"
+            className="hidden lg:block absolute right-4 -bottom-8 xl:right-8"
           >
             <GogoHeroMascot theme={theme} />
           </Link>
