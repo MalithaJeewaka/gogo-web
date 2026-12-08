@@ -11,7 +11,7 @@ interface SimulatorContextValue {
 }
 
 const SimulatorContext = createContext<SimulatorContextValue>({
-  activeService: "AI",
+  activeService: "ai",
   setActiveService: () => {},
   jumpToService: () => {},
 });
@@ -21,7 +21,7 @@ export function useSimulator() {
 }
 
 export function SimulatorProvider({ children }: { children: React.ReactNode }) {
-  const [activeService, setActiveService] = useState<ServiceKey>("software");
+  const [activeService, setActiveService] = useState<ServiceKey>("ai");
 
   const jumpToService = (service: ServiceKey) => {
     setActiveService(service);
