@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LightRays from "@/components/ui/LightRays";
+import WebThreads from "@/components/ui/WebThreads";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useTheme } from "@/components/layout/theme-context";
 import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
@@ -183,6 +184,31 @@ export function HeroSection() {
           mouseInfluence={0.12}
           lightMode={theme === "light"}
           opacity={theme === "light" ? 0.55 : 0.85}
+        />
+      </div>
+
+      {/* Interactive WebThreads weaving across the middle of the hero */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 82%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 82%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      >
+        <WebThreads
+          colors={["#8C67CE", "#FC5A78", "#FBCA00"]}
+          coreColor={theme === "dark" ? "#FFFFFF" : "#8C67CE"}
+          lightMode={theme === "light"}
+          threadCount={6}
+          spread={0.14}
+          position={0.5}
+          fade={0.35}
+          opacity={theme === "light" ? 0.55 : 0.72}
+          mouseInteraction
+          pulseOnClick
         />
       </div>
 
