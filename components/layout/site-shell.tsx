@@ -7,6 +7,7 @@ import { SimulatorProvider } from "@/components/layout/simulator-context";
 import { DemoModalProvider } from "@/components/layout/demo-modal-context";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import GlowCursor from "@/components/ui/GlowCursor";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
@@ -14,7 +15,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <LocaleCurrencyProvider>
         <SimulatorProvider>
           <DemoModalProvider>
-            <div className="flex min-h-screen flex-col bg-[#060609] text-[#F4F4F6]">
+            <div className="relative flex min-h-screen flex-col bg-[#060609] text-[#F4F4F6]">
+              {/* Site-wide fluid GlowCursor overlay */}
+              <div className="pointer-events-none fixed inset-0 z-[45]">
+                <GlowCursor
+                  color="#8C67CE"
+                  intensity={1.3}
+                  trailWidth={3}
+                  linger={1.2}
+                  glow={1.2}
+                  clickBurst
+                  theme="dark"
+                />
+              </div>
               <Navbar />
               <main className="flex-1">{children}</main>
               <Footer />

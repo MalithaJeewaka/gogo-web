@@ -13,7 +13,7 @@ export function Footer() {
   const { t } = useLocaleCurrency();
 
   return (
-    <footer className="border-t border-white/10 bg-[#18181B] text-zinc-400">
+    <footer className="relative z-10 border-t border-white/10 bg-black text-zinc-400">
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}

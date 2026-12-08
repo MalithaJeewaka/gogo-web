@@ -11,6 +11,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import LightRays from "@/components/ui/LightRays";
 import { useDemoModal } from "@/components/layout/demo-modal-context";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
@@ -82,11 +83,30 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#060609] pt-32 pb-24 sm:pt-40 sm:pb-32">
-      {/* Subtle centered ambient glow — contained well inside the hero so edges stay pure #060609 */}
+      {/* Interactive LightRays hero atmosphere with gradual bottom fade into #060609 */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[640px] rounded-full bg-[#8C67CE]/12 blur-[130px]"
-        aria-hidden="true"
-      />
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, #000000 0%, #000000 68%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, #000000 0%, #000000 68%, transparent 100%)",
+        }}
+      >
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#8C67CE"
+          raysSpeed={0.9}
+          lightSpread={0.75}
+          rayLength={2.4}
+          glow={0.6}
+          haze={0.28}
+          intensity={1.25}
+          followMouse
+          mouseInfluence={0.12}
+          opacity={0.9}
+        />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div

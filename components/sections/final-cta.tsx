@@ -13,14 +13,14 @@ export function FinalCtaSection() {
   const { t } = useLocaleCurrency();
 
   return (
-    <section className="relative min-h-[540px] sm:min-h-[620px] flex items-center overflow-hidden bg-[#060609] py-28 sm:py-36 text-white">
+    <section className="relative min-h-[540px] sm:min-h-[620px] flex items-center overflow-hidden bg-black py-28 sm:py-36 text-white">
       {/* Full-width interactive ElectricLogo background */}
       <div className="absolute inset-0 z-0 w-full h-full">
         <ElectricLogo
           src="/references/Gogo_Logo_Dark_Purple.webp"
           color="#ecc7ff"
           glowColor="#8C67CE"
-          scale={0.92}
+          scale={0.72}
           intensity={0.9}
           glow={1.15}
           thickness={1.5}
@@ -38,17 +38,17 @@ export function FinalCtaSection() {
         />
       </div>
 
-      {/* Subtle atmospheric contrast vignette + top/bottom #060609 edge fades */}
+      {/* Subtle atmospheric contrast vignette + top/bottom black edge fades */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(6,6,9,0.72)_0%,rgba(6,6,9,0.35)_55%,rgba(6,6,9,0.88)_100%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.35)_55%,rgba(0,0,0,0.88)_100%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-[#060609] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-black to-transparent"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-[#060609] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-black to-transparent"
         aria-hidden="true"
       />
 
