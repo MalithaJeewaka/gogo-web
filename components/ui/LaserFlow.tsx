@@ -313,9 +313,12 @@ void main() {
   if (uTheme > 0.5) {
     float low = min(emit.r, min(emit.g, emit.b));
     float chroma = peak - low;
-    vec3 hue = (emit - low) / max(chroma, 0.0001);
-    float alpha = clamp(pow(chroma, 1.35) * 1.3, 0.0, 1.0) * 0.9;
-    outColor = vec4((hue * 0.82 + 0.06) * alpha, alpha);
+    vec3 pureHue = (emit - low) / max(chroma, 0.0001);
+    vec3 coreColor = mix(BEAM * 0.72, pureHue * 0.82 + 0.06, clamp(chroma * 2.4, 0.0, 1.0));
+    float coreEnergy = smoothstep(0.55, 1.0, peak);
+    vec3 finalColor = mix(coreColor, BEAM * 0.62, coreEnergy * 0.65);
+    float alpha = clamp(max(pow(chroma, 1.25) * 1.3, pow(peak, 1.35)) * 0.92, 0.0, 0.96);
+    outColor = vec4(finalColor * alpha, alpha);
   } else {
     outColor = vec4(emit, peak);
   }
