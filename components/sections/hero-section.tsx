@@ -1,41 +1,84 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import { motion } from "framer-motion";
 import {
-  ArrowRight,
+  ArrowDown,
+  ArrowUpRight,
   Asterisk,
   Link2,
+  MousePointer2,
   Sparkles,
   Terminal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LightRays from "@/components/ui/LightRays";
-import { useDemoModal } from "@/components/layout/demo-modal-context";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useTheme } from "@/components/layout/theme-context";
 import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
+import { cn } from "@/lib/utils";
+
+function GogoHeroMascot({ theme }: { theme: "dark" | "light" }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 24, y: 16, scale: 0.9 }}
+      animate={{ opacity: 1, x: 0, y: [0, -8, 0], scale: 1 }}
+      transition={{
+        opacity: { duration: 0.6, delay: 0.3 },
+        x: { duration: 0.6, delay: 0.3 },
+        scale: { duration: 0.6, delay: 0.3 },
+        y: { duration: 3.8, repeat: Infinity, ease: "easeInOut" },
+      }}
+      whileHover={{ scale: 1.08, rotate: -3 }}
+      className="hidden lg:flex flex-col items-center select-none pointer-events-auto cursor-pointer"
+    >
+      {/* Speech Bubble Prompt */}
+      <motion.div
+        animate={{ y: [0, -3, 0] }}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+        className={cn(
+          "mb-1 rounded-full border px-3 py-1 text-[11px] font-semibold shadow-sm backdrop-blur-md",
+          theme === "dark"
+            ? "border-white/15 bg-[#14141E]/95 text-zinc-100"
+            : "border-zinc-200 bg-white/95 text-[#18181B]"
+        )}
+      >
+        Try the live demo ↓
+      </motion.div>
+
+      {/* Real GOGO Mascot Character */}
+      <div className="relative">
+        <div
+          className="pointer-events-none absolute inset-x-4 bottom-2 h-8 rounded-full bg-[#8C67CE]/35 blur-xl"
+          aria-hidden="true"
+        />
+        <Image
+          src="/mascot/mascot-cutout.png"
+          alt="GOGO Mascot"
+          width={148}
+          height={174}
+          priority
+          className="relative h-[142px] w-auto object-contain drop-shadow-[0_16px_28px_rgba(140,103,206,0.32)]"
+        />
+      </div>
+    </motion.div>
+  );
+}
 
 export function HeroSection() {
-  const { openDemoModal } = useDemoModal();
-  const { t } = useLocaleCurrency();
+  const { locale, t } = useLocaleCurrency();
   const { theme } = useTheme();
   const { jumpToService } = useSimulator();
-  const [headlineIndex, setHeadlineIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setHeadlineIndex((prev) => (prev + 1) % t.hero.rotating.length);
-    }, 3400);
-    return () => clearInterval(interval);
-  }, [t.hero.rotating.length]);
 
   const floatingPills: Array<{
     key: ServiceKey;
     label: string;
     bg: string;
     text: string;
+    pointerColor: string;
+    pointerCorner: string;
     icon: React.ComponentType<{ className?: string }>;
     position: string;
     rotate: number;
@@ -46,9 +89,11 @@ export function HeroSection() {
       label: t.hero.pills.ai,
       bg: "bg-[#8C67CE]",
       text: "text-white",
+      pointerColor: "text-[#8C67CE]",
+      pointerCorner: "-right-3 -bottom-3 -rotate-12",
       icon: Sparkles,
-      position: "md:-left-6 md:top-6 lg:-left-10",
-      rotate: -9,
+      position: "md:left-0 md:top-2 lg:left-2",
+      rotate: -8,
       floatDelay: 0,
     },
     {
@@ -56,8 +101,10 @@ export function HeroSection() {
       label: t.hero.pills.software,
       bg: "bg-[#15AD41]",
       text: "text-white",
+      pointerColor: "text-[#15AD41]",
+      pointerCorner: "-left-3 -bottom-3 rotate-12",
       icon: Terminal,
-      position: "md:right-10 md:-top-4 lg:right-16",
+      position: "md:right-0 md:top-2 lg:right-2",
       rotate: 7,
       floatDelay: 0.4,
     },
@@ -66,9 +113,11 @@ export function HeroSection() {
       label: t.hero.pills.web,
       bg: "bg-[#FBCA00]",
       text: "text-[#18181B]",
+      pointerColor: "text-[#D9A700]",
+      pointerCorner: "-right-3 -top-3 rotate-90",
       icon: Link2,
-      position: "md:left-12 md:-bottom-10",
-      rotate: 6,
+      position: "md:left-4 md:bottom-1 lg:left-8",
+      rotate: 5,
       floatDelay: 0.8,
     },
     {
@@ -76,23 +125,49 @@ export function HeroSection() {
       label: t.hero.pills.branding,
       bg: "bg-[#FC5A78]",
       text: "text-white",
+      pointerColor: "text-[#FC5A78]",
+      pointerCorner: "-left-3 -top-3 -rotate-45",
       icon: Asterisk,
-      position: "md:-right-6 md:bottom-2 lg:-right-12",
-      rotate: -7,
+      position: "md:right-4 md:bottom-1 lg:right-8",
+      rotate: -6,
       floatDelay: 1.2,
     },
   ];
 
+  const isEn = locale === "en";
+
   return (
-    <section className="relative overflow-hidden bg-[#060609] pt-32 pb-24 sm:pt-40 sm:pb-32">
-      {/* Interactive LightRays hero atmosphere with gradual bottom fade into #060609 */}
+    <section
+      className={cn(
+        "relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32",
+        theme === "dark" ? "bg-[#060609]" : "bg-white"
+      )}
+    >
+      {/* Crisp square grid (#E7E7EE on white, subtle grid on dark) */}
+      <div className="pointer-events-none absolute inset-0 bg-studio-grid" />
+
+      {/* Soft Purple & Yellow Ambient Edge Glows */}
+      <div
+        className="pointer-events-none absolute -left-32 -top-28 h-[420px] w-[420px] rounded-full bg-[#8C67CE]/20 dark:bg-[#8C67CE]/25 blur-[130px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-24 top-1/4 h-[360px] w-[360px] rounded-full bg-[#FBCA00]/22 dark:bg-[#FBCA00]/16 blur-[130px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-28 left-1/4 h-[320px] w-[440px] rounded-full bg-[#8C67CE]/14 dark:bg-[#8C67CE]/18 blur-[130px]"
+        aria-hidden="true"
+      />
+
+      {/* Interactive LightRays atmosphere with gradual bottom fade */}
       <div
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, #000000 0%, #000000 68%, transparent 100%)",
+            "linear-gradient(to bottom, #000000 0%, #000000 65%, transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, #000000 0%, #000000 68%, transparent 100%)",
+            "linear-gradient(to bottom, #000000 0%, #000000 65%, transparent 100%)",
         }}
       >
         <LightRays
@@ -101,30 +176,43 @@ export function HeroSection() {
           raysSpeed={0.9}
           lightSpread={0.75}
           rayLength={2.4}
-          glow={theme === "light" ? 0.42 : 0.6}
+          glow={theme === "light" ? 0.35 : 0.6}
           haze={0.28}
-          intensity={theme === "light" ? 0.95 : 1.25}
+          intensity={theme === "light" ? 0.65 : 1.15}
           followMouse
           mouseInfluence={0.12}
           lightMode={theme === "light"}
-          opacity={0.9}
+          opacity={theme === "light" ? 0.55 : 0.85}
         />
       </div>
+
+      {/* Smooth bottom blend into the page canvas */}
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-x-0 bottom-0 z-0 h-28 bg-gradient-to-b from-transparent",
+          theme === "dark" ? "to-[#060609]" : "to-[#FAFAFC]"
+        )}
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-2 rounded-full bg-[#0F0F16] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B79CF0]"
+          className={cn(
+            "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] shadow-xs backdrop-blur-md",
+            theme === "dark"
+              ? "border-white/10 bg-[#0F0F16]/90 text-[#B79CF0]"
+              : "border-zinc-200/80 bg-white/90 text-[#6D48B6]"
+          )}
         >
           <span className="h-2 w-2 rounded-full bg-[#8C67CE]" />
           {t.hero.eyebrow}
         </motion.div>
 
-        {/* Focal Headline Stage with 4 Floating Service Pills */}
-        <div className="relative mx-auto mt-10 max-w-4xl py-6 md:py-10">
-          {/* Desktop Floating Pills around Headline */}
+        {/* Focal Headline Stage with 4 Outer Floating Service Pills + Tiny Cursor Pointers */}
+        <div className="relative mx-auto mt-10 max-w-5xl py-6 md:py-10">
           {floatingPills.map((pill) => {
             const Icon = pill.icon;
             return (
@@ -155,6 +243,10 @@ export function HeroSection() {
               >
                 <Icon className="h-3.5 w-3.5" />
                 {pill.label}
+                <MousePointer2
+                  className={`pointer-events-none absolute ${pill.pointerCorner} h-3.5 w-3.5 ${pill.pointerColor} fill-current drop-shadow-xs`}
+                  aria-hidden="true"
+                />
               </motion.button>
             );
           })}
@@ -163,36 +255,25 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="text-4xl font-bold tracking-[-0.04em] text-white sm:text-6xl lg:text-[68px] lg:leading-[1.06]"
+            className="mx-auto max-w-2xl text-4xl font-bold tracking-[-0.04em] text-[#18181B] dark:text-white sm:text-6xl lg:text-[72px] lg:leading-[1.06]"
           >
-            <span className="block">{t.hero.titleTop}</span>
-            <span className="relative mt-1 grid justify-items-center">
-              {t.hero.rotating.map((phrase) => (
-                <span
-                  key={`sizer-${phrase}`}
-                  aria-hidden="true"
-                  className="col-start-1 row-start-1 invisible select-none pointer-events-none pb-1"
-                >
-                  {phrase}
+            {isEn ? (
+              <>
+                <span className="block">
+                  Build <span className="text-[#8C67CE]">Smarter.</span>
                 </span>
-              ))}
-
-              <AnimatePresence initial={false}>
-                <motion.span
-                  key={t.hero.rotating[headlineIndex]}
-                  initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
-                  transition={{
-                    duration: 0.6,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="col-start-1 row-start-1 pb-1 bg-gradient-to-r from-[#8C67CE] via-[#FC5A78] to-[#FBCA00] bg-clip-text text-transparent will-change-transform"
-                >
-                  {t.hero.rotating[headlineIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+                <span className="block mt-1">
+                  Grow <span className="text-[#FBCA00]">Faster.</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="block">{t.hero.titleTop}</span>
+                <span className="block mt-1 text-[#8C67CE]">
+                  {t.hero.rotating[0]}
+                </span>
+              </>
+            )}
           </motion.h1>
         </div>
 
@@ -218,7 +299,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.18 }}
-          className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+          className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg"
         >
           {t.hero.subtitle}
         </motion.p>
@@ -227,17 +308,29 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.26 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+          className="relative mt-8 flex flex-wrap items-center justify-center gap-3.5"
         >
           <Button variant="primary" size="lg" asChild>
             <Link href="#simulator">
               {t.hero.primaryCta}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowDown className="h-4 w-4" />
             </Link>
           </Button>
-          <Button variant="secondary" size="lg" onClick={() => openDemoModal()}>
-            {t.hero.secondaryCta}
+          <Button variant="secondary" size="lg" asChild>
+            <Link href="/solutions">
+              {t.hero.secondaryCta}
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </Button>
+
+          {/* Real GOGO Mascot standing beside the CTAs guiding visitors to the Simulator */}
+          <Link
+            href="#simulator"
+            aria-label="Jump to interactive simulator"
+            className="hidden lg:block absolute right-0 -bottom-10 xl:right-6"
+          >
+            <GogoHeroMascot theme={theme} />
+          </Link>
         </motion.div>
       </div>
     </section>

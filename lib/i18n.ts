@@ -153,7 +153,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       bookDemo: "Book a Demo",
     },
     hero: {
-      eyebrow: "ENGINEERING THE FUTURE OF BUSINESS",
+      eyebrow: "Ready. Set. GOGO.",
       titleTop: "Build Smarter.",
       rotating: [
         "Grow Faster.",
@@ -162,9 +162,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
         "Scale Confidently.",
       ],
       subtitle:
-        "Connected software, high-converting web systems, applied AI, and iconic branding—engineered for ambitious enterprises.",
-      primaryCta: "Launch Interactive Simulator",
-      secondaryCta: "Book a Free Demo",
+        "We turn messy workflows, outdated websites, and scattered brands into automated systems that win clients.",
+      primaryCta: "See the Difference",
+      secondaryCta: "Explore Work",
       pills: {
         web: "Web Dev",
         ai: "AI Solutions",

@@ -51,8 +51,15 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Subtle precision dark architectural grid */
+/* Subtle precision architectural grid (#E7E7EE on pure white, subtle white on dark) */
 .bg-studio-grid {
+  background-image:
+    linear-gradient(to right, #e7e7ee 1px, transparent 1px),
+    linear-gradient(to bottom, #e7e7ee 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+html.dark .bg-studio-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
