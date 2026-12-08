@@ -45,7 +45,7 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative bg-transparent py-20 sm:py-28"
+      className="relative flex min-h-[100dvh] items-center bg-transparent py-20 sm:py-28"
     >
       {/* Mirrored purple Horizon LightRays shining downward, cross-fading smoothly from WhoWeAreSection */}
       <div
@@ -67,7 +67,7 @@ export function ProcessSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="How It Works"
           title="Simple 3-Step Process"

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { GogoLogo } from "@/components/ui/gogo-logo";
+import LightRays from "@/components/ui/LightRays";
 import { companyConfig, getWhatsAppUrl } from "@/lib/company";
 import { productsData } from "@/lib/products-data";
 import { industriesData } from "@/lib/industries-data";
@@ -15,8 +16,27 @@ export function Footer() {
   const { theme } = useTheme();
 
   return (
-    <footer className="relative z-10 border-t border-zinc-200 bg-[#F4F4F8] text-zinc-600 dark:border-white/10 dark:bg-black dark:text-zinc-400">
-      <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8 lg:pt-20">
+    <footer className="relative z-10 overflow-hidden border-t border-zinc-200 bg-[#F4F4F8] text-zinc-600 dark:border-white/10 dark:bg-black dark:text-zinc-400">
+      {/* Full-height container so LightRays scatter and fall off naturally without any mid-footer cutoff line */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
+      >
+        <LightRays
+          preset="horizon"
+          raysColor="#8C67CE"
+          lightSpread={1.15}
+          rayLength={0.42}
+          fadeDistance={0.35}
+          glow={0.7}
+          haze={0.28}
+          intensity={1.05}
+          lightMode={theme === "light"}
+          opacity={theme === "light" ? 0.55 : 0.88}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
