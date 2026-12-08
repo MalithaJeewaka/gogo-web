@@ -93,7 +93,7 @@ export function WhatWeDoSection() {
       id="what-we-do"
       className="relative overflow-hidden bg-transparent py-20 sm:py-28"
     >
-      {/* Sunbeam LightRays falling from top-left corner with smooth vertical edge fade */}
+      {/* Sunbeam LightRays falling from top-middle with smooth vertical edge fade */}
       <div
         className="pointer-events-none absolute inset-0 z-0"
         style={{
@@ -106,6 +106,8 @@ export function WhatWeDoSection() {
       >
         <LightRays
           preset="sunbeam"
+          raysOrigin="top-center"
+          tilt={0}
           lightMode={!isDark}
           opacity={isDark ? 0.78 : 0.55}
         />

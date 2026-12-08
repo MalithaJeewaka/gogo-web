@@ -45,16 +45,16 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative flex min-h-[100dvh] items-center bg-transparent py-20 sm:py-28"
+      className="relative flex min-h-[100dvh] items-center overflow-hidden bg-transparent py-20 sm:py-28"
     >
-      {/* Mirrored purple Horizon LightRays shining downward, cross-fading smoothly from WhoWeAreSection */}
+      {/* Purple Horizon LightRays shining downward from the top of the section */}
       <div
-        className="pointer-events-none absolute inset-x-0 -top-28 bottom-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 35%, #000000 72%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 72%, transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 35%, #000000 72%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 72%, transparent 100%)",
         }}
         aria-hidden="true"
       >

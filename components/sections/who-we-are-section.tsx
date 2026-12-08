@@ -61,28 +61,30 @@ export function WhoWeAreSection() {
   return (
     <section
       id="who-we-are"
-      className="relative bg-transparent py-20 sm:py-28"
+      className="relative flex min-h-[100dvh] items-center bg-transparent py-20 sm:py-28"
     >
-      {/* Purple Horizon LightRays rising upwards, cross-fading smoothly into ProcessSection below */}
+      {/* Purple LightRays shining down-right from the top-left corner */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 -bottom-28 z-0"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 20%, #000000 65%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 20%, #000000 65%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
         }}
         aria-hidden="true"
       >
         <LightRays
-          preset="horizon"
+          preset="sunbeam"
+          raysOrigin="top-left"
+          tilt={-32}
           raysColor="#8C67CE"
           lightMode={!isDark}
           opacity={isDark ? 0.78 : 0.55}
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Who We Are"
           title="Builders, thinkers, and creators under one roof."
