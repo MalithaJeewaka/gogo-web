@@ -169,7 +169,7 @@ export function HeroSection() {
             "linear-gradient(to bottom, #000000 0%, #000000 45%, transparent 88%)",
         }}
       >
-        <LightRays
+        {/* <LightRays
           raysOrigin="top-center"
           raysColor="#8C67CE"
           raysSpeed={0.9}
@@ -182,7 +182,7 @@ export function HeroSection() {
           mouseInfluence={0.12}
           lightMode={theme === "light"}
           opacity={theme === "light" ? 0.55 : 0.85}
-        />
+        /> */}
       </div>
 
       {/* Interactive WebThreads weaving across the middle of the hero */}
@@ -197,34 +197,13 @@ export function HeroSection() {
         aria-hidden="true"
       >
         <WebThreads
-          colors={["#5227FF", "#FF9FFC"]}
-          coreColor="#ffffff"
+          preset="fiber"
           lightMode={theme === "light"}
-          threadCount={6}
-          speed={0.2}
           frequency={isMobile ? 3.4 : 5}
-          spread={isMobile ? 0.08 : 0.18}
-          taper={isMobile ? 0.55 : 1}
-          position={0.5}
-          pinch={0.5}
-          nodes={1}
-          angle={0}
-          glow={0.02}
-          falloff={0.6}
-          thickness={1.1}
+          spread={isMobile ? 0.09 : 0.2}
+          taper={isMobile ? 0.12 : 0.15}
           brightness={0.5}
           opacity={0.85}
-          depth={0}
-          pulses={0}
-          fade={0}
-          grain={0.05}
-          mouseStrength={0.5}
-          mirror
-          shimmer={false}
-          intro
-          mouseInteraction
-          pulseOnClick
-          paused={false}
         />
       </div>
 

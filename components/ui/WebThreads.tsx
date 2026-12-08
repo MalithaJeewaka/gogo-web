@@ -3,7 +3,182 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import './WebThreads.css';
 
+export type WebThreadsPreset = 'aurora' | 'helix' | 'fiber' | 'ember' | 'mono';
+
+export interface WebThreadsPresetConfig {
+  colors: string[];
+  coreColor: string;
+  threadCount: number;
+  speed: number;
+  frequency: number;
+  spread: number;
+  taper: number;
+  position: number;
+  pinch: number;
+  nodes: number;
+  angle: number;
+  glow: number;
+  falloff: number;
+  thickness: number;
+  brightness: number;
+  opacity: number;
+  depth: number;
+  pulses: number;
+  fade: number;
+  grain: number;
+  mouseStrength: number;
+  mirror: boolean;
+  shimmer: boolean;
+  intro: boolean;
+  mouseInteraction: boolean;
+  pulseOnClick: boolean;
+}
+
+export const WEB_THREADS_PRESETS: Record<WebThreadsPreset, WebThreadsPresetConfig> = {
+  aurora: {
+    colors: ['#5227FF', '#FF9FFC'],
+    coreColor: '#ffffff',
+    threadCount: 6,
+    speed: 0.2,
+    frequency: 5,
+    spread: 0.18,
+    taper: 1,
+    position: 0.5,
+    pinch: 0.5,
+    nodes: 1,
+    angle: 0,
+    glow: 0.02,
+    falloff: 0.6,
+    thickness: 1.1,
+    brightness: 0.6,
+    opacity: 1,
+    depth: 0,
+    pulses: 0,
+    fade: 0,
+    grain: 0.05,
+    mouseStrength: 0.5,
+    mirror: true,
+    shimmer: false,
+    intro: true,
+    mouseInteraction: true,
+    pulseOnClick: true,
+  },
+  helix: {
+    colors: ['#38bdf8', '#818cf8'],
+    coreColor: '#ffffff',
+    threadCount: 8,
+    speed: 0.25,
+    frequency: 6,
+    spread: 0.3,
+    taper: 0.35,
+    position: 0.5,
+    pinch: 0.5,
+    nodes: 2,
+    angle: 0,
+    glow: 0.02,
+    falloff: 0.6,
+    thickness: 1.1,
+    brightness: 0.6,
+    opacity: 1,
+    depth: 0.85,
+    pulses: 0.4,
+    fade: 0,
+    grain: 0.05,
+    mouseStrength: 0.5,
+    mirror: true,
+    shimmer: false,
+    intro: true,
+    mouseInteraction: true,
+    pulseOnClick: true,
+  },
+  fiber: {
+    colors: ['#818cf8', '#e0e7ff'],
+    coreColor: '#ffffff',
+    threadCount: 18,
+    speed: 0.15,
+    frequency: 5,
+    spread: 0.2,
+    taper: 0.15,
+    position: 0.5,
+    pinch: 0.5,
+    nodes: 1,
+    angle: 0,
+    glow: 0.012,
+    falloff: 0.7,
+    thickness: 1.1,
+    brightness: 0.6,
+    opacity: 1,
+    depth: 0,
+    pulses: 0.9,
+    fade: 0,
+    grain: 0.05,
+    mouseStrength: 0.5,
+    mirror: true,
+    shimmer: false,
+    intro: true,
+    mouseInteraction: true,
+    pulseOnClick: true,
+  },
+  ember: {
+    colors: ['#f97316', '#facc15'],
+    coreColor: '#fff7ed',
+    threadCount: 12,
+    speed: 0.12,
+    frequency: 5,
+    spread: 0.22,
+    taper: 0.3,
+    position: 0.5,
+    pinch: 0.5,
+    nodes: 1,
+    angle: 0,
+    glow: 0.016,
+    falloff: 0.72,
+    thickness: 1.1,
+    brightness: 0.6,
+    opacity: 1,
+    depth: 0,
+    pulses: 0,
+    fade: 0.6,
+    grain: 0.08,
+    mouseStrength: 0.5,
+    mirror: true,
+    shimmer: true,
+    intro: true,
+    mouseInteraction: true,
+    pulseOnClick: true,
+  },
+  mono: {
+    colors: ['#a1a1aa', '#ffffff'],
+    coreColor: '#ffffff',
+    threadCount: 9,
+    speed: 0.2,
+    frequency: 5,
+    spread: 0.22,
+    taper: 0.3,
+    position: 0.5,
+    pinch: 0.5,
+    nodes: 3,
+    angle: -8,
+    glow: 0.014,
+    falloff: 0.6,
+    thickness: 1.1,
+    brightness: 0.55,
+    opacity: 1,
+    depth: 0.6,
+    pulses: 0,
+    fade: 0,
+    grain: 0.05,
+    mouseStrength: 0.5,
+    mirror: true,
+    shimmer: false,
+    intro: true,
+    mouseInteraction: true,
+    pulseOnClick: true,
+  },
+};
+
 export interface WebThreadsProps {
+  preset?: WebThreadsPreset;
   colors?: string[];
   coreColor?: string;
   backgroundColor?: string;
@@ -380,41 +555,70 @@ const prefersReduced = () =>
   (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 
 export default function WebThreads({
-  colors = ['#5227FF', '#FF9FFC'],
-  coreColor = '#FFFFFF',
+  preset = 'aurora',
+  colors,
+  coreColor,
   backgroundColor = 'transparent',
   lightMode = false,
-  threadCount = 6,
-  speed = 0.2,
-  frequency = 5,
-  spread = 0.18,
-  taper = 1,
-  position = 0.5,
-  pinch = 0.5,
-  nodes = 1,
-  angle = 0,
-  glow = 0.02,
-  falloff = 0.6,
-  thickness = 1.1,
-  brightness = 0.6,
-  opacity = 1,
-  depth = 0,
-  pulses = 0,
-  mirror = true,
-  shimmer = false,
-  fade = 0,
-  grain = 0.05,
-  intro = true,
-  mouseInteraction = true,
-  mouseStrength = 0.5,
-  pulseOnClick = true,
+  threadCount,
+  speed,
+  frequency,
+  spread,
+  taper,
+  position,
+  pinch,
+  nodes,
+  angle,
+  glow,
+  falloff,
+  thickness,
+  brightness,
+  opacity,
+  depth,
+  pulses,
+  mirror,
+  shimmer,
+  fade,
+  grain,
+  intro,
+  mouseInteraction,
+  mouseStrength,
+  pulseOnClick,
   paused = false,
   dpr = 2,
   className = '',
   style,
 }: WebThreadsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const colorKey = colors.join('|');
+  const base = WEB_THREADS_PRESETS[preset] ?? WEB_THREADS_PRESETS.aurora;
+  const resolvedColors = colors ?? base.colors;
+  const resolvedCoreColor = coreColor ?? base.coreColor;
+  const resolvedThreadCount = threadCount ?? base.threadCount;
+  const resolvedSpeed = speed ?? base.speed;
+  const resolvedFrequency = frequency ?? base.frequency;
+  const resolvedSpread = spread ?? base.spread;
+  const resolvedTaper = taper ?? base.taper;
+  const resolvedPosition = position ?? base.position;
+  const resolvedPinch = pinch ?? base.pinch;
+  const resolvedNodes = nodes ?? base.nodes;
+  const resolvedAngle = angle ?? base.angle;
+  const resolvedGlow = glow ?? base.glow;
+  const resolvedFalloff = falloff ?? base.falloff;
+  const resolvedThickness = thickness ?? base.thickness;
+  const resolvedBrightness = brightness ?? base.brightness;
+  const resolvedOpacity = opacity ?? base.opacity;
+  const resolvedDepth = depth ?? base.depth;
+  const resolvedPulses = pulses ?? base.pulses;
+  const resolvedMirror = mirror ?? base.mirror;
+  const resolvedShimmer = shimmer ?? base.shimmer;
+  const resolvedFade = fade ?? base.fade;
+  const resolvedGrain = grain ?? base.grain;
+  const resolvedIntro = intro ?? base.intro;
+  const resolvedMouseInteraction = mouseInteraction ?? base.mouseInteraction;
+  const resolvedMouseStrength = mouseStrength ?? base.mouseStrength;
+  const resolvedPulseOnClick = pulseOnClick ?? base.pulseOnClick;
+
+  const colorKey = resolvedColors.join('|');
   const palette = useMemo<RGB[]>(
     () =>
       colorKey
@@ -423,7 +627,10 @@ export default function WebThreads({
         .map((value) => parseColor(value, [1, 1, 1]) ?? [1, 1, 1]),
     [colorKey]
   );
-  const core = useMemo<RGB>(() => parseColor(coreColor, [1, 1, 1]) ?? [1, 1, 1], [coreColor]);
+  const core = useMemo<RGB>(
+    () => parseColor(resolvedCoreColor, [1, 1, 1]) ?? [1, 1, 1],
+    [resolvedCoreColor]
+  );
   const paper = useMemo<RGB | null>(() => parseColor(backgroundColor, null), [backgroundColor]);
 
   const settings: WebThreadsSettings = {
@@ -431,30 +638,31 @@ export default function WebThreads({
     core,
     paper,
     lightMode,
-    count: clamp(Math.round(threadCount), 1, MAX_THREADS),
-    speed,
-    frequency,
-    spread,
-    taper,
-    position,
-    pinch,
-    nodes: clamp(Math.round(nodes), 1, 6),
-    angle: (angle * Math.PI) / 180,
-    glow: Math.max(0, glow),
-    falloff: Math.max(0.05, falloff),
-    thickness: Math.max(0.05, thickness),
-    brightness: Math.max(0, brightness),
-    opacity: clamp(opacity, 0, 1),
-    depth: clamp(depth, 0, 1),
-    pulses: Math.max(0, pulses),
-    mirror,
-    shimmer,
-    fade: clamp(fade, 0, 1),
-    grain: typeof grain === 'number' ? Math.max(0, grain) : grain ? 0.05 : 0,
-    intro,
-    mouseInteraction,
-    mouseStrength: clamp(mouseStrength, 0, 1),
-    pulseOnClick,
+    count: clamp(Math.round(resolvedThreadCount), 1, MAX_THREADS),
+    speed: resolvedSpeed,
+    frequency: resolvedFrequency,
+    spread: resolvedSpread,
+    taper: resolvedTaper,
+    position: resolvedPosition,
+    pinch: resolvedPinch,
+    nodes: clamp(Math.round(resolvedNodes), 1, 6),
+    angle: (resolvedAngle * Math.PI) / 180,
+    glow: Math.max(0, resolvedGlow),
+    falloff: Math.max(0.05, resolvedFalloff),
+    thickness: Math.max(0.05, resolvedThickness),
+    brightness: Math.max(0, resolvedBrightness),
+    opacity: clamp(resolvedOpacity, 0, 1),
+    depth: clamp(resolvedDepth, 0, 1),
+    pulses: Math.max(0, resolvedPulses),
+    mirror: resolvedMirror,
+    shimmer: resolvedShimmer,
+    fade: clamp(resolvedFade, 0, 1),
+    grain:
+      typeof resolvedGrain === 'number' ? Math.max(0, resolvedGrain) : resolvedGrain ? 0.05 : 0,
+    intro: resolvedIntro,
+    mouseInteraction: resolvedMouseInteraction,
+    mouseStrength: clamp(resolvedMouseStrength, 0, 1),
+    pulseOnClick: resolvedPulseOnClick,
     paused,
     dpr: Math.max(0.5, dpr),
   };
