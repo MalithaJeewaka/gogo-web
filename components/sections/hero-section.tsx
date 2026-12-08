@@ -11,7 +11,6 @@ import {
   Terminal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ConnectedFieldCanvas } from "@/components/ui/connected-field-canvas";
 import { useDemoModal } from "@/components/layout/demo-modal-context";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
@@ -63,7 +62,7 @@ export function HeroSection() {
       key: "web",
       label: t.hero.pills.web,
       bg: "bg-[#FBCA00]",
-      text: "text-white",
+      text: "text-[#18181B]",
       icon: Link2,
       position: "md:left-12 md:-bottom-10",
       rotate: 6,
@@ -82,26 +81,10 @@ export function HeroSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#060609] pt-32 pb-20 sm:pt-40 sm:pb-28">
-      {/* Crisp White Studio Grid Canvas (Cover.webp) */}
-      <div className="pointer-events-none absolute inset-0 bg-studio-grid" />
-      <ConnectedFieldCanvas variant="hero" />
-
-      {/* Soft Purple & Yellow Edge Glows (Cover.webp exact palette) */}
+    <section className="relative overflow-hidden bg-[#060609] pt-32 pb-24 sm:pt-40 sm:pb-32">
+      {/* Subtle centered ambient glow — contained well inside the hero so edges stay pure #060609 */}
       <div
-        className="pointer-events-none absolute -left-32 -top-28 h-[460px] w-[460px] rounded-full bg-[#8C67CE]/35 blur-[130px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute left-1/3 -top-32 h-[320px] w-[460px] rounded-full bg-[#FC5A78]/25 blur-[130px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-32 -left-24 h-[420px] w-[420px] rounded-full bg-[#FBCA00]/40 blur-[130px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-24 top-1/3 h-[340px] w-[340px] rounded-full bg-[#FBCA00]/25 blur-[130px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[640px] rounded-full bg-[#8C67CE]/12 blur-[130px]"
         aria-hidden="true"
       />
 

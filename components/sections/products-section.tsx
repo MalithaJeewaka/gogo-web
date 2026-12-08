@@ -80,7 +80,7 @@ export function ProductsSection() {
           description={t.products.subtitle}
         />
 
-        {/* Featured POS Product inside borderless #F7F7FA surface */}
+        {/* Featured POS Product */}
         <div className="mt-10">
           <TiltCard3D intensity={4} className="group">
             <div className="rounded-[32px] bg-[#0F0F16] p-6 sm:p-10">

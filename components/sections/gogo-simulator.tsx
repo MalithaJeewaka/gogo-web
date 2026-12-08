@@ -466,7 +466,7 @@ export function GogoSimulatorSection() {
       id="simulator"
       className="relative overflow-hidden bg-[#060609] pt-20 pb-24 sm:pt-28 sm:pb-32"
     >
-      {/* Section-wide LaserFlow: beam fades in from the hero above and lands on the split-screen card */}
+      {/* Section-wide LaserFlow: gradual top & bottom fade into #060609 */}
       <div className="laser-seamless-mask pointer-events-none absolute inset-0 z-0">
         <LaserFlow
           surfaceRef={surfaceCardRef}
@@ -488,6 +488,14 @@ export function GogoSimulatorSection() {
           theme="dark"
         />
       </div>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-[#060609] via-[#060609]/60 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-36 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-transparent"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

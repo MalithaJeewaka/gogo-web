@@ -47,22 +47,28 @@ body {
   background-size: 64px 64px;
 }
 
-/* Smooth top-fade mask so LaserFlow emerges organically from Hero sky */
+/* Smooth top & bottom fade mask so LaserFlow emerges and exits organically on #060609 */
 .laser-seamless-mask {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.45) 14%,
-    #000000 30%,
-    #000000 88%,
+    transparent 5%,
+    rgba(0, 0, 0, 0.2) 16%,
+    rgba(0, 0, 0, 0.72) 30%,
+    #000000 42%,
+    #000000 82%,
+    rgba(0, 0, 0, 0.35) 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.45) 14%,
-    #000000 30%,
-    #000000 88%,
+    transparent 5%,
+    rgba(0, 0, 0, 0.2) 16%,
+    rgba(0, 0, 0, 0.72) 30%,
+    #000000 42%,
+    #000000 82%,
+    rgba(0, 0, 0, 0.35) 92%,
     transparent 100%
   );
 }
