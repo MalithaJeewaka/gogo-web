@@ -91,10 +91,7 @@ export function WhatWeDoSection() {
   return (
     <section
       id="what-we-do"
-      className={cn(
-        "relative overflow-hidden py-20 sm:py-28",
-        isDark ? "bg-[#060609]" : "bg-[#FAFAFC]"
-      )}
+      className="relative overflow-hidden bg-transparent py-20 sm:py-28"
     >
       {/* Sunbeam LightRays falling from top-left corner with smooth vertical edge fade */}
       <div

@@ -147,26 +147,15 @@ export function HeroSection() {
   const isEn = locale === "en";
 
   return (
-    <section
-      className={cn(
-        "relative flex min-h-[100dvh] items-center justify-center overflow-hidden pt-24 pb-16",
-        theme === "dark" ? "bg-[#060609]" : "bg-white"
-      )}
-    >
-      {/* Crisp square grid (#E7E7EE on white, subtle grid on dark) */}
-      <div className="pointer-events-none absolute inset-0 bg-studio-grid" />
+    <section className="relative flex min-h-[100dvh] items-center justify-center overflow-x-clip bg-transparent pt-24 pb-16">
 
-      {/* Soft Purple & Yellow Ambient Edge Glows */}
+      {/* Soft Purple & Yellow Ambient Edge Glows (kept clear of bottom boundary) */}
       <div
         className="pointer-events-none absolute -left-32 -top-28 h-[420px] w-[420px] rounded-full bg-[#8C67CE]/20 dark:bg-[#8C67CE]/25 blur-[130px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-24 top-1/4 h-[360px] w-[360px] rounded-full bg-[#FBCA00]/22 dark:bg-[#FBCA00]/16 blur-[130px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-28 left-1/4 h-[320px] w-[440px] rounded-full bg-[#8C67CE]/14 dark:bg-[#8C67CE]/18 blur-[130px]"
+        className="pointer-events-none absolute -right-24 top-1/4 h-[320px] w-[320px] rounded-full bg-[#FBCA00]/22 dark:bg-[#FBCA00]/14 blur-[120px]"
         aria-hidden="true"
       />
 
@@ -175,9 +164,9 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, #000000 0%, #000000 65%, transparent 100%)",
+            "linear-gradient(to bottom, #000000 0%, #000000 45%, transparent 88%)",
           maskImage:
-            "linear-gradient(to bottom, #000000 0%, #000000 65%, transparent 100%)",
+            "linear-gradient(to bottom, #000000 0%, #000000 45%, transparent 88%)",
         }}
       >
         <LightRays
@@ -201,9 +190,9 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 82%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 68%, transparent 90%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 82%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 68%, transparent 90%)",
         }}
         aria-hidden="true"
       >
@@ -246,15 +235,6 @@ export function HeroSection() {
           theme === "dark"
             ? "bg-[radial-gradient(ellipse_55%_42%_at_50%_46%,rgba(6,6,9,0.72)_0%,rgba(6,6,9,0.32)_55%,transparent_100%)]"
             : "bg-[radial-gradient(ellipse_55%_42%_at_50%_46%,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.4)_55%,transparent_100%)]"
-        )}
-        aria-hidden="true"
-      />
-
-      {/* Smooth bottom blend into the page canvas */}
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 z-0 h-28 bg-gradient-to-b from-transparent",
-          theme === "dark" ? "to-[#060609]" : "to-[#FAFAFC]"
         )}
         aria-hidden="true"
       />

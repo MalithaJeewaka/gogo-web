@@ -83,10 +83,7 @@ export function SelectedWorkSection() {
   return (
     <section
       id="selected-work"
-      className={cn(
-        "relative overflow-hidden py-20 sm:py-28",
-        isDark ? "bg-[#060609]" : "bg-[#FAFAFC]"
-      )}
+      className="relative overflow-hidden bg-transparent py-20 sm:py-28"
     >
       {/* Purple Sunbeam LightRays falling from top-right corner with smooth vertical edge fade */}
       <div

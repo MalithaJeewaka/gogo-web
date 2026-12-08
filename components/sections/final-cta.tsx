@@ -16,6 +16,8 @@ export function FinalCtaSection() {
 
   return (
     <section className="relative min-h-[540px] sm:min-h-[620px] flex items-center overflow-hidden bg-[#FAFAFC] text-[#18181B] dark:bg-black dark:text-white py-28 sm:py-36">
+      {/* Background studio grid */}
+      <div className="pointer-events-none absolute inset-0 z-0 bg-studio-grid" aria-hidden="true" />
       {/* Full-width interactive ElectricLogo background */}
       <div className="absolute inset-0 z-0 w-full h-full">
         <ElectricLogo

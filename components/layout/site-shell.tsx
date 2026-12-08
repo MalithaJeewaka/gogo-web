@@ -15,6 +15,11 @@ function SiteShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#FAFAFC] text-[#18181B] transition-colors duration-300 dark:bg-[#060609] dark:text-[#F4F4F6]">
+      {/* Continuous architectural square grid across all sections */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-studio-grid"
+        aria-hidden="true"
+      />
       {/* Site-wide fluid GlowCursor overlay */}
       <div className="pointer-events-none fixed inset-0 z-[45]">
         <GlowCursor
@@ -29,7 +34,7 @@ function SiteShellInner({ children }: { children: React.ReactNode }) {
         />
       </div>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
       <Footer />
     </div>
   );

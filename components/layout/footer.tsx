@@ -17,6 +17,8 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 overflow-hidden border-t border-zinc-200 bg-[#F4F4F8] text-zinc-600 dark:border-white/10 dark:bg-black dark:text-zinc-400">
+      {/* Background studio grid */}
+      <div className="pointer-events-none absolute inset-0 z-0 bg-studio-grid" aria-hidden="true" />
       {/* Full-height container so LightRays scatter and fall off naturally without any mid-footer cutoff line */}
       <div
         className="pointer-events-none absolute inset-0 z-0"
