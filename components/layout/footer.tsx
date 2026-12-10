@@ -20,23 +20,25 @@ export function Footer() {
       {/* Background studio grid */}
       <div className="pointer-events-none absolute inset-0 z-0 bg-studio-grid" aria-hidden="true" />
       {/* Full-height container so LightRays scatter and fall off naturally without any mid-footer cutoff line */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        aria-hidden="true"
-      >
-        <LightRays
-          preset="horizon"
-          raysColor="#8C67CE"
-          lightSpread={1.15}
-          rayLength={0.42}
-          fadeDistance={0.35}
-          glow={0.7}
-          haze={0.28}
-          intensity={1.05}
-          lightMode={theme === "light"}
-          opacity={theme === "light" ? 0.55 : 0.88}
-        />
-      </div>
+      {theme === "dark" && (
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          aria-hidden="true"
+        >
+          <LightRays
+            preset="horizon"
+            raysColor="#8C67CE"
+            lightSpread={1.15}
+            rayLength={0.42}
+            fadeDistance={0.35}
+            glow={0.7}
+            haze={0.28}
+            intensity={1.05}
+            lightMode={false}
+            opacity={0.88}
+          />
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">

@@ -63,26 +63,27 @@ export function WhoWeAreSection() {
       id="who-we-are"
       className="relative flex min-h-[100dvh] items-center bg-transparent py-20 sm:py-28"
     >
-      {/* Purple LightRays shining down-right from the top-left corner */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      >
-        <LightRays
-          preset="sunbeam"
-          raysOrigin="top-left"
-          tilt={-32}
-          raysColor="#8C67CE"
-          lightMode={!isDark}
-          opacity={isDark ? 0.78 : 0.55}
-        />
-      </div>
+      {/* Purple LightRays shining down-right from the top-left corner (dark mode only) */}
+      {isDark && (
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <LightRays
+            preset="sunbeam"
+            raysOrigin="top-left"
+            tilt={-32}
+            raysColor="#8C67CE"
+            opacity={0.78}
+          />
+        </div>
+      )}
 
       <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

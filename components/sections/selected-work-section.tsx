@@ -86,25 +86,27 @@ export function SelectedWorkSection() {
       className="relative overflow-hidden bg-transparent py-20 sm:py-28"
     >
       {/* Purple Sunbeam LightRays falling from top-right corner with smooth vertical edge fade */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      >
-        <LightRays
-          preset="sunbeam"
-          raysOrigin="top-right"
-          tilt={32}
-          raysColor="#8C67CE"
-          lightMode={!isDark}
-          opacity={isDark ? 0.78 : 0.55}
-        />
-      </div>
+      {isDark && (
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <LightRays
+            preset="sunbeam"
+            raysOrigin="top-right"
+            tilt={32}
+            raysColor="#8C67CE"
+            lightMode={false}
+            opacity={0.78}
+          />
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

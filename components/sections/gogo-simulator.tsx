@@ -469,27 +469,29 @@ export function GogoSimulatorSection() {
       className="relative overflow-hidden bg-transparent pt-20 pb-24 sm:pt-28 sm:pb-32"
     >
       {/* Section-wide LaserFlow: gradual top & bottom fade into #060609 */}
-      <div className="laser-seamless-mask pointer-events-none absolute inset-0 z-0">
-        <LaserFlow
-          surfaceRef={surfaceCardRef}
-          beamPosition={0.7}
-          color={serviceStyles[activeService].laserColor}
-          intensity={theme === "light" ? 1.1 : 2}
-          beamWidth={1.5}
-          flare={theme === "light" ? 1.1 : 1.5}
-          spread={1.6}
-          spill={theme === "light" ? 0.85 : 1.15}
-          fog={theme === "light" ? 0.16 : 0.3}
-          dust={theme === "light" ? 1.1 : 1.6}
-          streaks={1.5}
-          pulse={1.5}
-          speed={1.5}
-          revealImage="/references/Cover.webp"
-          revealRadius={220}
-          revealOpacity={0.3}
-          theme={theme}
-        />
-      </div>
+      {theme === "dark" && (
+        <div className="laser-seamless-mask pointer-events-none absolute inset-0 z-0">
+          <LaserFlow
+            surfaceRef={surfaceCardRef}
+            beamPosition={0.7}
+            color={serviceStyles[activeService].laserColor}
+            intensity={2}
+            beamWidth={1.5}
+            flare={1.5}
+            spread={1.6}
+            spill={1.15}
+            fog={0.3}
+            dust={1.6}
+            streaks={1.5}
+            pulse={1.5}
+            speed={1.5}
+            revealImage="/references/Cover.webp"
+            revealRadius={220}
+            revealOpacity={0.3}
+            theme="dark"
+          />
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

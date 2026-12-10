@@ -93,25 +93,26 @@ export function WhatWeDoSection() {
       id="what-we-do"
       className="relative overflow-hidden bg-transparent py-20 sm:py-28"
     >
-      {/* Sunbeam LightRays falling from top-middle with smooth vertical edge fade */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      >
-        <LightRays
-          preset="sunbeam"
-          raysOrigin="top-center"
-          tilt={0}
-          lightMode={!isDark}
-          opacity={isDark ? 0.78 : 0.55}
-        />
-      </div>
+      {/* Sunbeam LightRays falling from top-middle (dark mode only) */}
+      {isDark && (
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 80%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <LightRays
+            preset="sunbeam"
+            raysOrigin="top-center"
+            tilt={0}
+            opacity={0.78}
+          />
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

@@ -47,25 +47,26 @@ export function ProcessSection() {
       id="process"
       className="relative flex min-h-[100dvh] items-center overflow-hidden bg-transparent py-20 sm:py-28"
     >
-      {/* Purple Horizon LightRays shining downward from the top of the section */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 72%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 72%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      >
-        <LightRays
-          preset="horizon"
-          raysOrigin="top-center"
-          raysColor="#8C67CE"
-          lightMode={!isDark}
-          opacity={isDark ? 0.78 : 0.55}
-        />
-      </div>
+      {/* Purple Horizon LightRays shining downward from the top of the section (dark mode only) */}
+      {isDark && (
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 72%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 72%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <LightRays
+            preset="horizon"
+            raysOrigin="top-center"
+            raysColor="#8C67CE"
+            opacity={0.78}
+          />
+        </div>
+      )}
 
       <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
