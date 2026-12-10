@@ -198,6 +198,7 @@ export function HeroSection() {
       >
         <WebThreads
           preset="fiber"
+          colors={theme === "dark" ? ["#8C67CE", "#8C67CE"] : undefined}
           lightMode={theme === "light"}
           frequency={isMobile ? 3.4 : 5}
           spread={isMobile ? 0.09 : 0.2}
