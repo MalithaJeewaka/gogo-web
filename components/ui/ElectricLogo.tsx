@@ -971,11 +971,12 @@ export default function ElectricLogo({
         load(slots[target], pending);
         pending = null;
       }
-      if (morph < 1) morph = Math.min(1, morph + dt / (pending ? 0.3 : 1.6));
+      // Reduced motion: jump straight to the settled, still frame
+      if (morph < 1) morph = reducedMotion ? 1 : Math.min(1, morph + dt / (pending ? 0.3 : 1.6));
 
       const to = slots[target].shape;
       const from = morph < 1 ? slots[1 - target].shape : null;
-      if (to) progress = Math.min(1, progress + dt / 1.4);
+      if (to) progress = reducedMotion ? 1 : Math.min(1, progress + dt / 1.4);
       const presence = progress * progress * (3 - 2 * progress);
 
       if (to && s) {
@@ -999,7 +1000,7 @@ export default function ElectricLogo({
           ((engaged ? 1 : 0) - hover.power) *
           (1 - Math.exp(-dt / (engaged ? 0.3 : 0.55)));
 
-        const motion = reducedMotion ? 0.2 : 1;
+        const motion = reducedMotion ? 0 : 1;
         time += dt * s.speed * motion;
 
         for (let i = sparks.length - 1; i >= 0; i--) {
@@ -1101,7 +1102,7 @@ export default function ElectricLogo({
         uniforms.uPulseBoost.value = boost;
         uniforms.uFlash.value = flash;
         const targets = [hexToRgb(s.color), hexToRgb(s.glowColor)];
-        const shift = settled ? 1 - Math.exp(-dt / 0.35) : 1;
+        const shift = settled && !reducedMotion ? 1 - Math.exp(-dt / 0.35) : 1;
         settled = true;
         for (let i = 0; i < 2; i++) {
           for (let c = 0; c < 3; c++) {
@@ -1117,15 +1118,17 @@ export default function ElectricLogo({
         uniforms.uBend.value = s.bend;
         uniforms.uCrackle.value = s.crackle;
         uniforms.uFlicker.value = reducedMotion ? 0 : s.flicker;
-        ink +=
-          ((s.theme === "light" ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
+        const inkTarget = s.theme === "light" ? 1 : 0;
+        ink = reducedMotion ? inkTarget : ink + (inkTarget - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
         uniforms.uInk.value = ink;
         renderer.render({ scene: mesh });
         s.onRender?.(canvas);
       }
 
-      if (visible) raf = requestAnimationFrame(frame);
+      // Under reduced motion, stop once the still frame is drawn (resize restarts it)
+      const stillFrameDone = reducedMotion && !!to && morph >= 1 && progress >= 1 && !pending;
+      if (visible && !stillFrameDone) raf = requestAnimationFrame(frame);
     };
 
     const start = () => {

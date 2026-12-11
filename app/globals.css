@@ -1,57 +1,115 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Colour tokens. Light values here, dark values on html.dark. Every pair used for
+ * text is checked against WCAG AA on the surfaces below (4.5:1 normal text).
+ *   ink / ink-muted on surface, surface-raised, surface-sunken: 7:1 or better
+ *   brand-*-text on the same surfaces: 4.5:1 or better
+ * Brand fills (brand-purple, brand-green, brand-pink, brand-yellow) are for
+ * shapes and icons; put ink (#18181B) text on green/pink/yellow fills and white
+ * text only on brand-purple-strong or brand-band.
+ */
 :root {
-  --font-geist-sans: "Geist", "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-  --font-geist-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
-  --background: #fafafc;
-  --foreground: #18181b;
-  --surface-soft: #f4f4f8;
-  --gogo-yellow: #fbca00;
-  --gogo-purple: #8c67ce;
-  --gogo-green: #15ad41;
-  --gogo-pink: #fc5a78;
+  --surface: #fafafc;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f4f4f8;
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --line: #e4e4e7;
+  --brand-purple-text: #6b4bae;
+  --brand-green-text: #0e7a30;
+  --brand-pink-text: #b53d54;
+  --brand-yellow-text: #7a6200;
+  /* Solid soft card fills, one per service colour (lib/tones.ts). ink, ink-muted
+     and the matching brand-*-text stay above 4.5:1 on each. */
+  --tint-purple: #f1ebfc;
+  --tint-green: #e4f5e8;
+  --tint-pink: #ffe9ee;
+  --tint-yellow: #fff4cc;
 }
 
 html.dark {
-  --background: #060609;
-  --foreground: #f4f4f6;
-  --surface-soft: #101017;
+  --surface: #060609;
+  --surface-raised: #14141e;
+  --surface-sunken: #0f0f16;
+  --ink: #f4f4f6;
+  --ink-muted: #a1a1aa;
+  --line: rgba(255, 255, 255, 0.12);
+  --brand-purple-text: #cdbdf2;
+  --brand-green-text: #6ee794;
+  --brand-pink-text: #ff8ea4;
+  --brand-yellow-text: #fbca00;
+  --tint-purple: #1e1733;
+  --tint-green: #0f2218;
+  --tint-pink: #2b141b;
+  --tint-yellow: #262010;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+
+  --color-brand-purple: #8c67ce;
+  --color-brand-purple-strong: #7a54be;
+  --color-brand-purple-text: var(--brand-purple-text);
+  --color-brand-green: #15ad41;
+  --color-brand-green-text: var(--brand-green-text);
+  --color-brand-pink: #fc5a78;
+  --color-brand-pink-text: var(--brand-pink-text);
+  --color-brand-yellow: #fbca00;
+  --color-brand-yellow-text: var(--brand-yellow-text);
+  --color-brand-band: #2a1850;
+  --color-tint-purple: var(--tint-purple);
+  --color-tint-green: var(--tint-green);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-yellow: var(--tint-yellow);
+
+  /* --font-geist and --font-sinhala come from next/font (lib/fonts.ts). Sinhala
+     glyphs fall through to Noto Sans Sinhala via its unicode-range. */
+  --font-sans: var(--font-geist), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 html.dark {
   color-scheme: dark;
 }
 
+/* In-page links land below the fixed navbar (82px tall incl. its top gap) */
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  /* Entrance animations (data-enter) show their finished state at once */
+  [data-enter] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Subtle precision architectural grid (#E7E7EE on pure white, subtle white on dark) */
+/* Subtle square grid behind the page */
 .bg-studio-grid {
   background-image:
     linear-gradient(to right, #e7e7ee 1px, transparent 1px),
@@ -63,43 +121,23 @@ html.dark .bg-studio-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
 }
 
-/* Smooth top & bottom fade mask so LaserFlow emerges and exits organically on #060609 */
-.laser-seamless-mask {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 5%,
-    rgba(0, 0, 0, 0.2) 16%,
-    rgba(0, 0, 0, 0.72) 30%,
-    #000000 42%,
-    #000000 82%,
-    rgba(0, 0, 0, 0.35) 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 5%,
-    rgba(0, 0, 0, 0.2) 16%,
-    rgba(0, 0, 0, 0.72) 30%,
-    #000000 42%,
-    #000000 82%,
-    rgba(0, 0, 0, 0.35) 92%,
-    transparent 100%
-  );
+/* Horizontal scrollers without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060609;
+  background: var(--surface);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -115,66 +153,3 @@ html.dark .bg-studio-grid {
   background: rgba(140, 103, 206, 0.35);
   color: inherit;
 }
-
-/* Light-mode surface & typography adaptation across sections and subpages */
-html:not(.dark) .bg-\[\#060609\] {
-  background-color: #fafafc;
-}
-
-html:not(.dark) .bg-\[\#0F0F16\] {
-  background-color: #f3f3f8;
-}
-
-html:not(.dark) .bg-\[\#171722\] {
-  background-color: #ffffff;
-}
-
-html:not(.dark) .bg-\[\#1C1C28\],
-html:not(.dark) .hover\:bg-\[\#1C1C28\]:hover {
-  background-color: #e9e9f2;
-}
-
-html:not(.dark) .text-white {
-  color: #18181b;
-}
-
-html:not(.dark) .bg-\[\#8C67CE\],
-html:not(.dark) .bg-\[\#15AD41\],
-html:not(.dark) .bg-\[\#FC5A78\],
-html:not(.dark) .bg-\[\#18181B\],
-html:not(.dark) .bg-\[\#8C67CE\] .text-white,
-html:not(.dark) .bg-\[\#15AD41\] .text-white,
-html:not(.dark) .bg-\[\#FC5A78\] .text-white,
-html:not(.dark) .bg-\[\#18181B\] .text-white {
-  color: #ffffff;
-}
-
-html:not(.dark) .bg-\[\#FBCA00\],
-html:not(.dark) .bg-\[\#FBCA00\] .text-\[\#18181B\] {
-  color: #18181b;
-}
-
-html:not(.dark) .text-zinc-200 {
-  color: #27272a;
-}
-
-html:not(.dark) .text-zinc-300 {
-  color: #3f3f46;
-}
-
-html:not(.dark) .text-zinc-400 {
-  color: #52525b;
-}
-
-html:not(.dark) .text-\[\#B79CF0\] {
-  color: #6d48b6;
-}
-
-html:not(.dark) .text-\[\#6EE794\] {
-  color: #128032;
-}
-
-html:not(.dark) .text-\[\#FDA4AF\] {
-  color: #be123c;
-}
-
