@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
   ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   Cpu,
   Layers,
@@ -16,12 +15,17 @@ import {
 } from "lucide-react";
 import { getProductBySlug, productsData } from "@/lib/products-data";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { BookDemoButton } from "@/components/pages/book-demo-button";
+import { FreeCheckButton } from "@/components/pages/free-check-button";
+import { features } from "@/lib/features";
 
 const productIcons = { Store, Layers, Truck, Cpu, Workflow, Sparkles };
 
+// Placeholder slug used while the pages are hidden: Cache Components needs at least one param.
+const HIDDEN_SLUG = "__hidden__";
+
 export function generateStaticParams() {
+  // Hidden while features.productPages is false
+  if (!features.productPages) return [{ slug: HIDDEN_SLUG }];
   return productsData.map((p) => ({ slug: p.slug }));
 }
 
@@ -30,6 +34,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  // Hidden while features.productPages is false: don't touch params, keep out of search results
+  if (!features.productPages) return { robots: { index: false, follow: false } };
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Product Not Found" };
@@ -44,6 +50,8 @@ export default async function ProductDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  // Hidden while features.productPages is false
+  if (!features.productPages) notFound();
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();
@@ -54,11 +62,11 @@ export default async function ProductDetailPage({
     <div className="bg-white pt-28 pb-24 sm:pt-36">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
-          href="/#products"
+          href="/#what-we-fix"
           className="inline-flex items-center gap-2 text-xs font-medium text-zinc-500 hover:text-[#18181B] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Products
+          Back to what we fix
         </Link>
 
         <div className="mt-8 rounded-[32px] bg-[#F7F7FA] p-6 sm:p-10">
@@ -92,16 +100,7 @@ export default async function ProductDetailPage({
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <BookDemoButton
-              interest={product.name}
-              label={`Book ${product.shortName} Demo`}
-            />
-            <Button variant="outline" size="lg" asChild>
-              <Link href="/#assessment">
-                Free Assessment
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
+            <FreeCheckButton />
           </div>
         </div>
 

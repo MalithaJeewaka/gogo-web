@@ -5,50 +5,67 @@ import { MotionConfig } from "framer-motion";
 import { ThemeProvider, useTheme } from "@/components/layout/theme-context";
 import { LocaleCurrencyProvider } from "@/components/layout/locale-currency-context";
 import { SimulatorProvider } from "@/components/layout/simulator-context";
-import { DemoModalProvider } from "@/components/layout/demo-modal-context";
+import { FreeCheckProvider } from "@/components/layout/free-check-modal";
+import { UiStateProvider } from "@/components/layout/ui-state";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { StickyActionBar } from "@/components/layout/sticky-action-bar";
 import GlowCursor from "@/components/ui/GlowCursor";
+import { useMediaQuery } from "@/lib/use-media-query";
+import type { Locale } from "@/lib/i18n";
 
-function SiteShellInner({ children }: { children: React.ReactNode }) {
+/** The cursor trail only mounts for a mouse/trackpad and when motion is allowed. */
+function CursorEffect() {
   const { theme } = useTheme();
-
+  const finePointer = useMediaQuery("(pointer: fine)", false);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", true);
+  if (!finePointer || reducedMotion) return null;
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#FAFAFC] text-[#18181B] transition-colors duration-300 dark:bg-[#060609] dark:text-[#F4F4F6]">
-      {/* Continuous architectural square grid across all sections */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 bg-studio-grid"
-        aria-hidden="true"
+    <div className="pointer-events-none fixed inset-0 z-[45]" aria-hidden="true">
+      <GlowCursor
+        color="#8C67CE"
+        intensity={theme === "light" ? 0.45 : 0.55}
+        trailWidth={2}
+        linger={0.85}
+        glow={theme === "light" ? 0.5 : 0.65}
+        hotspot={0.35}
+        clickBurst
+        theme={theme}
       />
-      {/* Site-wide fluid GlowCursor overlay */}
-      <div className="pointer-events-none fixed inset-0 z-[45]">
-        <GlowCursor
-          color="#8C67CE"
-          intensity={theme === "light" ? 0.45 : 0.55}
-          trailWidth={2}
-          linger={0.85}
-          glow={theme === "light" ? 0.5 : 0.65}
-          hotspot={0.35}
-          clickBurst
-          theme={theme}
-        />
-      </div>
-      <Navbar />
-      <main className="relative z-10 flex-1">{children}</main>
-      <Footer />
     </div>
   );
 }
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+function SiteShellInner({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative flex min-h-screen flex-col bg-surface text-ink">
+      <div className="pointer-events-none fixed inset-0 z-0 bg-studio-grid" aria-hidden="true" />
+      <CursorEffect />
+      <Navbar />
+      <main className="relative z-10 flex-1">{children}</main>
+      <Footer />
+      <StickyActionBar />
+    </div>
+  );
+}
+
+export function SiteShell({
+  locale,
+  children,
+}: {
+  locale: Locale;
+  children: React.ReactNode;
+}) {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
-        <LocaleCurrencyProvider>
+        <LocaleCurrencyProvider locale={locale}>
           <SimulatorProvider>
-            <DemoModalProvider>
-              <SiteShellInner>{children}</SiteShellInner>
-            </DemoModalProvider>
+            <UiStateProvider>
+              <FreeCheckProvider>
+                <SiteShellInner>{children}</SiteShellInner>
+              </FreeCheckProvider>
+            </UiStateProvider>
           </SimulatorProvider>
         </LocaleCurrencyProvider>
       </ThemeProvider>

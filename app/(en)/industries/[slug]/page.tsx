@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import {
   AlertCircle,
   ArrowLeft,
-  ArrowRight,
   Briefcase,
   Building2,
   CheckCircle2,
@@ -22,8 +21,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { getIndustryBySlug, industriesData } from "@/lib/industries-data";
-import { Button } from "@/components/ui/button";
-import { BookDemoButton } from "@/components/pages/book-demo-button";
+import { FreeCheckButton } from "@/components/pages/free-check-button";
+import { features } from "@/lib/features";
 
 const industryIcons = {
   ShoppingBag,
@@ -40,7 +39,12 @@ const industryIcons = {
   Briefcase,
 };
 
+// Placeholder slug used while the pages are hidden: Cache Components needs at least one param.
+const HIDDEN_SLUG = "__hidden__";
+
 export function generateStaticParams() {
+  // Hidden while features.industryPages is false
+  if (!features.industryPages) return [{ slug: HIDDEN_SLUG }];
   return industriesData.map((i) => ({ slug: i.slug }));
 }
 
@@ -49,6 +53,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  // Hidden while features.industryPages is false: don't touch params, keep out of search results
+  if (!features.industryPages) return { robots: { index: false, follow: false } };
   const { slug } = await params;
   const industry = getIndustryBySlug(slug);
   if (!industry) return { title: "Industry Not Found" };
@@ -63,6 +69,8 @@ export default async function IndustryDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  // Hidden while features.industryPages is false
+  if (!features.industryPages) notFound();
   const { slug } = await params;
   const industry = getIndustryBySlug(slug);
   if (!industry) notFound();
@@ -73,11 +81,11 @@ export default async function IndustryDetailPage({
     <div className="bg-white pt-28 pb-24 sm:pt-36">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
-          href="/#industries"
+          href="/#what-we-fix"
           className="inline-flex items-center gap-2 text-xs font-medium text-zinc-500 hover:text-[#18181B] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to All 12 Industries
+          Back to what we fix
         </Link>
 
         <div className="mt-8 rounded-[32px] bg-[#F7F7FA] p-6 sm:p-10">
@@ -106,16 +114,7 @@ export default async function IndustryDetailPage({
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <BookDemoButton
-              interest={`${industry.name} Solution`}
-              label="Book Industry Demo"
-            />
-            <Button variant="outline" size="lg" asChild>
-              <Link href="/#assessment">
-                Free Assessment
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
+            <FreeCheckButton />
           </div>
         </div>
 
