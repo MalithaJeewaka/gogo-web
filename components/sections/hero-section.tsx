@@ -1,365 +1,203 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Asterisk,
-  Link2,
-  MousePointer2,
-  Sparkles,
-  Terminal,
-} from "lucide-react";
+import { ArrowDown, Bot, CodeXml, Megaphone, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import LightRays from "@/components/ui/LightRays";
 import WebThreads from "@/components/ui/WebThreads";
+import { Mascot } from "@/components/ui/mascot";
+import { WhatsAppLink } from "@/components/ui/contact-links";
+import { useFreeCheck } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useTheme } from "@/components/layout/theme-context";
-import { useSimulator, type ServiceKey } from "@/components/layout/simulator-context";
+import { useIsDesktop } from "@/lib/use-media-query";
+import { homeSectionHref, sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
-function GogoHeroMascot({ theme }: { theme: "dark" | "light" }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: 24, y: 16, scale: 0.9 }}
-      animate={{ opacity: 1, x: 0, y: [0, -8, 0], scale: 1 }}
-      transition={{
-        opacity: { duration: 0.6, delay: 0.3 },
-        x: { duration: 0.6, delay: 0.3 },
-        scale: { duration: 0.6, delay: 0.3 },
-        y: { duration: 3.8, repeat: Infinity, ease: "easeInOut" },
-      }}
-      whileHover={{ scale: 1.08, rotate: -3 }}
-      className="hidden lg:flex flex-col items-center select-none pointer-events-auto cursor-pointer"
-    >
-      {/* Speech Bubble Prompt */}
-      <motion.div
-        animate={{ y: [0, -3, 0] }}
-        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-        className={cn(
-          "mb-1 rounded-full border px-3 py-1 text-[11px] font-semibold shadow-sm backdrop-blur-md",
-          theme === "dark"
-            ? "border-white/15 bg-[#14141E]/95 text-zinc-100"
-            : "border-zinc-200 bg-white/95 text-[#18181B]"
-        )}
-      >
-        Try the live demo ↓
-      </motion.div>
+// The four services, in ServiceKey order. Labels, not links. Ink text on the
+// green/pink/yellow fills, white only on the darker purple (contrast).
+const chipStyles = [
+  { cls: "bg-brand-purple-strong text-[#FFFFFF]", icon: Bot, pos: "left-0 top-4", rotate: -6 },
+  { cls: "bg-brand-green text-[#18181B]", icon: CodeXml, pos: "right-0 top-16", rotate: 5 },
+  { cls: "bg-brand-pink text-[#18181B]", icon: Megaphone, pos: "left-0 bottom-24 xl:-left-4", rotate: 4 },
+  { cls: "bg-brand-yellow text-[#18181B]", icon: Palette, pos: "right-2 bottom-10", rotate: -5 },
+];
 
-      {/* Real GOGO Mascot Character */}
-      <div className="relative">
-        <div
-          className="pointer-events-none absolute inset-x-4 bottom-2 h-8 rounded-full bg-[#8C67CE]/35 blur-xl"
-          aria-hidden="true"
-        />
-        <Image
-          src="/mascot/mascot-cutout.png"
-          alt="GOGO Mascot"
-          width={148}
-          height={174}
-          priority
-          className="relative h-[142px] w-auto object-contain drop-shadow-[0_16px_28px_rgba(140,103,206,0.32)]"
-        />
-      </div>
-    </motion.div>
-  );
-}
+// data-enter: under reduced motion, globals.css shows these at once (Framer Motion
+// would still fade their opacity)
+const enter = (delay: number) => ({
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, delay, ease: "easeOut" as const },
+  "data-enter": "",
+});
 
 export function HeroSection() {
-  const { locale, t } = useLocaleCurrency();
+  const { t, locale } = useLocaleCurrency();
   const { theme } = useTheme();
-  const { jumpToService } = useSimulator();
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const sync = () => setIsMobile(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  const floatingPills: Array<{
-    key: ServiceKey;
-    label: string;
-    bg: string;
-    text: string;
-    pointerColor: string;
-    pointerCorner: string;
-    icon: React.ComponentType<{ className?: string }>;
-    position: string;
-    rotate: number;
-    floatDelay: number;
-  }> = [
-    {
-      key: "ai",
-      label: t.hero.pills.ai,
-      bg: "bg-[#8C67CE]",
-      text: "text-white",
-      pointerColor: "text-[#8C67CE]",
-      pointerCorner: "-right-3 -bottom-3 -rotate-12",
-      icon: Sparkles,
-      position: "md:left-0 md:top-2 lg:left-2",
-      rotate: -8,
-      floatDelay: 0,
-    },
-    {
-      key: "software",
-      label: t.hero.pills.software,
-      bg: "bg-[#15AD41]",
-      text: "text-white",
-      pointerColor: "text-[#15AD41]",
-      pointerCorner: "-left-3 -bottom-3 rotate-12",
-      icon: Terminal,
-      position: "md:right-0 md:top-2 lg:right-2",
-      rotate: 7,
-      floatDelay: 0.4,
-    },
-    {
-      key: "web",
-      label: t.hero.pills.web,
-      bg: "bg-[#FBCA00]",
-      text: "text-[#18181B]",
-      pointerColor: "text-[#D9A700]",
-      pointerCorner: "-right-3 -top-3 rotate-90",
-      icon: Link2,
-      position: "md:left-4 md:bottom-1 lg:left-8",
-      rotate: 5,
-      floatDelay: 0.8,
-    },
-    {
-      key: "branding",
-      label: t.hero.pills.branding,
-      bg: "bg-[#FC5A78]",
-      text: "text-white",
-      pointerColor: "text-[#FC5A78]",
-      pointerCorner: "-left-3 -top-3 -rotate-45",
-      icon: Asterisk,
-      position: "md:right-4 md:bottom-1 lg:right-8",
-      rotate: -6,
-      floatDelay: 1.2,
-    },
-  ];
-
-  const isEn = locale === "en";
+  const { openFreeCheck } = useFreeCheck();
+  // The thread animation only runs on desktop-sized screens (not phones or narrow tablets)
+  const isDesktop = useIsDesktop();
 
   return (
-    <section className="relative flex min-h-[100dvh] items-center justify-center overflow-x-clip bg-transparent pt-24 pb-16">
-
-      {/* Soft Purple & Yellow Ambient Edge Glows (kept clear of bottom boundary) */}
+    <section
+      id={sectionIds.top}
+      aria-labelledby="hero-title"
+      className="relative flex items-center overflow-x-clip pt-28 pb-16 md:min-h-[80svh] lg:min-h-[100svh] lg:pt-24"
+    >
+      {/* Soft ambient colour (static) */}
       <div
-        className="pointer-events-none absolute -left-32 -top-28 h-[420px] w-[420px] rounded-full bg-[#8C67CE]/20 dark:bg-[#8C67CE]/25 blur-[130px]"
+        className="pointer-events-none absolute -left-32 -top-28 h-[420px] w-[420px] rounded-full bg-[#8C67CE]/20 blur-[130px] dark:bg-[#8C67CE]/25"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-24 top-1/4 h-[320px] w-[320px] rounded-full bg-[#FBCA00]/22 dark:bg-[#FBCA00]/14 blur-[120px]"
+        className="pointer-events-none absolute -right-24 top-1/4 h-[320px] w-[320px] rounded-full bg-[#FBCA00]/20 blur-[120px] dark:bg-[#FBCA00]/12"
         aria-hidden="true"
       />
 
-      {/* Interactive LightRays atmosphere with gradual bottom fade */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, #000000 0%, #000000 45%, transparent 88%)",
-          maskImage:
-            "linear-gradient(to bottom, #000000 0%, #000000 45%, transparent 88%)",
-        }}
-      >
-        {/* <LightRays
-          raysOrigin="top-center"
-          raysColor="#8C67CE"
-          raysSpeed={0.9}
-          lightSpread={0.75}
-          rayLength={2.4}
-          glow={theme === "light" ? 0.35 : 0.6}
-          haze={0.28}
-          intensity={theme === "light" ? 0.65 : 1.15}
-          followMouse
-          mouseInfluence={0.12}
-          lightMode={theme === "light"}
-          opacity={theme === "light" ? 0.55 : 0.85}
-        /> */}
-      </div>
- 
-      {/* Interactive WebThreads weaving across the middle of the hero */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[1]"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 68%, transparent 90%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 68%, transparent 90%)",
-        }}
-        aria-hidden="true"
-      >
-        <WebThreads
-          preset="fiber"
-          colors={theme === "dark" ? ["#8C67CE", "#8C67CE"] : undefined}
-          lightMode={theme === "light"}
-          frequency={isMobile ? 3.4 : 5}
-          spread={isMobile ? 0.09 : 0.2}
-          taper={isMobile ? 0.12 : 0.15}
-          brightness={0.5}
-          opacity={0.85}
-        />
-      </div>
-
-      {/* Soft radial readability scrim right behind the center headline */}
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-0 z-[2]",
-          theme === "dark"
-            ? "bg-[radial-gradient(ellipse_55%_42%_at_50%_46%,rgba(6,6,9,0.72)_0%,rgba(6,6,9,0.32)_55%,transparent_100%)]"
-            : "bg-[radial-gradient(ellipse_55%_42%_at_50%_46%,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.4)_55%,transparent_100%)]"
-        )}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 w-full mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className={cn(
-            "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] shadow-xs backdrop-blur-md",
-            theme === "dark"
-              ? "border-white/10 bg-[#0F0F16]/90 text-[#B79CF0]"
-              : "border-zinc-200/80 bg-white/90 text-[#6D48B6]"
-          )}
+      {/* The one decorative WebGL effect on the page (desktop only) */}
+      {isDesktop && (
+        <div
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, #000 18%, #000 68%, transparent 90%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, #000 18%, #000 68%, transparent 90%)",
+          }}
+          aria-hidden="true"
         >
-          <span className="h-2 w-2 rounded-full bg-[#8C67CE]" />
-          {t.hero.eyebrow}
-        </motion.div>
+          <WebThreads
+            preset="fiber"
+            colors={theme === "dark" ? ["#8C67CE", "#8C67CE"] : undefined}
+            lightMode={theme === "light"}
+            frequency={5}
+            spread={0.2}
+            taper={0.15}
+            brightness={0.45}
+            opacity={0.8}
+          />
+        </div>
+      )}
 
-        {/* Focal Headline Stage with 4 Outer Floating Service Pills + Tiny Cursor Pointers */}
-        <div className="relative mx-auto mt-10 w-full max-w-5xl py-8 md:py-12">
-          {floatingPills.map((pill) => {
-            const Icon = pill.icon;
-            return (
-              <motion.button
-                key={pill.key}
-                type="button"
-                onClick={() => jumpToService(pill.key)}
-                initial={{ opacity: 0, scale: 0.85, rotate: pill.rotate }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  rotate: pill.rotate,
-                  y: [0, -6, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.5, delay: 0.15 },
-                  scale: { duration: 0.5, delay: 0.15 },
-                  y: {
-                    duration: 3.6,
-                    delay: pill.floatDelay,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  },
-                }}
-                whileHover={{ scale: 1.08, rotate: 0 }}
-                whileTap={{ scale: 0.96 }}
-                className={`hidden md:inline-flex absolute ${pill.position} z-20 items-center gap-2 rounded-full ${pill.bg} ${pill.text} px-4 py-2 text-xs font-semibold shadow-[0_14px_30px_rgba(24,24,27,0.14)] cursor-pointer`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {pill.label}
-                <MousePointer2
-                  className={`pointer-events-none absolute ${pill.pointerCorner} h-3.5 w-3.5 ${pill.pointerColor} fill-current drop-shadow-xs`}
-                  aria-hidden="true"
-                />
-              </motion.button>
-            );
-          })}
+      {/* Readability scrim behind the text column */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_70%_60%_at_30%_50%,rgba(250,250,252,0.94)_0%,rgba(250,250,252,0.6)_55%,transparent_100%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_30%_50%,rgba(6,6,9,0.88)_0%,rgba(6,6,9,0.55)_55%,transparent_100%)]"
+        aria-hidden="true"
+      />
 
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:px-8">
+        {/* Text column (on phones the headline leaves room for the mascot on its right) */}
+        <div className="lg:col-span-7">
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className={cn(
-              "mx-auto max-w-2xl text-4xl font-bold tracking-[-0.04em] text-[#18181B] dark:text-white sm:text-6xl lg:text-[72px] lg:leading-[1.06]",
-              theme === "dark"
-                ? "drop-shadow-[0_4px_26px_rgba(6,6,9,0.9)]"
-                : "drop-shadow-[0_2px_18px_rgba(255,255,255,0.95)]"
-            )}
+            id="hero-title"
+            {...enter(0.05)}
+            // Sinhala words run longer: a step smaller on /si so the tagline stays two or three lines
+            className="pr-[88px] text-[2.35rem] font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:pr-[120px] sm:text-6xl lg:pr-0 lg:text-7xl xl:text-[5.25rem] [&:lang(si)]:text-[1.9rem] [&:lang(si)]:leading-[1.2] [&:lang(si)]:tracking-normal sm:[&:lang(si)]:text-5xl lg:[&:lang(si)]:text-[3.4rem] xl:[&:lang(si)]:text-[3.75rem]"
           >
-            {isEn ? (
-              <>
-                <span className="block">
-                  Build <span className="text-[#8C67CE]">Smarter.</span>
-                </span>
-                <span className="block mt-1">
-                  Grow <span className="text-[#FBCA00]">Faster.</span>
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="block">{t.hero.titleTop}</span>
-                <span className="block mt-1 text-[#8C67CE]">
-                  {t.hero.rotating[0]}
-                </span>
-              </>
-            )}
+            <span className="block text-brand-purple-text">{t.hero.titleA}</span>
+            <span className="relative inline-block">
+              <span className="relative z-10">{t.hero.titleB}</span>
+              <span
+                className="absolute inset-x-[-0.06em] bottom-[0.06em] h-[0.3em] -rotate-1 rounded-sm bg-brand-yellow/85 dark:bg-brand-yellow/70"
+                aria-hidden="true"
+              />
+            </span>
           </motion.h1>
-        </div>
 
-        {/* Mobile Interactive Service Pills */}
-        <div className="mt-4 flex flex-wrap justify-center gap-2 md:hidden">
-          {floatingPills.map((pill) => {
-            const Icon = pill.icon;
-            return (
-              <button
-                key={pill.key}
-                type="button"
-                onClick={() => jumpToService(pill.key)}
-                className={`inline-flex items-center gap-1.5 rounded-full ${pill.bg} ${pill.text} px-3.5 py-1.5 text-xs font-semibold shadow-sm cursor-pointer`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {pill.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.18 }}
-          className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg"
-        >
-          {t.hero.subtitle}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.26 }}
-          className="relative mx-auto mt-9 flex w-full max-w-5xl flex-wrap items-center justify-center gap-3.5"
-        >
-          <Button variant="primary" size="lg" asChild>
-            <Link href="#simulator">
-              {t.hero.primaryCta}
-              <ArrowDown className="h-4 w-4" />
-            </Link>
-          </Button>
-          <Button variant="secondary" size="lg" asChild>
-            <Link href="/solutions">
-              {t.hero.secondaryCta}
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
-
-          {/* Real GOGO Mascot standing cleanly to the right of the CTAs */}
-          <Link
-            href="#simulator"
-            aria-label="Jump to interactive simulator"
-            className="hidden lg:block absolute right-4 -bottom-8 xl:right-8"
+          <motion.p
+            {...enter(0.14)}
+            className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg"
           >
-            <GogoHeroMascot theme={theme} />
-          </Link>
+            {t.hero.subtitle}
+          </motion.p>
+
+          {/* Phones and tablets: the four services in a row */}
+          <motion.ul {...enter(0.18)} className="mt-6 flex flex-wrap gap-2 lg:hidden">
+            {t.hero.chips.map((chip, i) => {
+              const s = chipStyles[i];
+              const Icon = s.icon;
+              return (
+                <li
+                  key={chip}
+                  className={cn("inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold", s.cls)}
+                >
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  {chip}
+                </li>
+              );
+            })}
+          </motion.ul>
+
+          <motion.div {...enter(0.24)} className="mt-9">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button variant="primary" size="lg" className="min-h-12 w-full sm:w-auto" onClick={() => openFreeCheck()}>
+                {t.hero.primary}
+              </Button>
+              <Button variant="secondary" size="lg" className="min-h-12 w-full sm:w-auto" asChild>
+                <Link href={homeSectionHref(locale, sectionIds.ourWork)}>
+                  {t.hero.secondary}
+                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+            <p className="mt-4 flex flex-wrap items-center gap-x-2 text-[15px] text-ink-muted">
+              {t.hero.whatsappLine}
+              <WhatsAppLink className="font-semibold text-ink underline-offset-4 hover:underline" iconClassName="text-brand-green-text" />
+            </p>
+          </motion.div>
+        </div>
+
+        {/* The mascot. Phones and tablets: small, beside the headline. Desktop: its own
+            column with the four services around it. One element at every size, so its
+            image can load eagerly without a wasted preload. */}
+        <motion.div
+          {...enter(0.12)}
+          className="absolute right-3 top-0 sm:right-6 lg:relative lg:right-auto lg:col-span-5 lg:flex lg:h-[460px] lg:items-center lg:justify-center"
+        >
+          <div
+            className="absolute left-1/2 top-1/2 hidden h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-tint-purple ring-1 ring-[#7A54BE]/15 lg:block dark:ring-[#CDBDF2]/10"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute left-1/2 top-1/2 hidden h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#8C67CE]/30 lg:block"
+            aria-hidden="true"
+          />
+          <ul className="absolute inset-0 hidden lg:block" aria-label={t.nav.items.fourThings.label}>
+            {t.hero.chips.map((chip, i) => {
+              const s = chipStyles[i];
+              const Icon = s.icon;
+              return (
+                <motion.li
+                  key={chip}
+                  initial={{ opacity: 0, scale: 0.9, rotate: s.rotate }}
+                  animate={{ opacity: 1, scale: 1, rotate: s.rotate }}
+                  transition={{ duration: 0.45, delay: 0.3 + i * 0.08, ease: "easeOut" }}
+                  className={cn(
+                    "absolute z-20 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold shadow-[0_14px_30px_rgba(24,24,27,0.14)]",
+                    s.cls,
+                    s.pos
+                  )}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {chip}
+                </motion.li>
+              );
+            })}
+          </ul>
+          <div className="relative z-10 lg:mt-10">
+            <Mascot
+              size="hero"
+              idle
+              eager
+              showTipInitially
+              initialTipDesktopOnly
+              bubbleSide="responsive"
+              tips={t.mascot.heroTips}
+              alt={t.mascot.alt}
+              tapLabel={t.mascot.tapAria}
+            />
+          </div>
         </motion.div>
       </div>
     </section>

@@ -22,7 +22,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TiltCard3D } from "@/components/ui/tilt-card-3d";
 import { productsData } from "@/lib/products-data";
-import { useDemoModal } from "@/components/layout/demo-modal-context";
+import { useFreeCheck } from "@/components/layout/free-check-modal";
+import { features } from "@/lib/features";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +36,7 @@ const posSampleCatalog = [
 ];
 
 export function ProductsSection() {
-  const { openDemoModal } = useDemoModal();
+  const { openFreeCheck } = useFreeCheck();
   const { t, formatAmount } = useLocaleCurrency();
   const posProduct = productsData[0];
   const secondaryProducts = productsData.slice(1);
@@ -112,16 +113,19 @@ export function ProductsSection() {
                     <Button
                       variant="primary"
                       size="md"
-                      onClick={() => openDemoModal(posProduct.name)}
+                      onClick={() => openFreeCheck("software")}
                     >
-                      Book POS Demo
+                      {t.freeCheck.button}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
-                    <Button variant="outline" size="md" asChild>
-                      <Link href={`/products/${posProduct.slug}`}>
-                        {t.products.exploreCta}
-                      </Link>
-                    </Button>
+                    {/* Hidden while features.productPages is false */}
+                    {features.productPages && (
+                      <Button variant="outline" size="md" asChild>
+                        <Link href={`/products/${posProduct.slug}`}>
+                          {t.products.exploreCta}
+                        </Link>
+                      </Button>
+                    )}
                   </div>
                 </div>
 
@@ -289,18 +293,17 @@ export function ProductsSection() {
               </div>
 
               <div className="md:col-span-5 flex flex-wrap md:justify-end gap-3">
-                <Button variant="primary" size="md" asChild>
-                  <Link href={`/products/${activeSecondary.slug}`}>
-                    {t.products.exploreCta}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  size="md"
-                  onClick={() => openDemoModal(activeSecondary.name)}
-                >
-                  Book Demo
+                {/* Hidden while features.productPages is false */}
+                {features.productPages && (
+                  <Button variant="primary" size="md" asChild>
+                    <Link href={`/products/${activeSecondary.slug}`}>
+                      {t.products.exploreCta}
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                )}
+                <Button variant="outline" size="md" onClick={() => openFreeCheck()}>
+                  {t.freeCheck.button}
                 </Button>
               </div>
             </motion.div>

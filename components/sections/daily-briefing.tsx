@@ -1,196 +1,175 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import {
-  ArrowRight,
-  BellRing,
-  CheckCircle2,
-  Clock,
-  RotateCcw,
-  ShieldCheck,
-  Wifi,
-} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { BatteryFull, CheckCheck, Play, RotateCcw, Signal, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TiltCard3D } from "@/components/ui/tilt-card-3d";
-import { useDemoModal } from "@/components/layout/demo-modal-context";
+import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
+import { sectionIds } from "@/lib/navigation";
+import { cn } from "@/lib/utils";
 
+type Phase = "idle" | "typing" | "writing" | "done";
+
+/**
+ * "Every morning at 7:30": a phone receives a WhatsApp-style business summary.
+ * Nothing moves until the visitor presses Play (motion budget).
+ */
 export function DailyBriefingSection() {
-  const { openDemoModal } = useDemoModal();
   const { t, formatAmount } = useLocaleCurrency();
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [inView, setInView] = useState(false);
+  const b = t.briefing;
+  const reduce = useReducedMotion();
+  const [playPhase, setPhase] = useState<Phase>("idle");
+  const [playShown, setShown] = useState(0);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  const briefingItems = [
-    {
-      amount: formatAmount(486000),
-      text: "in overdue customer payments.",
-      tag: "Receivables",
-      tone: "text-[#FC5A78]",
-    },
-    {
-      amount: "12 SKUs",
-      text: "require immediate restock.",
-      tag: "Inventory",
-      tone: "text-[#B79CF0]",
-    },
-    {
-      amount: formatAmount(84000),
-      text: "in dispatches need invoice match.",
-      tag: "Dispatch",
-      tone: "text-[#FBCA00]",
-    },
-    {
-      amount: "4 Requests",
-      text: "await director approval.",
-      tag: "Approvals",
-      tone: "text-[#15AD41]",
-    },
+  const lines = [
+    b.greeting,
+    b.lines.sales.replace("{amount}", formatAmount(486250)),
+    b.lines.lowStock,
+    b.lines.owed.replace("{amount}", formatAmount(38500)),
+    b.lines.approval,
+    b.signOff,
   ];
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "center center"],
-  });
+  const clear = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+  useEffect(() => clear, []);
 
-  const phoneRotateY = useTransform(scrollYProgress, [0, 1], [-12, 0]);
-  const phoneRotateX = useTransform(scrollYProgress, [0, 1], [8, 0]);
-  const phoneScale = useTransform(scrollYProgress, [0, 1], [0.93, 1]);
+  // Reduced motion: the finished message shows straight away
+  const phase: Phase = reduce ? "done" : playPhase;
+  const shown = reduce ? lines.length : playShown;
 
-  useEffect(() => {
-    if (!inView) return;
-    if (visibleCount >= briefingItems.length) return;
-    const timer = setTimeout(() => {
-      setVisibleCount((c) => c + 1);
-    }, 480);
-    return () => clearTimeout(timer);
-  }, [inView, visibleCount, briefingItems.length]);
-
-  const replayBriefing = () => {
-    setVisibleCount(0);
-    setInView(true);
+  const play = () => {
+    clear();
+    if (reduce) {
+      setPhase("done");
+      setShown(lines.length);
+      return;
+    }
+    setShown(0);
+    setPhase("typing");
+    timers.current.push(
+      setTimeout(() => {
+        setPhase("writing");
+        lines.forEach((_, i) => {
+          timers.current.push(
+            setTimeout(() => {
+              setShown(i + 1);
+              if (i === lines.length - 1) setPhase("done");
+            }, i * 380)
+          );
+        });
+      }, 750)
+    );
   };
 
   return (
-    <section ref={sectionRef} className="relative bg-[#060609] py-20 sm:py-28 overflow-hidden">
+    <section
+      id={sectionIds.morningMessage}
+      aria-labelledby="briefing-title"
+      className="relative py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[36px] bg-[#0F0F16] p-6 sm:p-12">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#171722] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B79CF0]">
-                <BellRing className="h-3.5 w-3.5" />
-                {t.briefing.eyebrow}
-              </div>
-
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:leading-[1.08]">
-                {t.briefing.title}
-              </h2>
-
-              <p className="max-w-md text-base leading-relaxed text-zinc-400">
-                {t.briefing.subtitle}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={() => openDemoModal("Owner's Daily Business Briefing")}
-                >
-                  {t.briefing.cta}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button variant="outline" size="lg" onClick={replayBriefing}>
-                  <RotateCcw className="h-4 w-4" />
-                  {t.briefing.replay}
-                </Button>
-              </div>
-            </div>
-
-            <motion.div
-              onViewportEnter={() => setInView(true)}
-              viewport={{ once: true, amount: 0.3 }}
-              style={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      perspective: "1400px",
-                      rotateY: phoneRotateY,
-                      rotateX: phoneRotateX,
-                      scale: phoneScale,
-                    }
-              }
-              className="lg:col-span-6 flex justify-center will-change-transform"
+        <div className="grid grid-cols-1 items-center gap-12 rounded-[36px] bg-tint-green p-5 ring-1 ring-[#0E7A3A]/15 sm:p-12 lg:grid-cols-12 dark:ring-[#6EE794]/10">
+          <div className="space-y-5 lg:col-span-6">
+            <h2
+              id="briefing-title"
+              className="text-3xl font-bold tracking-[-0.03em] text-ink text-balance sm:text-4xl lg:text-[44px] lg:leading-[1.08]"
             >
-              <TiltCard3D intensity={8} className="max-w-[360px] group">
-                <div className="relative w-full rounded-[44px] bg-[#18181B] p-3 shadow-[0_32px_80px_rgba(24,24,27,0.22)]">
-                  <div className="mx-auto mb-2.5 flex h-5 w-24 items-center justify-center rounded-full bg-black">
-                    <span className="h-1 w-8 rounded-full bg-zinc-700" />
-                  </div>
+              {b.title}
+            </h2>
+            <p className="max-w-md text-base leading-relaxed text-ink-muted sm:text-lg">{b.subtitle}</p>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+              <Button variant="violet" size="lg" className="min-h-12" onClick={play}>
+                {phase === "idle" ? (
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                )}
+                {phase === "idle" ? b.play : b.replay}
+              </Button>
+              <FreeCheckButton variant="secondary" className="min-h-12" need="ai" />
+            </div>
+          </div>
 
-                  <div className="rounded-[34px] bg-[#171722] p-5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500">
-                      <span className="flex items-center gap-1">
-                        <Clock className="h-3 w-3 text-[#B79CF0]" />
-                        07:30 AM
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <Wifi className="h-3 w-3" />
-                        <span>100%</span>
-                      </div>
-                    </div>
-
-                    <div className="mt-4 pb-3">
-                      <h3 className="text-lg font-bold text-white">
-                        {t.briefing.greeting}
-                      </h3>
-                      <p className="text-xs text-zinc-500">{t.briefing.prompt}</p>
-                    </div>
-
-                    <div className="space-y-2.5 min-h-[240px]">
-                      {briefingItems.slice(0, visibleCount).map((item, index) => (
-                        <motion.div
-                          key={item.tag}
-                          initial={{ opacity: 0, y: 14, scale: 0.95 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 220,
-                            damping: 22,
-                          }}
-                          className="rounded-2xl bg-[#0F0F16] p-3"
-                        >
-                          <div className="flex items-center justify-between text-[10px]">
-                            <span className={`font-mono font-semibold uppercase ${item.tone}`}>
-                              {item.tag}
-                            </span>
-                            <span className="font-mono text-zinc-400">
-                              07:{24 + index}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs text-zinc-300">
-                            <strong className="font-mono text-white">
-                              {item.amount}
-                            </strong>{" "}
-                            {item.text}
-                          </p>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between rounded-xl bg-[#15AD41]/12 px-3 py-2 text-[11px] font-semibold text-[#6EE794]">
-                      <span className="flex items-center gap-1.5">
-                        <ShieldCheck className="h-3.5 w-3.5" />
-                        Synced across branches
-                      </span>
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                    </div>
+          {/* Phone */}
+          <div className="flex justify-center lg:col-span-6">
+            <div className="w-full max-w-[340px] rounded-[44px] bg-[#18181B] p-3 shadow-[0_32px_80px_rgba(24,24,27,0.22)]">
+              <div className="mx-auto mb-2 h-5 w-24 rounded-full bg-black" aria-hidden="true" />
+              <div className="overflow-hidden rounded-[34px] bg-[#ECE5DD] dark:bg-[#0B141A]">
+                {/* Status bar */}
+                <div className="flex items-center justify-between bg-[#075E54] px-5 pt-2 text-[12px] font-semibold text-white dark:bg-[#1F2C34]">
+                  <span>7:30</span>
+                  <span className="flex items-center gap-1" aria-hidden="true">
+                    <Signal className="h-3 w-3" />
+                    <Wifi className="h-3 w-3" />
+                    <BatteryFull className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                {/* Chat header */}
+                <div className="flex items-center gap-3 bg-[#075E54] px-4 pb-3 pt-2 text-white dark:bg-[#1F2C34]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-purple-strong text-[13px] font-bold">
+                    GO
+                  </span>
+                  <div>
+                    <p className="text-[15px] font-semibold leading-tight">{b.sender}</p>
+                    <p className="text-[12px] text-white/80">
+                      {phase === "typing" ? b.typing : "WhatsApp"}
+                    </p>
                   </div>
                 </div>
-              </TiltCard3D>
-            </motion.div>
+
+                <div className="min-h-[330px] space-y-2 p-3" aria-live="polite">
+                  {phase === "idle" ? (
+                    <div className="flex h-[310px] flex-col items-center justify-center gap-3 text-center">
+                      <p className="rounded-2xl bg-white/90 px-4 py-3 text-[14px] font-semibold text-[#18181B] shadow-sm dark:bg-[#202C33] dark:text-white">
+                        {b.notification}
+                      </p>
+                      <p className="max-w-[14rem] text-[13px] text-[#3F3F46] dark:text-zinc-300">{b.pressPlay}</p>
+                    </div>
+                  ) : (
+                    <>
+                      <AnimatePresence>
+                        {phase === "typing" && (
+                          <motion.p
+                            key="typing"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                            className="w-fit rounded-2xl rounded-tl-md bg-white px-3.5 py-2 text-[14px] italic text-[#52525B] dark:bg-[#202C33] dark:text-zinc-300"
+                          >
+                            {b.typing}
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+                      {shown > 0 && (
+                        <div className="max-w-[92%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-[14px] leading-relaxed text-[#18181B] shadow-sm dark:bg-[#202C33] dark:text-white">
+                          {lines.slice(0, shown).map((line, i) => (
+                            <motion.p
+                              key={line}
+                              initial={{ opacity: 0, y: 4 }}
+                              animate={{ opacity: 1, y: 0, transition: { duration: 0.2 } }}
+                              className={cn(i === 0 && "font-semibold", i > 0 && i < lines.length - 1 && "mt-1.5 pl-3 -indent-3")}
+                            >
+                              {i > 0 && i < lines.length - 1 ? "• " : ""}
+                              {line}
+                            </motion.p>
+                          ))}
+                          <p className="mt-1 flex items-center justify-end gap-1 text-[12px] text-[#52525B] dark:text-zinc-400">
+                            7:30
+                            <CheckCheck className="h-3.5 w-3.5 text-[#34B7F1]" aria-hidden="true" />
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+              <p className="mt-3 text-center text-[13px] text-zinc-300">{b.exampleFigures}</p>
+            </div>
           </div>
         </div>
       </div>
