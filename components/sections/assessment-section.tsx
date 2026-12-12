@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { SectionHeader } from "@/components/ui/section-header";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Mascot } from "@/components/ui/mascot";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { WhatsAppLink } from "@/components/ui/contact-links";
+import { Reveal, StudioPill, TriDots } from "@/components/ui/brand-primitives";
 import {
   NeedPicker,
   PhoneField,
@@ -26,7 +26,6 @@ import { sectionIds } from "@/lib/navigation";
 type FieldKey = "fullName" | "phone" | "companyName" | "email";
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** "Get a free business check": the same form as the modal, on the page, with WhatsApp beside it. */
 export function AssessmentSection() {
   const { t, locale } = useLocaleCurrency();
   const f = t.freeCheck;
@@ -109,118 +108,157 @@ export function AssessmentSection() {
 
   return (
     <section id={sectionIds.freeCheck} aria-labelledby="fc-section-title" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 rounded-[36px] bg-tint-purple p-5 ring-1 ring-[#7A54BE]/15 sm:p-10 lg:grid-cols-12 lg:p-12 dark:ring-[#CDBDF2]/10">
-          <div className="space-y-6 lg:col-span-5">
-            <SectionHeader headingId="fc-section-title" title={s.title} description={s.subtitle} />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="grid grid-cols-1 overflow-hidden rounded-[36px] border border-line bg-surface-raised shadow-[0_28px_80px_rgba(20,17,31,0.10)] lg:grid-cols-12">
+            {/* Left Obsidian Studio Invitation */}
+            <div className="relative flex flex-col justify-between overflow-hidden bg-[#13101F] p-7 text-white sm:p-10 lg:col-span-5 lg:p-12">
+              <div
+                className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#8B67CE]/30 blur-[100px]"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#FC636B]/20 blur-[95px]"
+                aria-hidden="true"
+              />
 
-            <div className="rounded-2xl bg-tint-green p-5 ring-1 ring-[#0E7A3A]/20 dark:ring-[#6EE794]/15">
-              <p className="text-[15px] text-ink">{s.whatsappPrefix}</p>
-              <WhatsAppLink className="mt-1 text-lg font-bold text-ink underline-offset-4 hover:underline" iconClassName="h-5 w-5 text-brand-green-text" />
-            </div>
+              <div className="relative z-10 space-y-5">
+                <StudioPill dark>
+                  {locale === "si" ? "නොමිලේ ව්‍යාපාර පරීක්ෂාව" : "FREE SYSTEM BLUEPRINT"}
+                </StudioPill>
 
-            <div className="hidden justify-center pt-8 lg:flex">
-              <Mascot size="md" alt={t.mascot.alt} tapLabel={t.mascot.tapAria} tips={[t.mascot.formTip]} showTipInitially />
-            </div>
-          </div>
+                <h2
+                  id="fc-section-title"
+                  className="font-display text-3xl font-extrabold tracking-[-0.04em] text-white sm:text-4xl lg:leading-[1.08]"
+                >
+                  {s.title}
+                </h2>
+                <p className="text-base leading-relaxed text-white/70">{s.subtitle}</p>
 
-          <div className="rounded-[28px] bg-surface-raised p-5 shadow-[0_18px_50px_rgba(122,84,190,0.10)] sm:p-7 lg:col-span-7">
-            {sentTo ? (
-              <div className="space-y-4 p-3 text-center sm:p-6" role="status">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-brand-green-text" aria-hidden="true" />
-                <h3 className="text-2xl font-bold text-ink">{f.successTitle}</h3>
-                <p className="text-base text-ink-muted">
-                  {f.successBody.split("{phone}")[0]}
-                  <span className="whitespace-nowrap font-semibold text-ink">{sentTo}</span>
-                  {f.successBody.split("{phone}")[1]}
-                </p>
-                <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                  <a
-                    href={getWhatsAppUrl(undefined, locale)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-green px-6 text-[15px] font-semibold text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
-                  >
-                    <WhatsAppIcon className="h-5 w-5" />
-                    {f.whatsappNow}
-                  </a>
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    onClick={() => {
-                      setSentTo(null);
-                      setNeeds([]);
-                      setValues({ fullName: "", phone: "", companyName: "", email: "", challenge: "" });
-                    }}
-                  >
-                    {s.sendAnother}
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} noValidate className="space-y-5">
-                {formError && (
-                  <div role="alert" className="rounded-xl border border-[#C2455C]/30 bg-[#C2455C]/8 px-4 py-3 text-sm font-medium text-brand-pink-text">
-                    {formError}
-                  </div>
-                )}
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="fs-fullName" className={formLabelClass}>{f.nameLabel}</label>
-                    <input suppressHydrationWarning type="text" autoComplete="name" required value={values.fullName} onChange={set("fullName")} placeholder={f.namePlaceholder} className={formInputClass} {...field("fullName")} />
-                    {errorText("fullName")}
-                  </div>
-                  <div>
-                    <label htmlFor="fs-companyName" className={formLabelClass}>{f.businessLabel}</label>
-                    <input suppressHydrationWarning type="text" autoComplete="organization" required value={values.companyName} onChange={set("companyName")} placeholder={f.businessPlaceholder} className={formInputClass} {...field("companyName")} />
-                    {errorText("companyName")}
-                  </div>
-                  <div className="sm:col-span-2">
-                    <PhoneField
-                      idPrefix="fs"
-                      country={country}
-                      onCountryChange={setPickedCountry}
-                      value={values.phone}
-                      onChange={(phone) => setValues((v) => ({ ...v, phone }))}
-                      invalidProps={{
-                        "aria-invalid": errors.phone ? true : undefined,
-                        "aria-describedby": errors.phone ? "fs-phone-error" : undefined,
-                      }}
-                      error={errorText("phone")}
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="fs-email" className={formLabelClass}>{f.emailLabel}</label>
-                    <input suppressHydrationWarning type="email" autoComplete="email" inputMode="email" value={values.email} onChange={set("email")} placeholder={f.emailPlaceholder} className={formInputClass} {...field("email")} />
-                    {errorText("email")}
-                  </div>
-                </div>
-
-                <NeedPicker name="fs-need" value={needs} onChange={setNeeds} />
-
-                <div>
-                  <label htmlFor="fs-challenge" className={formLabelClass}>{s.challengeLabel}</label>
-                  <textarea
-                    id="fs-challenge"
-                    rows={3}
-                    value={values.challenge}
-                    onChange={set("challenge")}
-                    placeholder={s.challengePlaceholder}
-                    className={formInputClass}
-                    suppressHydrationWarning
+                <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur-md">
+                  <p className="text-xs font-medium text-white/65">{s.whatsappPrefix}</p>
+                  <WhatsAppLink
+                    className="mt-1 text-base font-bold text-white underline-offset-4 hover:underline"
+                    iconClassName="h-5 w-5 text-[#25D366]"
                   />
                 </div>
+              </div>
 
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm text-ink-muted">{f.noObligation}</p>
-                  <Button type="submit" variant="primary" size="lg" disabled={submitting} className="min-h-12 w-full shrink-0 sm:w-auto">
-                    {submitting ? f.sending : f.submit}
-                  </Button>
+              <div className="relative z-10 mt-8 hidden items-end justify-between pt-4 lg:flex">
+                <TriDots size="md" />
+                <Mascot
+                  size="md"
+                  alt={t.mascot.alt}
+                  tapLabel={t.mascot.tapAria}
+                  tips={[t.mascot.formTip]}
+                  showTipInitially
+                  bubbleSide="left"
+                />
+              </div>
+            </div>
+
+            {/* Right Clean Studio Form */}
+            <div className="p-6 sm:p-10 lg:col-span-7 lg:p-12">
+              {sentTo ? (
+                <div className="flex h-full flex-col items-center justify-center space-y-4 py-8 text-center" role="status">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#8B67CE]/15 text-[#8B67CE]">
+                    <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-2xl font-extrabold text-ink">{f.successTitle}</h3>
+                  <p className="text-base text-ink-muted">
+                    {f.successBody.split("{phone}")[0]}
+                    <span className="whitespace-nowrap font-semibold text-ink">{sentTo}</span>
+                    {f.successBody.split("{phone}")[1]}
+                  </p>
+                  <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+                    <a
+                      href={getWhatsAppUrl(undefined, locale)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1B1B1B] px-6 text-[15px] font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple dark:bg-white dark:text-[#1B1B1B]"
+                    >
+                      <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                      {f.whatsappNow}
+                    </a>
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      onClick={() => {
+                        setSentTo(null);
+                        setNeeds([]);
+                        setValues({ fullName: "", phone: "", companyName: "", email: "", challenge: "" });
+                      }}
+                    >
+                      {s.sendAnother}
+                    </Button>
+                  </div>
                 </div>
-              </form>
-            )}
+              ) : (
+                <form onSubmit={onSubmit} noValidate className="space-y-5">
+                  {formError && (
+                    <div role="alert" className="rounded-xl border border-[#FC636B]/40 bg-[#FC636B]/10 px-4 py-3 text-sm font-medium text-brand-pink-text">
+                      {formError}
+                    </div>
+                  )}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="fs-fullName" className={formLabelClass}>{f.nameLabel}</label>
+                      <input suppressHydrationWarning type="text" autoComplete="name" required value={values.fullName} onChange={set("fullName")} placeholder={f.namePlaceholder} className={formInputClass} {...field("fullName")} />
+                      {errorText("fullName")}
+                    </div>
+                    <div>
+                      <label htmlFor="fs-companyName" className={formLabelClass}>{f.businessLabel}</label>
+                      <input suppressHydrationWarning type="text" autoComplete="organization" required value={values.companyName} onChange={set("companyName")} placeholder={f.businessPlaceholder} className={formInputClass} {...field("companyName")} />
+                      {errorText("companyName")}
+                    </div>
+                    <div className="sm:col-span-2">
+                      <PhoneField
+                        idPrefix="fs"
+                        country={country}
+                        onCountryChange={setPickedCountry}
+                        value={values.phone}
+                        onChange={(phone) => setValues((v) => ({ ...v, phone }))}
+                        invalidProps={{
+                          "aria-invalid": errors.phone ? true : undefined,
+                          "aria-describedby": errors.phone ? "fs-phone-error" : undefined,
+                        }}
+                        error={errorText("phone")}
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label htmlFor="fs-email" className={formLabelClass}>{f.emailLabel}</label>
+                      <input suppressHydrationWarning type="email" autoComplete="email" inputMode="email" value={values.email} onChange={set("email")} placeholder={f.emailPlaceholder} className={formInputClass} {...field("email")} />
+                      {errorText("email")}
+                    </div>
+                  </div>
+
+                  <NeedPicker name="fs-need" value={needs} onChange={setNeeds} />
+
+                  <div>
+                    <label htmlFor="fs-challenge" className={formLabelClass}>{s.challengeLabel}</label>
+                    <textarea
+                      id="fs-challenge"
+                      rows={2}
+                      value={values.challenge}
+                      onChange={set("challenge")}
+                      placeholder={s.challengePlaceholder}
+                      className={formInputClass}
+                      suppressHydrationWarning
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-xs text-ink-muted">{f.noObligation}</p>
+                    <Button type="submit" variant="violet" size="lg" disabled={submitting} className="min-h-12 w-full shrink-0 sm:w-auto">
+                      {submitting ? f.sending : f.submit}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

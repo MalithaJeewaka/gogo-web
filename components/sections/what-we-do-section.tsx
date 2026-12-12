@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  BookOpenText,
   Bot,
   Check,
   CheckCircle2,
@@ -17,70 +16,67 @@ import {
   Palette,
   Play,
   ShoppingCart,
-  Sparkles,
   UserCheck,
   Workflow,
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { POST_STYLE, SAMPLE_WEEK } from "@/components/ui/post-type";
+import { Reveal, SpotlightCard } from "@/components/ui/brand-primitives";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { sectionIds } from "@/lib/navigation";
 import type { ServiceKey } from "@/lib/i18n";
-import { serviceOrder, serviceTone, tones } from "@/lib/tones";
+import { serviceTone, tones } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple";
-const panel = "rounded-2xl bg-surface-raised p-4 ring-1 ring-black/[0.04] dark:ring-white/[0.06]";
+const subSurface = "rounded-2xl border border-line bg-surface-sunken/65 p-4 dark:bg-white/[0.03]";
 
-/* --- Small tabs used inside the cards ----------------------------------------- */
+/* --- Compact spring pill tabs inside Bento modules --------------------------- */
 
-function DemoTabs<K extends string>({
-  idPrefix,
+function BentoTabs<K extends string>({
+  layoutKey,
   label,
   items,
   value,
   onChange,
 }: {
-  idPrefix: string;
+  layoutKey: string;
   label: string;
   items: { key: K; label: string; icon: React.ComponentType<{ className?: string }> }[];
   value: K;
   onChange: (k: K) => void;
 }) {
-  const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, i: number) => {
-    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!dir) return;
-    e.preventDefault();
-    const next = items[(i + dir + items.length) % items.length].key;
-    onChange(next);
-    document.getElementById(`${idPrefix}-tab-${next}`)?.focus();
-  };
   return (
-    <div role="tablist" aria-label={label} className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
-      {items.map(({ key, label: text, icon: Icon }, i) => {
+    <div
+      role="tablist"
+      aria-label={label}
+      className="no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-line bg-surface-sunken/80 p-1"
+    >
+      {items.map(({ key, label: text, icon: Icon }) => {
         const on = value === key;
         return (
           <button
             suppressHydrationWarning
             key={key}
-            id={`${idPrefix}-tab-${key}`}
             type="button"
             role="tab"
             aria-selected={on}
-            aria-controls={`${idPrefix}-panel`}
-            tabIndex={on ? 0 : -1}
             onClick={() => onChange(key)}
-            onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold transition-colors",
+              "relative inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors",
               focusRing,
-              on
-                ? "bg-[#18181B] text-white dark:bg-white dark:text-[#060609]"
-                : "bg-surface-raised/80 text-ink ring-1 ring-black/[0.06] hover:bg-surface-raised dark:ring-white/10"
+              on ? "text-white dark:text-[#1B1B1B]" : "text-ink-muted hover:text-ink"
             )}
           >
-            <Icon className="h-4 w-4" aria-hidden="true" />
+            {on && (
+              <motion.span
+                layoutId={layoutKey}
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                className="absolute inset-0 -z-10 rounded-full bg-[#1B1B1B] dark:bg-white"
+              />
+            )}
+            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {text}
           </button>
         );
@@ -89,32 +85,9 @@ function DemoTabs<K extends string>({
   );
 }
 
-function TabPanel({ idPrefix, active, children }: { idPrefix: string; active: string; children: React.ReactNode }) {
-  return (
-    <div
-      id={`${idPrefix}-panel`}
-      role="tabpanel"
-      aria-labelledby={`${idPrefix}-tab-${active}`}
-      className="mt-3 min-h-[236px]"
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={active}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.2, ease: "easeOut" } }}
-          exit={{ opacity: 0, transition: { duration: 0.1 } }}
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/** Runs a short sequence of steps (0..count) after a button press; instant under reduced motion. */
 function useSequence(count: number, stepMs: number) {
   const reduce = useReducedMotion();
-  const [step, setStep] = useState(-1); // -1 = not started
+  const [step, setStep] = useState(-1);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const run = () => {
@@ -130,104 +103,239 @@ function useSequence(count: number, stepMs: number) {
   return { step, run, done: step >= count };
 }
 
-function RunButton({ onClick, children, busy }: { onClick: () => void; children: React.ReactNode; busy?: boolean }) {
-  return (
-    <button
-      suppressHydrationWarning
-      type="button"
-      onClick={onClick}
-      disabled={busy}
-      className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-brand-purple-strong px-4 text-[14px] font-semibold text-white transition-opacity disabled:cursor-default disabled:opacity-70",
-        focusRing
-      )}
-    >
-      {busy ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-      {children}
-    </button>
-  );
-}
+/* --- 01. AI & Automation Playground (Wide Bento) ------------------------------ */
 
-/* --- 1. AI and automation ------------------------------------------------------ */
-
-function SupportChat() {
-  const { t } = useLocaleCurrency();
-  const c = t.whatWeFix.ai.chat;
+function AiPlayground() {
+  const { t, formatAmount } = useLocaleCurrency();
+  const a = t.whatWeFix.ai;
+  const c = a.chat;
+  const d = a.documents;
+  const w = a.workflows;
   const reduce = useReducedMotion();
-  const [active, setActive] = useState(0);
-  const [phase, setPhase] = useState<"typing" | "done">("done");
+
+  const [tab, setTab] = useState<"support" | "documents" | "workflows">("support");
+  const [activeQ, setActiveQ] = useState(0);
+  const [typing, setTyping] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const docSeq = useSequence(d.fields.length + 1, 380);
+  const flowSeq = useSequence(w.steps.length, 420);
+
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
 
   const ask = (i: number) => {
-    setActive(i);
+    setActiveQ(i);
     if (timer.current) clearTimeout(timer.current);
     if (reduce) {
-      setPhase("done");
+      setTyping(false);
       return;
     }
-    setPhase("typing");
-    timer.current = setTimeout(() => setPhase("done"), 750);
+    setTyping(true);
+    timer.current = setTimeout(() => setTyping(false), 550);
   };
-  const sample = c.samples[active];
+
+  const sample = c.samples[activeQ];
 
   return (
-    <div className="space-y-3">
-      <p className="text-[14px] font-medium text-ink">{c.askLabel}</p>
-      <div className="flex flex-wrap gap-2">
-        {c.samples.map((s, i) => (
-          <button
-            suppressHydrationWarning
-            key={s.q}
-            type="button"
-            lang={s.lang}
-            aria-pressed={active === i}
-            onClick={() => ask(i)}
-            className={cn(
-              "min-h-11 cursor-pointer rounded-2xl px-3.5 py-2 text-left text-[14px] font-medium transition-colors",
-              focusRing,
-              active === i ? "bg-brand-purple-strong text-white" : "bg-surface-raised text-ink ring-1 ring-black/[0.06] dark:ring-white/10"
-            )}
-          >
-            {s.q}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite" className="min-h-[150px] space-y-2.5 rounded-2xl bg-[#ECE5DD] p-3.5 dark:bg-[#0B141A]">
-        <div className="flex justify-end">
-          <p lang={sample.lang} className="max-w-[85%] rounded-2xl rounded-tr-md bg-[#DCF8C6] px-3.5 py-2 text-[15px] text-[#18181B] dark:bg-[#005C4B] dark:text-white">
-            <span className="sr-only">{c.customer}: </span>
-            {sample.q}
-          </p>
-        </div>
+    <div className="space-y-3.5">
+      <BentoTabs
+        layoutKey="bento-ai-tab"
+        label={a.tabsAria}
+        value={tab}
+        onChange={setTab}
+        items={[
+          { key: "support", label: a.tabs.support, icon: MessageCircle },
+          { key: "documents", label: a.tabs.documents, icon: FileText },
+          { key: "workflows", label: a.tabs.workflows, icon: Workflow },
+        ]}
+      />
+
+      <div className="min-h-[210px]">
         <AnimatePresence mode="wait" initial={false}>
-          {phase === "typing" ? (
-            <motion.p
-              key="typing"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.1 } }}
-              className="w-fit rounded-2xl rounded-tl-md bg-white px-3.5 py-2 text-[14px] italic text-[#52525B] dark:bg-[#202C33] dark:text-zinc-300"
-            >
-              {c.typing}
-            </motion.p>
-          ) : (
+          {tab === "support" && (
             <motion.div
-              key={`reply-${active}`}
+              key="ai-support"
               initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.2, ease: "easeOut" } }}
-              className="space-y-2"
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-3"
             >
-              <p lang={sample.lang} className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2 text-[15px] text-[#18181B] dark:bg-[#202C33] dark:text-white">
-                <span className="sr-only">{c.shop}: </span>
-                {sample.a}
-              </p>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[13px] font-semibold text-[#0E5A24] dark:bg-white/10 dark:text-[#6EE794]">
-                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                {c.checkedByPerson}
-              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {c.samples.map((s, i) => (
+                  <button
+                    suppressHydrationWarning
+                    key={s.q}
+                    type="button"
+                    lang={s.lang}
+                    aria-pressed={activeQ === i}
+                    onClick={() => ask(i)}
+                    className={cn(
+                      "min-h-9 cursor-pointer rounded-full px-3 py-1.5 text-left text-xs font-semibold transition-all",
+                      focusRing,
+                      activeQ === i
+                        ? "bg-[#8B67CE] text-white shadow-[0_6px_18px_rgba(139,103,206,0.35)]"
+                        : "border border-line bg-surface-raised text-ink-muted hover:text-ink"
+                    )}
+                  >
+                    {s.q}
+                  </button>
+                ))}
+              </div>
+
+              <div aria-live="polite" className="space-y-2.5 rounded-2xl bg-[#13101F] p-4 text-white">
+                <div className="flex justify-end">
+                  <p lang={sample.lang} className="max-w-[85%] rounded-2xl rounded-tr-sm bg-white/12 px-3.5 py-2 text-[13.5px]">
+                    {sample.q}
+                  </p>
+                </div>
+                {typing ? (
+                  <p className="w-fit rounded-2xl rounded-tl-sm bg-[#8B67CE]/25 px-3.5 py-2 font-mono text-xs text-[#CBB6F8]">
+                    {c.typing}
+                  </p>
+                ) : (
+                  <motion.div
+                    key={activeQ}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="space-y-2"
+                  >
+                    <p
+                      lang={sample.lang}
+                      className="max-w-[88%] rounded-2xl rounded-tl-sm bg-gradient-to-r from-[#8B67CE] to-[#6A67CE] px-3.5 py-2 text-[13.5px] font-medium text-white"
+                    >
+                      {sample.a}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white/65">
+                      <UserCheck className="h-3.5 w-3.5 text-[#FBBC05]" />
+                      {c.checkedByPerson}
+                    </span>
+                  </motion.div>
+                )}
+              </div>
+            </motion.div>
+          )}
+
+          {tab === "documents" && (
+            <motion.div
+              key="ai-docs"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-3"
+            >
+              <div className={cn(subSurface, "flex items-center justify-between gap-3")}>
+                <span className="inline-flex items-center gap-2.5 font-mono text-sm font-bold text-ink">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FC636B]/15 text-[#FC636B]">
+                    <FileText className="h-4 w-4" />
+                  </span>
+                  {d.file}
+                </span>
+                <button
+                  suppressHydrationWarning
+                  type="button"
+                  onClick={docSeq.run}
+                  className={cn(
+                    "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#8B67CE] px-4 text-xs font-bold text-white shadow-[0_6px_18px_rgba(139,103,206,0.35)]",
+                    focusRing
+                  )}
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  {d.run}
+                </button>
+              </div>
+
+              {docSeq.step === 0 && (
+                <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted">
+                  <LoaderCircle className="h-3.5 w-3.5 animate-spin text-[#8B67CE]" />
+                  {d.reading}
+                </p>
+              )}
+
+              <dl className="grid gap-2 sm:grid-cols-3">
+                {d.fields.map((field, i) => (
+                  <div
+                    key={field.k}
+                    className={cn(
+                      "rounded-2xl border p-3 transition-all duration-300",
+                      docSeq.step > i
+                        ? "border-[#8B67CE]/35 bg-[#8B67CE]/[0.07]"
+                        : "border-dashed border-line opacity-45"
+                    )}
+                  >
+                    <dt className="font-mono text-[11px] uppercase text-ink-muted">{field.k}</dt>
+                    <dd className="mt-0.5 text-sm font-bold tabular-nums text-ink">
+                      {docSeq.step > i ? field.v.replace("{amount}", formatAmount(245000)) : "—"}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {docSeq.done && (
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-[#8B67CE]/14 px-3 py-1 text-xs font-bold text-brand-purple-text">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {d.status}
+                </p>
+              )}
+            </motion.div>
+          )}
+
+          {tab === "workflows" && (
+            <motion.div
+              key="ai-workflows"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-3"
+            >
+              <div className={cn(subSurface, "flex items-center justify-between gap-3")}>
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-ink">
+                  <ShoppingCart className="h-4 w-4 text-[#FBBC05]" />
+                  {w.trigger}
+                </span>
+                <button
+                  suppressHydrationWarning
+                  type="button"
+                  onClick={flowSeq.run}
+                  className={cn(
+                    "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#8B67CE] px-4 text-xs font-bold text-white",
+                    focusRing
+                  )}
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  {w.run}
+                </button>
+              </div>
+              <ol className="grid gap-2 sm:grid-cols-2">
+                {w.steps.map((s, i) => {
+                  const on = flowSeq.step > i || flowSeq.done;
+                  return (
+                    <li
+                      key={s}
+                      className={cn(
+                        "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all",
+                        on
+                          ? "border-[#8B67CE]/35 bg-[#8B67CE]/10 text-ink"
+                          : "border-line bg-surface-raised/50 text-ink-muted"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px]",
+                          on ? "bg-[#8B67CE] text-white" : "border border-line"
+                        )}
+                      >
+                        {on ? <Check className="h-3 w-3" /> : i + 1}
+                      </span>
+                      {s}
+                    </li>
+                  );
+                })}
+              </ol>
             </motion.div>
           )}
         </AnimatePresence>
@@ -236,340 +344,188 @@ function SupportChat() {
   );
 }
 
-function DocumentsDemo() {
-  const { t, formatAmount } = useLocaleCurrency();
-  const d = t.whatWeFix.ai.documents;
-  const { step, run, done } = useSequence(d.fields.length + 1, 450);
-  return (
-    <div className="space-y-3">
-      <div className={cn(panel, "flex items-center justify-between gap-3")}>
-        <span className="inline-flex min-w-0 items-center gap-2.5 text-[15px] font-semibold text-ink">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-tint-pink text-brand-pink-text">
-            <FileText className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span className="truncate">{d.file}</span>
-        </span>
-        {step < 0 && <RunButton onClick={run}>{d.run}</RunButton>}
-      </div>
-      <div aria-live="polite" className="space-y-2">
-        {step === 0 && (
-          <p className="inline-flex items-center gap-2 text-[14px] text-ink-muted">
-            <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-            {d.reading}
-          </p>
-        )}
-        <dl className="grid gap-2 sm:grid-cols-3">
-          {d.fields.map((field, i) =>
-            step > i ? (
-              <motion.div
-                key={field.k}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={panel}
-              >
-                <dt className="text-[13px] text-ink-muted">{field.k}</dt>
-                <dd className="mt-0.5 text-[15px] font-bold text-ink tabular-nums">
-                  {field.v.replace("{amount}", formatAmount(245000))}
-                </dd>
-              </motion.div>
-            ) : null
-          )}
-        </dl>
-        {done && (
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-tint-green px-3 py-1 text-[13px] font-semibold text-brand-green-text ring-1 ring-[#0E7A3A]/15"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            {d.status}
-          </motion.p>
-        )}
-      </div>
-    </div>
-  );
-}
+/* --- 02. Software & Web Playground ------------------------------------------- */
 
-function KnowledgeDemo() {
-  const { t } = useLocaleCurrency();
-  const k = t.whatWeFix.ai.knowledge;
-  const { step, run, done } = useSequence(1, 900);
-  return (
-    <div className="space-y-3">
-      <div className={cn(panel, "space-y-3")}>
-        <p className="flex items-start gap-2.5 text-[15px] font-medium text-ink">
-          <BookOpenText className="mt-0.5 h-4 w-4 shrink-0 text-brand-purple-text" aria-hidden="true" />
-          {k.question}
-        </p>
-        {step < 0 && <RunButton onClick={run}>{k.ask}</RunButton>}
-      </div>
-      <div aria-live="polite">
-        {step === 0 && (
-          <p className="inline-flex items-center gap-2 text-[14px] text-ink-muted">
-            <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-            {t.whatWeFix.ai.chat.typing}
-          </p>
-        )}
-        {done && (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
-            <p className="rounded-2xl rounded-tl-md bg-brand-purple-strong px-4 py-3 text-[15px] leading-relaxed text-white">
-              <Sparkles className="mr-1.5 inline h-4 w-4 align-[-2px]" aria-hidden="true" />
-              {k.answer}
-            </p>
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-raised px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-black/[0.06] dark:ring-white/10">
-              <FileText className="h-3.5 w-3.5 text-brand-purple-text" aria-hidden="true" />
-              {k.source}
-            </p>
-          </motion.div>
-        )}
-      </div>
-      <p className="text-[13px] text-ink-muted">{k.note}</p>
-    </div>
-  );
-}
+const BARS = [44, 62, 52, 78, 68, 94, 82];
+const ORDERS = [11, 14, 12, 19, 16, 24, 21];
 
-function WorkflowDemo() {
-  const { t } = useLocaleCurrency();
-  const w = t.whatWeFix.ai.workflows;
-  const { step, run, done } = useSequence(w.steps.length, 500);
-  const busy = step >= 0 && !done;
-  return (
-    <div className="space-y-3">
-      <div className={cn(panel, "flex flex-wrap items-center justify-between gap-3")}>
-        <span className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-ink">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-tint-yellow text-brand-yellow-text">
-            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-          </span>
-          {w.trigger}
-        </span>
-        <RunButton onClick={run} busy={busy}>
-          {w.run}
-        </RunButton>
-      </div>
-      <ol className="space-y-1.5" aria-live="polite">
-        {w.steps.map((s, i) => {
-          const on = step > i || done;
-          return (
-            <li
-              key={s}
-              className={cn(
-                "flex min-h-10 items-center gap-2.5 rounded-xl px-3 text-[14px] transition-colors duration-200",
-                on ? "bg-surface-raised font-semibold text-ink" : "text-ink-muted"
-              )}
-            >
-              <span
-                className={cn(
-                  "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
-                  on ? "border-brand-green bg-brand-green text-[#18181B]" : "border-zinc-300 dark:border-zinc-600"
-                )}
-                aria-hidden="true"
-              >
-                {on && <Check className="h-3.5 w-3.5" />}
-              </span>
-              {s}
-            </li>
-          );
-        })}
-      </ol>
-      {done && (
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-tint-green px-3 py-1 text-[13px] font-semibold text-brand-green-text ring-1 ring-[#0E7A3A]/15">
-          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-          {w.done}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function AiDemo() {
-  const { t } = useLocaleCurrency();
-  const a = t.whatWeFix.ai;
-  const [tab, setTab] = useState<"support" | "documents" | "knowledge" | "workflows">("support");
-  return (
-    <div>
-      <DemoTabs
-        idPrefix="ai-demo"
-        label={a.tabsAria}
-        value={tab}
-        onChange={setTab}
-        items={[
-          { key: "support", label: a.tabs.support, icon: MessageCircle },
-          { key: "documents", label: a.tabs.documents, icon: FileText },
-          { key: "knowledge", label: a.tabs.knowledge, icon: BookOpenText },
-          { key: "workflows", label: a.tabs.workflows, icon: Workflow },
-        ]}
-      />
-      <TabPanel idPrefix="ai-demo" active={tab}>
-        {tab === "support" && <SupportChat />}
-        {tab === "documents" && <DocumentsDemo />}
-        {tab === "knowledge" && <KnowledgeDemo />}
-        {tab === "workflows" && <WorkflowDemo />}
-      </TabPanel>
-    </div>
-  );
-}
-
-/* --- 2. Software and web ------------------------------------------------------- */
-
-const BARS = [42, 58, 50, 74, 66, 88, 70];
-
-function SoftwareDemo() {
+function SoftwarePlayground() {
   const { t, formatAmount } = useLocaleCurrency();
   const s = t.whatWeFix.software;
-  const [tab, setTab] = useState<"website" | "store" | "dashboard">("website");
+  const [tab, setTab] = useState<"dashboard" | "store" | "website">("dashboard");
+  const [selectedDay, setSelectedDay] = useState(5);
   const [added, setAdded] = useState(false);
+
   return (
-    <div>
-      <DemoTabs
-        idPrefix="sw-demo"
+    <div className="space-y-3.5">
+      <BentoTabs
+        layoutKey="bento-sw-tab"
         label={s.tabsAria}
         value={tab}
         onChange={setTab}
         items={[
-          { key: "website", label: s.tabs.website, icon: Globe },
-          { key: "store", label: s.tabs.store, icon: ShoppingCart },
           { key: "dashboard", label: s.tabs.dashboard, icon: LayoutDashboard },
+          { key: "store", label: s.tabs.store, icon: ShoppingCart },
+          { key: "website", label: s.tabs.website, icon: Globe },
         ]}
       />
-      <TabPanel idPrefix="sw-demo" active={tab}>
-        {tab === "website" && (
-          <div className="overflow-hidden rounded-2xl bg-surface-raised shadow-[0_10px_30px_rgba(24,24,27,0.08)] ring-1 ring-black/[0.05] dark:ring-white/10">
-            <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-pink" />
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-yellow" />
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-green" />
-              <span className="ml-2 h-5 flex-1 rounded-full bg-surface-sunken" />
-            </div>
-            <div className="space-y-3 p-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[15px] font-bold text-ink">{s.website.name}</span>
-                <span className="rounded-full bg-tint-green px-2.5 py-0.5 text-[12px] font-semibold text-brand-green-text">
-                  {s.website.badge}
-                </span>
-              </div>
-              <p className="text-lg font-bold leading-snug text-ink">{s.website.headline}</p>
-              <div className="grid grid-cols-3 gap-2" aria-hidden="true">
-                {["bg-tint-purple", "bg-tint-yellow", "bg-tint-green"].map((c) => (
-                  <span key={c} className={cn("h-14 rounded-xl", c)} />
-                ))}
-              </div>
-              <span className="inline-flex min-h-9 items-center rounded-full bg-[#0E7A3A] px-4 text-[13px] font-semibold text-white">
-                {s.website.cta}
-              </span>
-            </div>
-          </div>
-        )}
-        {tab === "store" && (
-          <div className="grid gap-3 sm:grid-cols-[1fr_1.1fr]">
-            <div
-              className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#E4F5E8,#FFF4CC)] dark:bg-[linear-gradient(135deg,#0F2218,#262010)]"
-              aria-hidden="true"
+
+      <div className="min-h-[210px]">
+        <AnimatePresence mode="wait" initial={false}>
+          {tab === "dashboard" && (
+            <motion.div
+              key="sw-dash"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className={cn(subSurface, "space-y-4")}
             >
-              <ShoppingCart className="h-10 w-10 text-brand-green-text opacity-70" />
-            </div>
-            <div className={cn(panel, "flex flex-col justify-between gap-3")}>
-              <div>
-                <p className="text-[15px] font-bold text-ink">{s.store.product}</p>
-                <p className="mt-1 text-xl font-bold tabular-nums text-ink">{formatAmount(18900)}</p>
-                <span className="mt-2 inline-flex rounded-full bg-tint-green px-2.5 py-0.5 text-[12px] font-semibold text-brand-green-text">
-                  {s.store.inStock}
+              <div className="flex items-end justify-between gap-2">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{s.dashboard.sales}</p>
+                  <p className="font-display text-2xl font-extrabold tabular-nums text-ink">
+                    {formatAmount(Math.round(180000 * (BARS[selectedDay] / 50)))}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{s.dashboard.orders}</p>
+                  <p className="font-display text-2xl font-extrabold tabular-nums text-[#6A67CE]">
+                    {ORDERS[selectedDay]}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex h-24 items-end gap-2">
+                {BARS.map((h, i) => {
+                  const active = selectedDay === i;
+                  return (
+                    <button
+                      suppressHydrationWarning
+                      key={i}
+                      type="button"
+                      onClick={() => setSelectedDay(i)}
+                      aria-label={`${s.dashboard.days[i]}: ${ORDERS[i]} ${s.dashboard.orders}`}
+                      className="group/bar flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-1 focus-visible:outline-none"
+                    >
+                      <motion.span
+                        initial={{ height: 0 }}
+                        animate={{ height: `${h}%` }}
+                        transition={{ duration: 0.4, delay: i * 0.03 }}
+                        className={cn(
+                          "w-full rounded-t-lg transition-all",
+                          active
+                            ? "bg-gradient-to-t from-[#6A67CE] to-[#8B67CE] shadow-[0_6px_16px_rgba(106,103,206,0.4)]"
+                            : "bg-[#6A67CE]/22 group-hover/bar:bg-[#6A67CE]/45"
+                        )}
+                      />
+                      <span className={cn("font-mono text-[11px]", active ? "font-bold text-ink" : "text-ink-muted")}>
+                        {s.dashboard.days[i]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+
+          {tab === "store" && (
+            <motion.div
+              key="sw-store"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="grid gap-3 sm:grid-cols-[0.9fr_1.1fr]"
+            >
+              <div
+                className="flex min-h-[168px] items-center justify-center rounded-2xl bg-gradient-to-br from-[#6A67CE]/20 via-[#8B67CE]/15 to-[#FBBC05]/20"
+                aria-hidden="true"
+              >
+                <ShoppingCart className="h-10 w-10 text-[#6A67CE]" />
+              </div>
+              <div className={cn(subSurface, "flex flex-col justify-between gap-3")}>
+                <div>
+                  <span className="inline-block rounded-full bg-[#6A67CE]/14 px-2.5 py-0.5 font-mono text-[11px] font-bold text-brand-indigo-text">
+                    {s.store.inStock}
+                  </span>
+                  <p className="mt-2 text-base font-bold text-ink">{s.store.product}</p>
+                  <p className="font-display mt-0.5 text-xl font-extrabold tabular-nums text-ink">{formatAmount(18900)}</p>
+                </div>
+                <button
+                  suppressHydrationWarning
+                  type="button"
+                  onClick={() => setAdded((v) => !v)}
+                  aria-pressed={added}
+                  className={cn(
+                    "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-xs font-bold transition-all",
+                    focusRing,
+                    added
+                      ? "bg-[#FBBC05] text-[#1B1B1B]"
+                      : "bg-[#6A67CE] text-white shadow-[0_8px_20px_rgba(106,103,206,0.35)]"
+                  )}
+                >
+                  {added ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
+                  {added ? s.store.added : s.store.addToCart}
+                </button>
+              </div>
+            </motion.div>
+          )}
+
+          {tab === "website" && (
+            <motion.div
+              key="sw-web"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="overflow-hidden rounded-2xl border border-line bg-surface-raised"
+            >
+              <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#6A67CE]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FC636B]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FBBC05]" />
+                <span className="ml-2 h-4 flex-1 rounded-full bg-surface-sunken" />
+              </div>
+              <div className="space-y-3 p-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-sm font-extrabold text-ink">{s.website.name}</span>
+                  <span className="rounded-full bg-[#8B67CE]/14 px-2.5 py-0.5 font-mono text-[11px] font-bold text-brand-purple-text">
+                    99 Lighthouse · {s.website.badge}
+                  </span>
+                </div>
+                <p className="font-display text-lg font-extrabold leading-snug text-ink">{s.website.headline}</p>
+                <span className="inline-flex min-h-8 items-center rounded-full bg-[#1B1B1B] px-4 text-xs font-bold text-white dark:bg-white dark:text-[#1B1B1B]">
+                  {s.website.cta}
                 </span>
               </div>
-              <button
-                suppressHydrationWarning
-                type="button"
-                onClick={() => setAdded((v) => !v)}
-                aria-pressed={added}
-                className={cn(
-                  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-colors",
-                  focusRing,
-                  added ? "bg-tint-green text-brand-green-text ring-1 ring-[#0E7A3A]/20" : "bg-[#0E7A3A] text-white"
-                )}
-              >
-                {added ? <Check className="h-4 w-4" aria-hidden="true" /> : <ShoppingCart className="h-4 w-4" aria-hidden="true" />}
-                {added ? s.store.added : s.store.addToCart}
-              </button>
-            </div>
-          </div>
-        )}
-        {tab === "dashboard" && (
-          <div className={cn(panel, "space-y-4")}>
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="text-[13px] text-ink-muted">{s.dashboard.sales}</p>
-                <p className="text-2xl font-bold tabular-nums text-ink">{formatAmount(1284500)}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-[13px] text-ink-muted">{s.dashboard.orders}</p>
-                <p className="text-2xl font-bold tabular-nums text-ink">86</p>
-              </div>
-            </div>
-            <div className="flex h-24 items-end gap-2" aria-hidden="true">
-              {BARS.map((h, i) => (
-                <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                  <motion.span
-                    initial={{ height: 0 }}
-                    animate={{ height: `${h}%` }}
-                    transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
-                    className={cn("w-full rounded-md", i === 5 ? "bg-[#0E7A3A]" : "bg-[#15AD41]/35")}
-                  />
-                  <span className="text-[12px] text-ink-muted">{s.dashboard.days[i]}</span>
-                </div>
-              ))}
-            </div>
-            <p className="rounded-xl bg-tint-yellow px-3 py-2 text-[14px] font-semibold text-brand-yellow-text">
-              {s.dashboard.lowStock}
-            </p>
-          </div>
-        )}
-      </TabPanel>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
 
-/* --- 3. Digital marketing ------------------------------------------------------- */
+/* --- 03. Growth & Social Sequencer ------------------------------------------- */
 
-function MarketingDemo() {
+function MarketingPlayground() {
   const { t } = useLocaleCurrency();
   const m = t.whatWeFix.marketing;
-  const [planned, setPlanned] = useState(true);
   const [day, setDay] = useState(SAMPLE_WEEK[0].day);
   const picked = SAMPLE_WEEK.find((p) => p.day === day) ?? SAMPLE_WEEK[0];
   const PickedIcon = POST_STYLE[picked.type].icon;
 
   return (
-    <div className="space-y-3">
-      <div role="group" aria-label={m.switchAria} className="inline-flex rounded-full bg-surface-raised/80 p-1 ring-1 ring-black/[0.06] dark:ring-white/10">
-        {[false, true].map((isPlanned) => (
-          <button
-            suppressHydrationWarning
-            key={String(isPlanned)}
-            type="button"
-            aria-pressed={planned === isPlanned}
-            onClick={() => setPlanned(isPlanned)}
-            className={cn(
-              "min-h-11 cursor-pointer rounded-full px-4 text-[14px] font-semibold transition-colors",
-              focusRing,
-              planned === isPlanned
-                ? isPlanned
-                  ? "bg-brand-green text-[#18181B]"
-                  : "bg-brand-pink text-[#18181B]"
-                : "text-ink-muted"
-            )}
-          >
-            {isPlanned ? m.after : m.before}
-          </button>
-        ))}
-      </div>
-
-      <div className={panel}>
+    <div className="space-y-3.5">
+      <div className={subSurface}>
         <div className="grid grid-cols-7 gap-1.5">
           {m.days.map((d, i) => {
-            const post = planned ? SAMPLE_WEEK.find((p) => p.day === i) : undefined;
+            const post = SAMPLE_WEEK.find((p) => p.day === i);
             const style = post ? POST_STYLE[post.type] : null;
             return (
               <div key={d} className="space-y-1.5 text-center">
-                <p className="text-[12px] font-medium text-ink-muted">{d}</p>
+                <p className="font-mono text-[11px] font-semibold text-ink-muted">{d}</p>
                 {style && post ? (
                   <button
                     suppressHydrationWarning
@@ -578,16 +534,18 @@ function MarketingDemo() {
                     aria-label={`${d}: ${m.postTypes[post.type]}`}
                     onClick={() => setDay(i)}
                     className={cn(
-                      "flex h-12 w-full cursor-pointer items-center justify-center rounded-lg transition-transform",
+                      "flex h-11 w-full cursor-pointer items-center justify-center rounded-xl transition-all",
                       focusRing,
                       style.cls,
-                      day === i ? "ring-2 ring-ink ring-offset-2 ring-offset-surface-raised" : "hover:-translate-y-0.5"
+                      day === i
+                        ? "scale-105 ring-2 ring-ink ring-offset-2 ring-offset-surface-raised"
+                        : "opacity-80 hover:-translate-y-0.5 hover:opacity-100"
                     )}
                   >
                     <style.icon className="h-4 w-4" aria-hidden="true" />
                   </button>
                 ) : (
-                  <span className={cn("block h-12 rounded-lg", planned ? "bg-surface-sunken" : "border border-dashed border-line")} />
+                  <span className="block h-11 rounded-xl bg-surface-raised/70 ring-1 ring-line" />
                 )}
               </div>
             );
@@ -595,52 +553,44 @@ function MarketingDemo() {
         </div>
       </div>
 
-      <div aria-live="polite">
-        {planned ? (
-          <motion.div
-            key={day}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: 0.2 } }}
-            className={cn(panel, "flex items-center gap-3")}
-          >
-            <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-xl", POST_STYLE[picked.type].cls)}>
-              <PickedIcon className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[13px] font-semibold text-brand-pink-text">
-                {m.days[picked.day]} · {m.postTypes[picked.type]}
-              </span>
-              <span className="block text-[15px] font-semibold text-ink">{m.postTitles[picked.type]}</span>
-            </span>
-          </motion.div>
-        ) : (
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-raised px-3 py-1 text-[13px] font-semibold text-brand-pink-text ring-1 ring-black/[0.06] dark:ring-white/10">
-            {m.lastPost}
-          </p>
-        )}
-      </div>
-      <p className="text-[13px] text-ink-muted">{planned ? m.pickDay : m.planned}</p>
+      <motion.div
+        key={day}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18 }}
+        className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface-raised p-3.5"
+      >
+        <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", POST_STYLE[picked.type].cls)}>
+          <PickedIcon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-brand-pink-text">
+            {m.days[picked.day]} · {m.postTypes[picked.type]}
+          </span>
+          <span className="block truncate text-sm font-bold text-ink">{m.postTitles[picked.type]}</span>
+        </div>
+      </motion.div>
     </div>
   );
 }
 
-/* --- 4. Branding ----------------------------------------------------------------- */
+/* --- 04. Brand Identity Live Studio (Wide Bento) ----------------------------- */
 
-const PALETTES = [
-  { a: "#7A54BE", b: "#FBCA00", ink: "#FFFFFF", font: "font-sans" },
-  { a: "#0E7A3A", b: "#A7F3D0", ink: "#FFFFFF", font: "font-sans italic" },
-  { a: "#18181B", b: "#E9D8A6", ink: "#FFFFFF", font: "font-serif" },
+const BRAND_THEMES = [
+  { a: "#8B67CE", b: "#FBBC05", ink: "#FFFFFF", font: "font-display tracking-tight" },
+  { a: "#FC636B", b: "#6A67CE", ink: "#1B1B1B", font: "font-display italic" },
+  { a: "#1B1B1B", b: "#8B67CE", ink: "#FFFFFF", font: "font-mono tracking-widest uppercase" },
 ];
 
-function BrandDemo() {
+function BrandPlayground() {
   const { t } = useLocaleCurrency();
   const b = t.whatWeFix.brand;
   const [style, setStyle] = useState(0);
-  const p = PALETTES[style];
+  const p = BRAND_THEMES[style];
+
   return (
-    <div className="space-y-3">
-      <p className="text-[14px] font-medium text-ink">{b.pickStyle}</p>
-      <div className="flex flex-wrap gap-2">
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-center gap-2">
         {b.styles.map((name, i) => (
           <button
             suppressHydrationWarning
@@ -649,37 +599,48 @@ function BrandDemo() {
             aria-pressed={style === i}
             onClick={() => setStyle(i)}
             className={cn(
-              "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-colors",
+              "inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-xs font-bold transition-all",
               focusRing,
-              style === i ? "bg-[#18181B] text-white dark:bg-white dark:text-[#060609]" : "bg-surface-raised text-ink ring-1 ring-black/[0.06] dark:ring-white/10"
+              style === i
+                ? "bg-[#1B1B1B] text-white dark:bg-white dark:text-[#1B1B1B]"
+                : "border border-line bg-surface-raised text-ink-muted hover:text-ink"
             )}
           >
             <span
-              className="h-4 w-4 rounded-full ring-1 ring-black/10"
-              style={{ background: `linear-gradient(135deg, ${PALETTES[i].a} 50%, ${PALETTES[i].b} 50%)` }}
+              className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10"
+              style={{ background: `linear-gradient(135deg, ${BRAND_THEMES[i].a} 50%, ${BRAND_THEMES[i].b} 50%)` }}
               aria-hidden="true"
             />
             {name}
           </button>
         ))}
       </div>
-      <ul className={cn("grid grid-cols-3 gap-2.5", panel)} aria-hidden="true">
+
+      <ul className={cn("grid grid-cols-3 gap-3", subSurface)} aria-hidden="true">
         {b.items.map((item, i) => (
           <li key={item} className="text-center">
             <motion.div
               key={`${style}-${i}`}
-              initial={{ opacity: 0.4, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1, transition: { duration: 0.2 } }}
+              initial={{ opacity: 0.5, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
               className={cn(
-                "flex items-center justify-center p-2 text-[14px] font-bold leading-tight",
+                "flex items-center justify-center p-3 text-sm font-extrabold shadow-sm",
                 p.font,
-                i === 0 ? "h-16 rounded-lg" : i === 1 ? "mx-auto aspect-square h-20 rounded-xl" : "h-20 rounded-t-3xl rounded-b-lg"
+                i === 0
+                  ? "h-20 rounded-xl"
+                  : i === 1
+                    ? "mx-auto aspect-square h-20 rounded-2xl"
+                    : "h-20 rounded-t-3xl rounded-b-xl"
               )}
-              style={{ backgroundColor: i === 1 ? p.b : p.a, color: i === 1 ? "#18181B" : p.ink }}
+              style={{
+                backgroundColor: i === 1 ? p.b : p.a,
+                color: i === 1 ? (p.b === "#FBBC05" ? "#1B1B1B" : "#FFFFFF") : p.ink,
+              }}
             >
               {b.name}
             </motion.div>
-            <p className="mt-1.5 text-[13px] text-ink-muted">{item}</p>
+            <p className="mt-2 font-mono text-[11px] font-semibold text-ink-muted">{item}</p>
           </li>
         ))}
       </ul>
@@ -687,81 +648,90 @@ function BrandDemo() {
   );
 }
 
-/* --- Section ------------------------------------------------------------------ */
+/* --- Asymmetric Architectural Bento Grid ------------------------------------- */
 
-const CARD_META: Record<ServiceKey, { icon: React.ComponentType<{ className?: string }>; Demo: React.ComponentType }> = {
-  ai: { icon: Bot, Demo: AiDemo },
-  software: { icon: CodeXml, Demo: SoftwareDemo },
-  marketing: { icon: Megaphone, Demo: MarketingDemo },
-  branding: { icon: Palette, Demo: BrandDemo },
-};
+const BENTO_LAYOUT: {
+  key: ServiceKey;
+  span: string;
+  num: string;
+  icon: React.ComponentType<{ className?: string }>;
+  Playground: React.ComponentType;
+}[] = [
+  { key: "ai", span: "lg:col-span-7", num: "01", icon: Bot, Playground: AiPlayground },
+  { key: "software", span: "lg:col-span-5", num: "02", icon: CodeXml, Playground: SoftwarePlayground },
+  { key: "marketing", span: "lg:col-span-5", num: "03", icon: Megaphone, Playground: MarketingPlayground },
+  { key: "branding", span: "lg:col-span-7", num: "04", icon: Palette, Playground: BrandPlayground },
+];
 
 export function WhatWeDoSection() {
   const { t } = useLocaleCurrency();
   const copy = t.whatWeFix;
 
   return (
-    <section id={sectionIds.whatWeFix} aria-labelledby="fix-title" className="relative bg-transparent py-20 sm:py-28">
+    <section id={sectionIds.whatWeFix} aria-labelledby="fix-title" className="relative py-20 sm:py-28">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader headingId="fix-title" title={copy.title} description={copy.subtitle} align="center" />
+        <Reveal>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeader
+              eyebrow="INTERACTIVE STUDIO LAB"
+              headingId="fix-title"
+              title={copy.title}
+              description={copy.subtitle}
+            />
+            <FreeCheckButton variant="secondary" className="self-start sm:self-end" />
+          </div>
+        </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-          {serviceOrder.map((key, i) => {
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {BENTO_LAYOUT.map(({ key, span, num, icon: Icon, Playground }, idx) => {
             const card = copy.cards[key];
             const tone = tones[serviceTone[key]];
-            const { icon: Icon, Demo } = CARD_META[key];
             return (
-              <article key={key} id={`service-${key}`} className={cn("flex flex-col rounded-[28px] p-5 ring-1 sm:p-7", tone.card, tone.ring)}>
-                <div className="flex items-center gap-3">
-                  <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm", tone.tile)} aria-hidden="true">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h3 className="text-xl font-bold leading-snug tracking-tight text-ink">
-                    <span className="sr-only">{i + 1}. </span>
-                    {card.title}
-                  </h3>
-                </div>
-
-                <dl className="mt-5 grid gap-3 text-[15px] leading-relaxed sm:grid-cols-2">
-                  <div className={panel}>
-                    <dt className="text-sm font-semibold text-brand-pink-text">{copy.problemLabel}</dt>
-                    <dd className="mt-1 text-ink">{card.problem}</dd>
+              <Reveal key={key} delay={idx * 0.06} className={span}>
+                <SpotlightCard
+                  id={`service-${key}`}
+                  accent={tone.glow}
+                  className="flex h-full flex-col p-6 sm:p-7"
+                >
+                  {/* Clean Header: Index + Icon + Punchy Title */}
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-sm", tone.tile)}
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-display text-xl font-extrabold leading-snug tracking-[-0.025em] text-ink">
+                          {card.title}
+                        </h3>
+                        <p className="mt-0.5 text-[14px] leading-snug text-ink-muted">{card.change}</p>
+                      </div>
+                    </div>
+                    <span className="font-mono text-xs font-bold text-ink-muted/60">{num}</span>
                   </div>
-                  <div className={panel}>
-                    <dt className="text-sm font-semibold text-brand-green-text">{copy.changeLabel}</dt>
-                    <dd className="mt-1 text-ink">{card.change}</dd>
-                  </div>
-                </dl>
 
-                <div className="mt-5">
-                  <p className={cn("text-sm font-semibold", tone.text)}>{copy.includesLabel}</p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {card.capabilities.map((cap) => (
+                  {/* Compact Capability Pills (Top 4 crisp tags, zero wall of text) */}
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {card.capabilities.slice(0, 4).map((cap) => (
                       <li
                         key={cap}
-                        className="rounded-full bg-surface-raised/80 px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-black/[0.05] dark:ring-white/10"
+                        className="rounded-full border border-line bg-surface-sunken/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink-muted"
                       >
                         {cap}
                       </li>
                     ))}
                   </ul>
-                </div>
 
-                <div className="mt-5 flex-1 border-t border-black/[0.08] pt-5 dark:border-white/10">
-                  <p className={cn("mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold", tone.text)}>
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    {copy.exampleLabel}
-                  </p>
-                  <Demo />
-                </div>
-              </article>
+                  {/* Live Interactive Playground */}
+                  <div className="mt-5 flex-1 border-t border-line pt-5">
+                    <Playground />
+                  </div>
+                </SpotlightCard>
+              </Reveal>
             );
           })}
-        </div>
-
-        <div className="mt-10 flex flex-col items-center gap-3 text-center">
-          <p className="text-lg font-semibold text-ink">{copy.ctaLine}</p>
-          <FreeCheckButton />
         </div>
       </div>
     </section>

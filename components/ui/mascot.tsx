@@ -39,12 +39,12 @@ const imageSizes = {
 };
 
 const SPARKLES = [
-  { x: -46, y: -30, c: "#FBCA00" },
-  { x: 40, y: -40, c: "#8C67CE" },
-  { x: 54, y: 6, c: "#FC5A78" },
-  { x: -54, y: 10, c: "#15AD41" },
-  { x: -18, y: -58, c: "#FC5A78" },
-  { x: 22, y: -62, c: "#FBCA00" },
+  { x: -46, y: -30, c: "#FBBC05" },
+  { x: 40, y: -40, c: "#8B67CE" },
+  { x: 54, y: 6, c: "#FC636B" },
+  { x: -54, y: 10, c: "#6A67CE" },
+  { x: -18, y: -58, c: "#FC636B" },
+  { x: 22, y: -62, c: "#FBBC05" },
 ];
 
 interface MascotProps {

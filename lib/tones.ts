@@ -1,15 +1,15 @@
 /**
- * One colour per service, used for solid card fills across the site:
- *   purple = AI and automation, green = software and web,
- *   pink = digital marketing, yellow = branding and design.
- * Card fills are the soft --tint-* tokens (app/globals.css); text on them stays
- * ink / ink-muted / brand-*-text, which pass WCAG AA in both themes.
+ * Brand service tones derived strictly from assets/brand-source/Gogo Logo Puple.png:
+ *   purple = #8B67CE (Speech-bubble violet — AI & Automation)
+ *   green  = #6A67CE (Tri-dot Indigo — Software & Web; kept under key "green" for route compatibility)
+ *   pink   = #FC636B (Tri-dot Coral — Digital Marketing & Growth)
+ *   yellow = #FBBC05 (Tri-dot Solar Gold — Branding & Design)
  */
 import type { ServiceKey } from "@/lib/i18n";
 
 export type Tone = "purple" | "green" | "pink" | "yellow";
 
-/** The four services in display order, each with its colour. */
+/** The four services in display order, each paired with one exact logo accent. */
 export const serviceOrder: ServiceKey[] = ["ai", "software", "marketing", "branding"];
 export const serviceTone: Record<ServiceKey, Tone> = {
   ai: "purple",
@@ -21,44 +21,50 @@ export const serviceTone: Record<ServiceKey, Tone> = {
 export const tones: Record<
   Tone,
   {
-    /** Solid soft card background. */
+    /** Clean architectural card surface with subtle tint accent. */
     card: string;
-    /** Solid icon tile with readable icon/text colour. */
+    /** Solid icon badge with accessible contrast. */
     tile: string;
-    /** Accent text (labels, small headings) on surfaces or the card fill. */
+    /** Accessible accent label colour. */
     text: string;
-    /** Hairline ring that matches the card fill. */
+    /** Crisp hairline border/ring. */
     ring: string;
-    /** Raw colour for SVG strokes, dots and illustrations. */
+    /** Raw logo hex for SVG strokes, glowing nodes, and spectrum accents. */
     hex: string;
+    /** Soft translucent glow rgba for interactive hover spotlights. */
+    glow: string;
   }
 > = {
   purple: {
-    card: "bg-tint-purple",
-    tile: "bg-brand-purple-strong text-white",
+    card: "bg-surface-raised",
+    tile: "bg-[#8B67CE] text-white",
     text: "text-brand-purple-text",
-    ring: "ring-[#7A54BE]/20 dark:ring-[#CDBDF2]/15",
-    hex: "#7A54BE",
+    ring: "ring-[#8B67CE]/22 dark:ring-[#8B67CE]/30",
+    hex: "#8B67CE",
+    glow: "rgba(139, 103, 206, 0.22)",
   },
   green: {
-    card: "bg-tint-green",
-    tile: "bg-[#0E7A3A] text-white",
-    text: "text-brand-green-text",
-    ring: "ring-[#0E7A3A]/20 dark:ring-[#6EE794]/15",
-    hex: "#15AD41",
+    card: "bg-surface-raised",
+    tile: "bg-[#6A67CE] text-white",
+    text: "text-brand-indigo-text",
+    ring: "ring-[#6A67CE]/22 dark:ring-[#6A67CE]/30",
+    hex: "#6A67CE",
+    glow: "rgba(106, 103, 206, 0.22)",
   },
   pink: {
-    card: "bg-tint-pink",
-    tile: "bg-[#C2455C] text-white",
+    card: "bg-surface-raised",
+    tile: "bg-[#FC636B] text-[#1B1B1B]",
     text: "text-brand-pink-text",
-    ring: "ring-[#C2455C]/20 dark:ring-[#FF8EA4]/15",
-    hex: "#FC5A78",
+    ring: "ring-[#FC636B]/24 dark:ring-[#FC636B]/30",
+    hex: "#FC636B",
+    glow: "rgba(252, 99, 107, 0.22)",
   },
   yellow: {
-    card: "bg-tint-yellow",
-    tile: "bg-brand-yellow text-[#18181B]",
+    card: "bg-surface-raised",
+    tile: "bg-[#FBBC05] text-[#1B1B1B]",
     text: "text-brand-yellow-text",
-    ring: "ring-[#8A6F00]/25 dark:ring-[#FBCA00]/15",
-    hex: "#FBCA00",
+    ring: "ring-[#FBBC05]/28 dark:ring-[#FBBC05]/30",
+    hex: "#FBBC05",
+    glow: "rgba(251, 188, 5, 0.22)",
   },
 };

@@ -14,7 +14,6 @@ import GlowCursor from "@/components/ui/GlowCursor";
 import { useMediaQuery } from "@/lib/use-media-query";
 import type { Locale } from "@/lib/i18n";
 
-/** The cursor trail only mounts for a mouse/trackpad and when motion is allowed. */
 function CursorEffect() {
   const { theme } = useTheme();
   const finePointer = useMediaQuery("(pointer: fine)", false);
@@ -23,11 +22,11 @@ function CursorEffect() {
   return (
     <div className="pointer-events-none fixed inset-0 z-[45]" aria-hidden="true">
       <GlowCursor
-        color="#8C67CE"
-        intensity={theme === "light" ? 0.45 : 0.55}
+        color="#8B67CE"
+        intensity={theme === "light" ? 0.42 : 0.56}
         trailWidth={2}
-        linger={0.85}
-        glow={theme === "light" ? 0.5 : 0.65}
+        linger={0.82}
+        glow={theme === "light" ? 0.48 : 0.65}
         hotspot={0.35}
         clickBurst
         theme={theme}
@@ -39,7 +38,12 @@ function CursorEffect() {
 function SiteShellInner({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-screen flex-col bg-surface text-ink">
-      <div className="pointer-events-none fixed inset-0 z-0 bg-studio-grid" aria-hidden="true" />
+      {/* Subtle architectural dot matrix + ambient logo-palette aura */}
+      <div className="pointer-events-none fixed inset-0 z-0 bg-studio-grid opacity-70" aria-hidden="true" />
+      <div
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[540px] bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(139,103,206,0.14),transparent_70%)] dark:bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(139,103,206,0.20),transparent_70%)]"
+        aria-hidden="true"
+      />
       <CursorEffect />
       <Navbar />
       <main className="relative z-10 flex-1">{children}</main>

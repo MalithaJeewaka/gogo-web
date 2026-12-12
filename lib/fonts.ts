@@ -1,10 +1,26 @@
-import { Geist, Noto_Sans_Sinhala } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Sinhala, Plus_Jakarta_Sans } from "next/font/google";
 
-// Latin text. Exposed as --font-geist and wired to --font-sans in globals.css.
+// Clean UI & body sans.
 export const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
   display: "swap",
+});
+
+// Geometric display sans that harmonizes with the rounded-geometric GOGO Digital Labs wordmark.
+export const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+// Precision tabular mono for live metrics, clocks, and telemetry badges.
+export const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
 });
 
 // Sinhala text. Its @font-face carries a Sinhala unicode-range, so browsers only
@@ -16,4 +32,4 @@ export const notoSinhala = Noto_Sans_Sinhala({
   preload: false,
 });
 
-export const fontVariables = `${geist.variable} ${notoSinhala.variable}`;
+export const fontVariables = `${geist.variable} ${jakarta.variable} ${geistMono.variable} ${notoSinhala.variable}`;

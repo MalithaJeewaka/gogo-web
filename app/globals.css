@@ -2,77 +2,95 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Colour tokens. Light values here, dark values on html.dark. Every pair used for
- * text is checked against WCAG AA on the surfaces below (4.5:1 normal text).
- *   ink / ink-muted on surface, surface-raised, surface-sunken: 7:1 or better
- *   brand-*-text on the same surfaces: 4.5:1 or better
- * Brand fills (brand-purple, brand-green, brand-pink, brand-yellow) are for
- * shapes and icons; put ink (#18181B) text on green/pink/yellow fills and white
- * text only on brand-purple-strong or brand-band.
+ * Brand palette extracted directly from assets/brand-source/Gogo Logo Puple.png:
+ *   Speech Bubble Purple : #8B67CE
+ *   Wordmark Obsidian    : #1B1B1B
+ *   Tri-Dot Indigo       : #6A67CE
+ *   Tri-Dot Coral        : #FC636B
+ *   Tri-Dot Solar Gold   : #FBBC05
+ *   Porcelain Canvas     : #FAF9FD / #FFFFFF
  */
 :root {
-  --surface: #fafafc;
+  --surface: #faf9fd;
   --surface-raised: #ffffff;
-  --surface-sunken: #f4f4f8;
-  --ink: #18181b;
-  --ink-muted: #52525b;
-  --line: #e4e4e7;
-  --brand-purple-text: #6b4bae;
-  --brand-green-text: #0e7a30;
-  --brand-pink-text: #b53d54;
-  --brand-yellow-text: #7a6200;
-  /* Solid soft card fills, one per service colour (lib/tones.ts). ink, ink-muted
-     and the matching brand-*-text stay above 4.5:1 on each. */
-  --tint-purple: #f1ebfc;
-  --tint-green: #e4f5e8;
-  --tint-pink: #ffe9ee;
-  --tint-yellow: #fff4cc;
+  --surface-sunken: #f2eff9;
+  --surface-obsidian: #14111f;
+  --ink: #1b1b1b;
+  --ink-muted: #575366;
+  --line: rgba(27, 27, 27, 0.085);
+
+  --brand-purple-text: #6844b0;
+  --brand-indigo-text: #4d49b3;
+  --brand-green-text: #4d49b3;
+  --brand-pink-text: #c23b45;
+  --brand-yellow-text: #8a6100;
+
+  /* Whisper-clean tinted washes (subtle, never flat pastel blocks) */
+  --tint-purple: #f5f1fd;
+  --tint-green: #f1f1fd;
+  --tint-pink: #fff3f4;
+  --tint-yellow: #fff9eb;
 }
 
 html.dark {
-  --surface: #060609;
-  --surface-raised: #14141e;
-  --surface-sunken: #0f0f16;
-  --ink: #f4f4f6;
-  --ink-muted: #a1a1aa;
-  --line: rgba(255, 255, 255, 0.12);
-  --brand-purple-text: #cdbdf2;
-  --brand-green-text: #6ee794;
-  --brand-pink-text: #ff8ea4;
-  --brand-yellow-text: #fbca00;
-  --tint-purple: #1e1733;
-  --tint-green: #0f2218;
-  --tint-pink: #2b141b;
-  --tint-yellow: #262010;
+  --surface: #08070d;
+  --surface-raised: #12101c;
+  --surface-sunken: #0d0b15;
+  --surface-obsidian: #161326;
+  --ink: #f6f5fa;
+  --ink-muted: #a39eb5;
+  --line: rgba(255, 255, 255, 0.095);
+
+  --brand-purple-text: #cbb6f8;
+  --brand-indigo-text: #b7b5fb;
+  --brand-green-text: #b7b5fb;
+  --brand-pink-text: #ff8f96;
+  --brand-yellow-text: #fbca38;
+
+  --tint-purple: #171229;
+  --tint-green: #131328;
+  --tint-pink: #231218;
+  --tint-yellow: #211b0e;
 }
 
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-sunken: var(--surface-sunken);
+  --color-surface-obsidian: var(--surface-obsidian);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
 
-  --color-brand-purple: #8c67ce;
-  --color-brand-purple-strong: #7a54be;
+  --color-brand-purple: #8b67ce;
+  --color-brand-purple-strong: #754fbe;
   --color-brand-purple-text: var(--brand-purple-text);
-  --color-brand-green: #15ad41;
+
+  --color-brand-indigo: #6a67ce;
+  --color-brand-indigo-strong: #5653b8;
+  --color-brand-indigo-text: var(--brand-indigo-text);
+
+  /* Kept aliased to brand-indigo / brand-coral / brand-amber so existing routes stay harmonious */
+  --color-brand-green: #6a67ce;
   --color-brand-green-text: var(--brand-green-text);
-  --color-brand-pink: #fc5a78;
+
+  --color-brand-pink: #fc636b;
+  --color-brand-coral: #fc636b;
   --color-brand-pink-text: var(--brand-pink-text);
-  --color-brand-yellow: #fbca00;
+
+  --color-brand-yellow: #fbbc05;
+  --color-brand-amber: #fbbc05;
   --color-brand-yellow-text: var(--brand-yellow-text);
-  --color-brand-band: #2a1850;
+
+  --color-brand-band: #160f29;
   --color-tint-purple: var(--tint-purple);
   --color-tint-green: var(--tint-green);
   --color-tint-pink: var(--tint-pink);
   --color-tint-yellow: var(--tint-yellow);
 
-  /* --font-geist and --font-sinhala come from next/font (lib/fonts.ts). Sinhala
-     glyphs fall through to Noto Sans Sinhala via its unicode-range. */
   --font-sans: var(--font-geist), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-display: var(--font-display), var(--font-geist), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 html {
@@ -84,7 +102,12 @@ html.dark {
   color-scheme: dark;
 }
 
-/* In-page links land below the fixed navbar (82px tall incl. its top gap) */
+/* Display typography helper */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* In-page links land cleanly below the floating navbar */
 [id] {
   scroll-margin-top: 6.5rem;
 }
@@ -93,7 +116,6 @@ html.dark {
   html {
     scroll-behavior: auto;
   }
-  /* Entrance animations (data-enter) show their finished state at once */
   [data-enter] {
     opacity: 1 !important;
     transform: none !important;
@@ -109,21 +131,85 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle square grid behind the page */
+/* Refined architectural dot-matrix + soft studio light wash (replaces spreadsheet square grid) */
 .bg-studio-grid {
-  background-image:
-    linear-gradient(to right, #e7e7ee 1px, transparent 1px),
-    linear-gradient(to bottom, #e7e7ee 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-image: radial-gradient(rgba(139, 103, 206, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 html.dark .bg-studio-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(139, 103, 206, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Horizontal scrollers without a visible scrollbar */
+/* Signature GOGO tri-spectrum gradient (extracted from Gogo Logo Puple.png) */
+.bg-gogo-spectrum {
+  background-image: linear-gradient(90deg, #8b67ce 0%, #6a67ce 36%, #fc636b 70%, #fbbc05 100%);
+}
+
+.text-gogo-spectrum {
+  background-image: linear-gradient(95deg, #8b67ce 0%, #6a67ce 34%, #fc636b 68%, #fbbc05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tactile range slider styling */
+input[type="range"].gogo-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].gogo-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+}
+input[type="range"].gogo-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #8b67ce;
+  box-shadow: 0 4px 14px rgba(139, 103, 206, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+input[type="range"].gogo-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 20px rgba(139, 103, 206, 0.65);
+}
+input[type="range"].gogo-range::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #8b67ce;
+  box-shadow: 0 4px 14px rgba(139, 103, 206, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-x 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -141,15 +227,15 @@ html.dark .bg-studio-grid {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(140, 103, 206, 0.35);
+  background: rgba(139, 103, 206, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(140, 103, 206, 0.65);
+  background: rgba(139, 103, 206, 0.65);
 }
 
 ::selection {
-  background: rgba(140, 103, 206, 0.35);
+  background: rgba(139, 103, 206, 0.28);
   color: inherit;
 }

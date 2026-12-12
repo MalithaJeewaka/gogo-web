@@ -4,29 +4,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  // Labels may wrap on phones (long Sinhala labels), never on wider screens
-  "inline-flex items-center justify-center gap-2 text-center leading-tight whitespace-normal sm:whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "group/btn relative inline-flex items-center justify-center gap-2 text-center leading-tight whitespace-normal sm:whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-[#18181B] text-white hover:bg-[#27272A] shadow-[0_10px_28px_rgba(24,24,27,0.16)] dark:bg-white dark:text-[#060609] dark:hover:bg-zinc-100 dark:shadow-[0_0_28px_rgba(255,255,255,0.14)]",
+          "bg-[#1B1B1B] text-white hover:bg-[#2A2636] shadow-[0_12px_32px_rgba(27,27,27,0.18)] hover:shadow-[0_16px_38px_rgba(139,103,206,0.28)] dark:bg-white dark:text-[#08070D] dark:hover:bg-[#F3EEFF] dark:shadow-[0_0_32px_rgba(139,103,206,0.25)]",
         violet:
-          // #7A54BE keeps white text above 4.5:1 (the brand #8C67CE is 4.25:1)
-          "bg-[#7A54BE] text-white hover:bg-[#6B4BAE] shadow-[0_10px_28px_rgba(140,103,206,0.32)]",
+          "bg-[#754FBE] text-white hover:bg-[#6641AD] shadow-[0_12px_30px_rgba(139,103,206,0.36)] hover:shadow-[0_16px_38px_rgba(139,103,206,0.48)]",
         secondary:
-          "bg-white text-[#18181B] border border-zinc-200 hover:bg-zinc-100 hover:border-zinc-300 dark:bg-[#14141D] dark:text-zinc-100 dark:border-white/10 dark:hover:bg-[#1C1C28] dark:hover:border-white/20",
+          "bg-surface-raised text-ink border border-line hover:border-[#8B67CE]/45 hover:bg-surface-sunken shadow-[0_4px_16px_rgba(27,27,27,0.04)]",
         ghost:
-          "text-zinc-600 hover:text-[#18181B] hover:bg-zinc-900/[0.06] dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.06]",
+          "text-ink-muted hover:text-ink hover:bg-ink/[0.05] dark:hover:bg-white/[0.07]",
         outline:
-          "bg-white text-[#18181B] border border-zinc-200 hover:border-[#8C67CE]/60 dark:bg-[#14141D] dark:text-zinc-100 dark:border-white/10 dark:hover:border-[#8C67CE]/60 dark:hover:text-white",
+          "bg-surface-raised text-ink border border-line hover:border-[#8B67CE]/60",
         lightOnDark:
-          "bg-white text-[#060609] hover:bg-zinc-100 shadow-[0_8px_28px_rgba(255,255,255,0.16)]",
+          "bg-white text-[#1B1B1B] hover:bg-[#F5F1FD] shadow-[0_12px_36px_rgba(139,103,206,0.35)]",
       },
       size: {
         sm: "min-h-9 px-4 py-1.5 text-xs",
         md: "min-h-11 px-6 py-2 text-sm",
-        lg: "min-h-12 px-7 py-2.5 text-[15px] font-semibold",
+        lg: "min-h-12 px-7 py-2.5 text-[15px]",
         icon: "h-10 w-10",
       },
     },
@@ -50,7 +48,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
-        // Edge's autofill adds fdprocessedid to buttons before React hydrates
         suppressHydrationWarning
         {...props}
       />

@@ -1,12 +1,12 @@
 import { Clapperboard, GalleryHorizontal, Image as ImageIcon, Smartphone } from "lucide-react";
 import type { PostType } from "@/lib/i18n";
 
-/** How each kind of social post looks in the content calendars (fill + readable icon colour). */
+/** Social post styles strictly using the 4 GOGO logo colours (#8B67CE, #FC636B, #FBBC05, #6A67CE). */
 export const POST_STYLE: Record<PostType, { icon: React.ComponentType<{ className?: string }>; cls: string }> = {
-  carousel: { icon: GalleryHorizontal, cls: "bg-brand-purple-strong text-white" },
-  reel: { icon: Clapperboard, cls: "bg-[#C2455C] text-white" },
-  post: { icon: ImageIcon, cls: "bg-brand-yellow text-[#18181B]" },
-  story: { icon: Smartphone, cls: "bg-[#0E7A3A] text-white" },
+  carousel: { icon: GalleryHorizontal, cls: "bg-[#8B67CE] text-white" },
+  reel: { icon: Clapperboard, cls: "bg-[#FC636B] text-[#1B1B1B]" },
+  post: { icon: ImageIcon, cls: "bg-[#FBBC05] text-[#1B1B1B]" },
+  story: { icon: Smartphone, cls: "bg-[#6A67CE] text-white" },
 };
 
 /** A sample week: which day gets which post. */

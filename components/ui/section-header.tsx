@@ -1,38 +1,59 @@
 import React from "react";
+import { TriDots } from "@/components/ui/brand-primitives";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
-  /** @deprecated Eyebrow pills were removed (brief 4.3). Still accepted, never rendered, so off-page sections compile. */
   eyebrow?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
+  dark?: boolean;
   className?: string;
-  /** id for the heading, so the section can use aria-labelledby. */
   headingId?: string;
 }
 
-/**
- * Section title and one supporting sentence. No eyebrow pill and no scroll
- * animation (brief 4.3 and the motion budget): the heading states the point.
- */
 export function SectionHeader({
+  eyebrow,
   title,
   description,
   align = "left",
+  dark = false,
   className,
   headingId,
 }: SectionHeaderProps) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+      {eyebrow && (
+        <div className={cn("mb-3.5 flex items-center gap-2", align === "center" && "justify-center")}>
+          <TriDots size="sm" />
+          <span
+            className={cn(
+              "font-mono text-xs font-semibold uppercase tracking-[0.14em]",
+              dark ? "text-[#CBB6F8]" : "text-brand-purple-text"
+            )}
+          >
+            {eyebrow}
+          </span>
+        </div>
+      )}
       <h2
         id={headingId}
-        className="text-3xl font-bold tracking-[-0.03em] text-ink text-balance sm:text-4xl lg:text-[44px] lg:leading-[1.08]"
+        className={cn(
+          "font-display text-3xl font-extrabold tracking-[-0.04em] text-balance sm:text-4xl lg:text-[46px] lg:leading-[1.06]",
+          dark ? "text-white" : "text-ink"
+        )}
       >
         {title}
       </h2>
       {description && (
-        <p className="mt-3 text-base leading-relaxed text-ink-muted sm:text-lg">{description}</p>
+        <p
+          className={cn(
+            "mt-3 text-base leading-relaxed sm:text-[17px]",
+            dark ? "text-white/70" : "text-ink-muted"
+          )}
+        >
+          {description}
+        </p>
       )}
     </div>
   );
