@@ -109,16 +109,17 @@ export function SelectedWorkSection() {
       )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-6 sm:flex-row-reverse sm:items-end sm:justify-between">
           <SectionHeader
             eyebrow="Selected Work"
             title="Built to ship. Designed to convert."
             description="A visual snapshot of client deployments and studio prototypes across software, AI, web, and brand."
+            className="text-right"
           />
           <Link
             href="/solutions"
             className={cn(
-              "inline-flex items-center gap-1.5 self-start sm:self-end rounded-full px-4 py-2 text-xs font-semibold transition-colors",
+              "inline-flex items-center gap-1.5 self-end sm:self-end rounded-full px-4 py-2 text-xs font-semibold transition-colors",
               isDark
                 ? "bg-[#0F0F16] text-zinc-200 hover:bg-[#171722]"
                 : "bg-[#F3F3F8] text-[#18181B] hover:bg-[#E9E9F2]"
