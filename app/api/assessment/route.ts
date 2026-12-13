@@ -10,7 +10,17 @@ interface AssessmentPayload {
   currentMethod?: string;
   biggestChallenge?: string;
   preferredSolution?: string;
+  /** "What do you need help with?" choices (see NeedKey in lib/i18n.ts). */
+  needs?: unknown;
+  /** Older single-choice field, still accepted. */
+  need?: string;
+  /** ISO country of the phone number's calling code, e.g. "LK". */
+  country?: string;
+  locale?: string;
 }
+
+const NEED_VALUES = new Set(["presence", "ai", "website", "software", "branding", "unsure"]);
+const REQUEST_TYPES = new Set(["free-check", "assessment"]);
 
 function sanitizeText(value: unknown, maxLength = 500): string {
   if (typeof value !== "string") return "";
@@ -30,31 +40,37 @@ export async function POST(request: NextRequest) {
     const email = sanitizeText(raw.email, 160);
     const currentMethod = sanitizeText(raw.currentMethod, 160);
     const biggestChallenge = sanitizeText(raw.biggestChallenge, 1500);
-    const preferredSolution = sanitizeText(raw.preferredSolution, 160);
+    const preferredSolution = sanitizeText(raw.preferredSolution, 300);
     const requestType =
-      raw.requestType === "demo" ? "demo" : "assessment";
+      typeof raw.requestType === "string" && REQUEST_TYPES.has(raw.requestType)
+        ? raw.requestType
+        : "free-check";
+    const requested = Array.isArray(raw.needs) ? raw.needs : raw.need ? [raw.need] : [];
+    const needs = [
+      ...new Set(requested.filter((n): n is string => typeof n === "string" && NEED_VALUES.has(n))),
+    ];
+    if (!needs.length) needs.push("unsure");
+    const country =
+      typeof raw.country === "string" && /^[A-Z]{2}$/.test(raw.country) ? raw.country : "";
+    const locale = raw.locale === "si" ? "si" : "en";
 
-    if (
-      !fullName ||
-      !companyName ||
-      !contactNumber ||
-      !email ||
-      !biggestChallenge
-    ) {
+    // Only a name and a way to call back are required. Email is optional.
+    if (!fullName || !contactNumber) {
       return NextResponse.json(
-        { error: "Please complete all required fields before submitting." },
+        { error: "Please add your name and a phone number so we can reach you." },
         { status: 400 }
       );
     }
 
-    if (!emailRegex.test(email)) {
+    if (email && !emailRegex.test(email)) {
       return NextResponse.json(
         { error: "Please enter a valid business or personal email address." },
         { status: 400 }
       );
     }
 
-    if (contactNumber.replace(/\D/g, "").length < 7) {
+    const phoneDigits = contactNumber.replace(/\D/g, "").length;
+    if (phoneDigits < 7 || phoneDigits > 15) {
       return NextResponse.json(
         { error: "Please provide a valid contact or WhatsApp number." },
         { status: 400 }
@@ -72,10 +88,13 @@ export async function POST(request: NextRequest) {
       companyName,
       industry,
       contactNumber,
+      country,
       email,
       currentMethod,
       biggestChallenge,
       preferredSolution,
+      needs,
+      locale,
     };
 
     if (process.env.ASSESSMENT_WEBHOOK_URL) {
@@ -92,7 +111,7 @@ export async function POST(request: NextRequest) {
       {
         ok: true,
         referenceId,
-        message: "Assessment request received securely.",
+        message: "Request received.",
       },
       { status: 201 }
     );

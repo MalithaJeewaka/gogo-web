@@ -1,90 +1,102 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 import ElectricLogo from "@/components/ui/ElectricLogo";
-import { useDemoModal } from "@/components/layout/demo-modal-context";
+import { WhatsAppLink } from "@/components/ui/contact-links";
+import { Magnetic, StudioPill } from "@/components/ui/brand-primitives";
+import { useFreeCheck } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
-import { useTheme } from "@/components/layout/theme-context";
 
 export function FinalCtaSection() {
-  const { openDemoModal } = useDemoModal();
-  const { t } = useLocaleCurrency();
-  const { theme } = useTheme();
+  const { openFreeCheck } = useFreeCheck();
+  const { t, locale } = useLocaleCurrency();
 
   return (
-    <section className="relative min-h-[540px] sm:min-h-[620px] flex items-center overflow-hidden bg-[#FAFAFC] text-[#18181B] dark:bg-black dark:text-white py-28 sm:py-36">
-      {/* Background studio grid */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-studio-grid" aria-hidden="true" />
-      {/* Full-width interactive ElectricLogo background */}
-      <div className="absolute inset-0 z-0 w-full h-full">
+    <section
+      aria-labelledby="final-cta-title"
+      className="relative flex min-h-[540px] items-center overflow-hidden bg-[#120C22] py-24 text-white sm:min-h-[620px] sm:py-32"
+    >
+      {/* Ambient Brand Spectrum Horizon */}
+      <div
+        className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-96 rounded-full bg-[#8B67CE]/30 blur-[130px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-36 right-1/4 h-72 w-80 rounded-full bg-[#FC636B]/20 blur-[130px]"
+        aria-hidden="true"
+      />
+
+      {/* Interactive Cursor-Reactive Electric GOGO Outline */}
+      <div className="absolute inset-0 z-0" aria-hidden="true">
         <ElectricLogo
-          src="/references/Gogo_Logo_Dark_Purple.webp"
-          color={theme === "dark" ? "#ecc7ff" : "#8C67CE"}
-          glowColor="#8C67CE"
-          scale={0.72}
-          intensity={0.9}
+          src="/brand/gogo-logo-trace.png"
+          color="#E6D8FF"
+          glowColor="#8B67CE"
+          scale={0.74}
+          intensity={0.92}
           glow={1.15}
           thickness={1.5}
           strands={4}
           bend={0.6}
-          crackle={1.5}
+          crackle={1.35}
           arcs={1}
-          flicker={0.55}
+          flicker={0.45}
           fill={0.03}
-          speed={2.4}
+          speed={2.1}
           interactive
-          cursorIntensity={0.85}
-          cursorRadius={130}
-          theme={theme}
+          cursorIntensity={0.9}
+          cursorRadius={140}
+          theme="dark"
         />
       </div>
 
-      {/* Subtle atmospheric contrast vignette + top/bottom edge fades */}
+      {/* Radial Readability Veil */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(250,250,252,0.78)_0%,rgba(250,250,252,0.35)_55%,rgba(250,250,252,0.92)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.35)_55%,rgba(0,0,0,0.88)_100%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(18,12,34,0.80)_0%,rgba(18,12,34,0.38)_55%,rgba(18,12,34,0.88)_100%)]"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-[#FAFAFC] dark:from-black to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-[#FAFAFC] dark:from-black to-transparent"
-        aria-hidden="true"
-      />
+
+      {/* Top Spectrum Hairline */}
+      <div className="bg-gogo-spectrum pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] opacity-80" aria-hidden="true" />
 
       <div className="pointer-events-none relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        {/* Four GOGO Service Signature Dots */}
-        <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full bg-[#18181B]/75 px-4 py-1.5 backdrop-blur-md">
-          <span className="h-2 w-2 rounded-full bg-[#FBCA00]" />
-          <span className="h-2 w-2 rounded-full bg-[#8C67CE]" />
-          <span className="h-2 w-2 rounded-full bg-[#15AD41]" />
-          <span className="h-2 w-2 rounded-full bg-[#FC5A78]" />
-          <span className="ml-1 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-200">
-            {t.finalCta.eyebrow}
-          </span>
+        <div className="mb-5 flex justify-center">
+          <StudioPill dark>
+            {locale === "si" ? "GOGO DIGITAL LABS · අරඹමු" : "GOGO DIGITAL LABS · LET'S BUILD"}
+          </StudioPill>
         </div>
 
-        <h2 className="text-4xl font-bold tracking-[-0.04em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-6xl lg:leading-[1.05]">
+        <h2
+          id="final-cta-title"
+          className="font-display text-balance text-4xl font-extrabold tracking-[-0.045em] text-white sm:text-6xl lg:leading-[1.04]"
+        >
           {t.finalCta.title}
         </h2>
-        <p className="mt-5 text-lg text-zinc-200 drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)] sm:text-xl">
-          {t.finalCta.subtitle}
-        </p>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-[#E6DFF7] sm:text-xl">{t.finalCta.subtitle}</p>
 
-        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Button variant="lightOnDark" size="lg" asChild>
-            <Link href="#assessment">
-              {t.finalCta.primary}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-          <Button variant="violet" size="lg" onClick={() => openDemoModal()}>
-            {t.finalCta.secondary}
-          </Button>
+        <div className="pointer-events-auto mt-10 flex flex-col items-center gap-4">
+          <Magnetic>
+            <button
+              suppressHydrationWarning
+              type="button"
+              onClick={() => openFreeCheck()}
+              className="group/fcta inline-flex min-h-13 cursor-pointer items-center gap-3 rounded-full bg-white pl-7 pr-2.5 text-[15px] font-extrabold text-[#1B1B1B] shadow-[0_18px_50px_rgba(139,103,206,0.45)] transition-all hover:bg-[#F5F1FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B67CE]"
+            >
+              <span>{t.freeCheck.button}</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#8B67CE] text-white transition-transform duration-200 group-hover/fcta:rotate-45">
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
+          </Magnetic>
+
+          <p className="flex flex-wrap items-center justify-center gap-x-2 text-sm text-white/75">
+            <span>{t.finalCta.whatsappLine}</span>
+            <WhatsAppLink
+              className="font-semibold text-white underline-offset-4 hover:underline"
+              iconClassName="text-[#25D366]"
+            />
+          </p>
         </div>
       </div>
     </section>

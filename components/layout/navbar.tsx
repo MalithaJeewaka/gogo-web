@@ -1,87 +1,105 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
-  ArrowRight,
-  Briefcase,
-  Building2,
+  ArrowUpRight,
+  BadgeCheck,
+  Calculator,
   ChevronDown,
-  Cpu,
-  Factory,
+  Columns2,
   Globe,
-  GraduationCap,
-  HardHat,
-  Layers,
-  Leaf,
   Menu,
   Moon,
-  Navigation,
-  ShoppingBag,
-  Sparkles,
-  Store,
   Sun,
-  Truck,
-  UtensilsCrossed,
-  Workflow,
+  Sunrise,
   Wrench,
   X,
 } from "lucide-react";
 import { GogoLogo } from "@/components/ui/gogo-logo";
-import { Button } from "@/components/ui/button";
-import { useDemoModal } from "@/components/layout/demo-modal-context";
+import { TriDots } from "@/components/ui/brand-primitives";
+import { useFreeCheck } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useTheme } from "@/components/layout/theme-context";
-import { productsData } from "@/lib/products-data";
-import { industriesData } from "@/lib/industries-data";
+import { useUiState } from "@/components/layout/ui-state";
+import { LocaleSwitchLink } from "@/components/layout/locale-switch-link";
+import {
+  homeHref,
+  homeSectionHref,
+  navGroups,
+  pageHref,
+  sectionIds,
+  type NavGroupKey,
+} from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
-type MegaMenuKey = "products" | "industries" | null;
+const icons = { SplitSquareHorizontal: Columns2, Wrench, Sunrise, Calculator, BadgeCheck };
 
-const productIcons = { Store, Layers, Truck, Cpu, Workflow, Sparkles };
-const industryIcons = {
-  ShoppingBag,
-  Truck,
-  Building2,
-  Factory,
-  HardHat,
-  UtensilsCrossed,
-  Navigation,
-  Globe,
-  GraduationCap,
-  Wrench,
-  Leaf,
-  Briefcase,
+const itemSwatches: Record<string, string> = {
+  beforeAfter: "bg-[#8B67CE]/15 text-[#8B67CE]",
+  fourThings: "bg-[#6A67CE]/15 text-[#6A67CE]",
+  morningMessage: "bg-[#FBBC05]/20 text-[#B88200] dark:text-[#FBBC05]",
+  savings: "bg-[#FC636B]/16 text-[#D64550] dark:text-[#FC636B]",
+  ourWork: "bg-[#8B67CE]/15 text-[#8B67CE]",
 };
 
+const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple";
+
+type Category = NavGroupKey | "howWeWork" | "careers" | "contact";
+
+const sectionToCategory: Record<string, Category | undefined> = {
+  [sectionIds.beforeAfter]: "whatWeFix",
+  [sectionIds.whatWeFix]: "whatWeFix",
+  [sectionIds.morningMessage]: "whatWeFix",
+  [sectionIds.savings]: "results",
+  [sectionIds.ourWork]: "results",
+  [sectionIds.howWeWork]: "howWeWork",
+  [sectionIds.freeCheck]: "contact",
+};
+
+function useScrollSpy() {
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  useEffect(() => {
+    const targets = Object.values(sectionIds)
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    if (targets.length < 3) return;
+    const visible = new Map<string, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) visible.set(e.target.id, e.isIntersecting);
+        const current = targets.find((t) => visible.get(t.id));
+        setActiveSection(current ? current.id : null);
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+  return activeSection;
+}
+
+const linkBase =
+  "relative inline-flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13.5px] font-semibold transition-colors hover:text-ink";
+
 export function Navbar() {
-  const pathname = usePathname();
-  const { openDemoModal } = useDemoModal();
-  const { locale, t, currency, toggleCurrency } = useLocaleCurrency();
+  const { openFreeCheck } = useFreeCheck();
+  const { locale, t, currency, setCurrency, toggleCurrency } = useLocaleCurrency();
   const { theme, toggleTheme } = useTheme();
-  const [menuState, setMenuState] = useState<{
-    menu: MegaMenuKey;
-    mobile: boolean;
-    path: string;
-  }>({ menu: null, mobile: false, path: pathname });
+  const { menuOpen: mobileOpen, setMenuOpen: setMobileOpen } = useUiState();
+  const [openGroup, setOpenGroup] = useState<NavGroupKey | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<NavGroupKey | null>("whatWeFix");
   const [scrolled, setScrolled] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Partial<Record<NavGroupKey, HTMLButtonElement | null>>>({});
+  const panelRef = useRef<HTMLDivElement>(null);
+  const baseId = useId();
+  const activeSection = useScrollSpy();
+  const activeCategory = activeSection ? sectionToCategory[activeSection] : undefined;
 
-  const activeMenu = menuState.path === pathname ? menuState.menu : null;
-  const mobileOpen = menuState.path === pathname ? menuState.mobile : false;
-
-  const setActiveMenu = (menu: MegaMenuKey) =>
-    setMenuState((prev) => ({ ...prev, menu, path: pathname }));
-
-  const setMobileOpen = (updater: boolean | ((prev: boolean) => boolean)) =>
-    setMenuState((prev) => {
-      const currentMobile = prev.path === pathname ? prev.mobile : false;
-      const nextMobile =
-        typeof updater === "function" ? updater(currentMobile) : updater;
-      return { ...prev, mobile: nextMobile, path: pathname };
-    });
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -90,351 +108,481 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const closeGroup = useCallback(
+    (returnFocus: boolean) => {
+      const current = openGroup;
+      setOpenGroup(null);
+      if (current && returnFocus) triggerRefs.current[current]?.focus();
+    },
+    [openGroup]
+  );
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuState((prev) => ({ ...prev, menu: null, mobile: false }));
-      }
+      if (e.key !== "Escape") return;
+      if (openGroup) closeGroup(true);
+      if (mobileOpen) setMobileOpen(false);
     };
-    const onClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setMenuState((prev) => ({ ...prev, menu: null }));
-      }
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenGroup(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onClickOutside);
+    document.addEventListener("pointerdown", onPointerDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, []);
+  }, [openGroup, mobileOpen, closeGroup, setMobileOpen]);
 
-  const toggleMenu = (key: MegaMenuKey) => {
-    setMenuState((prev) => {
-      const currentMenu = prev.path === pathname ? prev.menu : null;
-      return {
-        ...prev,
-        menu: currentMenu === key ? null : key,
-        path: pathname,
-      };
+  const focusPanelItem = (index: number | "first" | "last") => {
+    requestAnimationFrame(() => {
+      const items = panelRef.current?.querySelectorAll<HTMLElement>("[data-nav-item]");
+      if (!items?.length) return;
+      const i = index === "first" ? 0 : index === "last" ? items.length - 1 : index;
+      items[(i + items.length) % items.length]?.focus();
     });
   };
 
-  const homePrefix = locale === "si" ? "/si" : "/";
-  const anchorPrefix = locale === "si" ? "/si" : "";
+  const onTriggerKeyDown = (key: NavGroupKey) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpenGroup(key);
+      focusPanelItem("first");
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setOpenGroup(key);
+      focusPanelItem("last");
+    }
+  };
+
+  const onPanelKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("[data-nav-item]") ?? []);
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      focusPanelItem(i + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      focusPanelItem(i - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      focusPanelItem("first");
+    } else if (e.key === "End") {
+      e.preventDefault();
+      focusPanelItem("last");
+    } else if (e.key === "Tab") {
+      setOpenGroup(null);
+    }
+  };
+
+  const simpleLinks: { key: Category; href: string; label: string }[] = [
+    { key: "howWeWork", href: homeSectionHref(locale, sectionIds.howWeWork), label: t.nav.howWeWork },
+    { key: "careers", href: pageHref(locale, "/careers"), label: t.nav.careers },
+    { key: "contact", href: homeSectionHref(locale, sectionIds.freeCheck), label: t.nav.contact },
+  ];
+
+  const currentGroup = navGroups.find((g) => g.key === openGroup);
+
+  const [panelLeft, setPanelLeft] = useState<number | null>(null);
+  useEffect(() => {
+    if (!openGroup) return;
+    const trigger = triggerRefs.current[openGroup];
+    const bar = navRef.current;
+    if (!trigger || !bar) return;
+    const tr = trigger.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    setPanelLeft(tr.left + tr.width / 2 - b.left);
+  }, [openGroup]);
 
   return (
-    <header
-      ref={navRef}
-      className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none"
-    >
-      <div
-        className={cn(
-          "mx-auto max-w-7xl rounded-full border transition-all duration-300 pointer-events-auto",
-          scrolled || activeMenu
-            ? "border-zinc-200/80 bg-white/88 shadow-[0_18px_50px_rgba(24,24,27,0.12)] backdrop-blur-2xl dark:border-white/12 dark:bg-[#0B0B11]/88 dark:shadow-[0_18px_50px_rgba(0,0,0,0.65)]"
-            : "border-zinc-200/60 bg-white/70 backdrop-blur-xl dark:border-white/8 dark:bg-[#0B0B11]/65"
-        )}
-      >
-        <div className="flex h-16 items-center justify-between px-4 sm:px-6">
-          <Link
-            href={homePrefix}
-            className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C67CE]"
-            onClick={() => setActiveMenu(null)}
-          >
-            <GogoLogo size="sm" variant={theme === "dark" ? "dark" : "light"} />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav
-            aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 text-[13px] font-medium text-zinc-600 dark:text-zinc-300"
-          >
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div ref={navRef} className="pointer-events-auto relative mx-auto max-w-7xl">
+        <div
+          className={cn(
+            "relative overflow-hidden rounded-full border transition-all duration-300",
+            scrolled || openGroup
+              ? "border-black/[0.08] bg-white/88 shadow-[0_18px_50px_rgba(27,27,27,0.10)] backdrop-blur-2xl dark:border-white/12 dark:bg-[#0E0C18]/88 dark:shadow-[0_20px_54px_rgba(0,0,0,0.68)]"
+              : "border-black/[0.05] bg-white/72 backdrop-blur-xl dark:border-white/[0.07] dark:bg-[#0E0C18]/68"
+          )}
+        >
+          <div className="flex h-15 items-center justify-between gap-2 px-4 sm:h-16 sm:px-5">
             <Link
-              href={homePrefix}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-zinc-900/[0.06] hover:text-[#18181B] dark:hover:bg-white/[0.07] dark:hover:text-white"
+              href={homeHref(locale)}
+              aria-label={t.nav.homeAria}
+              className={cn("flex shrink-0 items-center rounded-lg transition-transform hover:scale-[1.015]", focusRing)}
             >
-              {t.nav.home}
+              <GogoLogo size="sm" eager />
             </Link>
 
-            <Link
-              href={`${anchorPrefix}/#simulator`}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-zinc-900/[0.06] hover:text-[#18181B] dark:hover:bg-white/[0.07] dark:hover:text-white"
+            {/* Desktop navigation pill rail */}
+            <nav
+              aria-label={t.nav.primaryAria}
+              className="hidden items-center gap-0.5 rounded-full bg-surface-sunken/70 p-1 text-ink-muted ring-1 ring-black/[0.04] lg:flex dark:bg-white/[0.04] dark:ring-white/[0.06]"
             >
-              {t.nav.simulator}
-            </Link>
+              {navGroups.map((group) => {
+                const open = openGroup === group.key;
+                const active = activeCategory === group.key;
+                const highlighted = open || active;
+                return (
+                  <button
+                    suppressHydrationWarning
+                    key={group.key}
+                    ref={(el) => {
+                      triggerRefs.current[group.key] = el;
+                    }}
+                    type="button"
+                    aria-expanded={open}
+                    aria-haspopup="true"
+                    aria-controls={`${baseId}-${group.key}`}
+                    onClick={() => setOpenGroup(open ? null : group.key)}
+                    onKeyDown={onTriggerKeyDown(group.key)}
+                    className={cn(
+                      linkBase,
+                      "cursor-pointer gap-1",
+                      focusRing,
+                      highlighted && "text-ink"
+                    )}
+                  >
+                    {highlighted && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-surface-raised shadow-[0_2px_10px_rgba(139,103,206,0.14)] ring-1 ring-[#8B67CE]/20"
+                      />
+                    )}
+                    {t.nav.groups[group.key]}
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180 text-[#8B67CE]")}
+                    />
+                  </button>
+                );
+              })}
+              {simpleLinks.map((link) => {
+                const active = activeCategory === link.key;
+                return (
+                  <Link
+                    key={link.key}
+                    href={link.href}
+                    aria-current={active ? "location" : undefined}
+                    className={cn(linkBase, focusRing, active && "text-ink")}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-surface-raised shadow-[0_2px_10px_rgba(139,103,206,0.14)] ring-1 ring-[#8B67CE]/20"
+                      />
+                    )}
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
 
-            <button
-              type="button"
-              onClick={() => toggleMenu("products")}
-              aria-expanded={activeMenu === "products"}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors cursor-pointer",
-                activeMenu === "products"
-                  ? "bg-zinc-900/10 text-[#18181B] dark:bg-white/10 dark:text-white"
-                  : "hover:bg-zinc-900/[0.06] hover:text-[#18181B] dark:hover:bg-white/[0.07] dark:hover:text-white"
-              )}
-            >
-              {t.nav.products}
-              <ChevronDown
+            {/* Controls + Signature CTA */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <button
+                suppressHydrationWarning
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === "dark" ? t.nav.toLight : t.nav.toDark}
+                title={theme === "dark" ? t.nav.toLight : t.nav.toDark}
                 className={cn(
-                  "h-3.5 w-3.5 transition-transform duration-200",
-                  activeMenu === "products" && "rotate-180 text-[#8C67CE]"
-                )}
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => toggleMenu("industries")}
-              aria-expanded={activeMenu === "industries"}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors cursor-pointer",
-                activeMenu === "industries"
-                  ? "bg-zinc-900/10 text-[#18181B] dark:bg-white/10 dark:text-white"
-                  : "hover:bg-zinc-900/[0.06] hover:text-[#18181B] dark:hover:bg-white/[0.07] dark:hover:text-white"
-              )}
-            >
-              {t.nav.industries}
-              <ChevronDown
-                className={cn(
-                  "h-3.5 w-3.5 transition-transform duration-200",
-                  activeMenu === "industries" && "rotate-180 text-[#8C67CE]"
-                )}
-              />
-            </button>
-
-            <Link
-              href={`${anchorPrefix}/#roi-calculator`}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-zinc-900/[0.06] hover:text-[#18181B] dark:hover:bg-white/[0.07] dark:hover:text-white"
-            >
-              {t.nav.roi}
-            </Link>
-
-            <Link
-              href={`${anchorPrefix}/#assessment`}
-              className="rounded-full px-3.5 py-2 transition-colors hover:bg-zinc-900/[0.06] hover:text-[#18181B] dark:hover:bg-white/[0.07] dark:hover:text-white"
-            >
-              {t.nav.contact}
-            </Link>
-          </nav>
-
-          {/* Theme, Language (EN/සිං), Currency (LKR/USD), Demo CTA */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-zinc-900/[0.04] text-zinc-700 transition-colors hover:bg-zinc-900/[0.08] dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-200 dark:hover:bg-white/10 cursor-pointer"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-3.5 w-3.5 text-[#FBCA00]" />
-              ) : (
-                <Moon className="h-3.5 w-3.5 text-[#8C67CE]" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleCurrency}
-              title="Toggle Sri Lanka LKR / International USD"
-              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-900/[0.04] px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-700 transition-colors hover:bg-zinc-900/[0.08] dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-200 dark:hover:bg-white/10 cursor-pointer"
-            >
-              <Globe className="h-3 w-3 text-[#8C67CE]" />
-              {currency === "LKR" ? "LKR Rs." : "USD $"}
-            </button>
-
-            <div className="inline-flex rounded-full border border-zinc-200 bg-zinc-900/[0.04] p-0.5 text-[11px] font-semibold dark:border-white/10 dark:bg-white/[0.05]">
-              <Link
-                href="/"
-                className={cn(
-                  "rounded-full px-2.5 py-1 transition-colors",
-                  locale === "en"
-                    ? "bg-[#18181B] text-white dark:bg-white dark:text-[#060609]"
-                    : "text-zinc-600 hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white"
+                  "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface-sunken/70 text-ink transition-colors hover:border-[#8B67CE]/45 sm:h-10 sm:w-10",
+                  focusRing
                 )}
               >
-                EN
-              </Link>
-              <Link
-                href="/si"
+                <Sun className="hidden h-4 w-4 text-[#FBBC05] dark:block" aria-hidden="true" />
+                <Moon className="block h-4 w-4 text-[#8B67CE] dark:hidden" aria-hidden="true" />
+              </button>
+
+              <button
+                suppressHydrationWarning
+                type="button"
+                onClick={toggleCurrency}
+                title={t.nav.currencyToggleTitle}
+                aria-label={`${t.nav.currency}: ${currency === "LKR" ? t.nav.currencyLkr : t.nav.currencyUsd}`}
                 className={cn(
-                  "rounded-full px-2.5 py-1 transition-colors",
-                  locale === "si"
-                    ? "bg-[#8C67CE] text-white"
-                    : "text-zinc-600 hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white"
+                  "hidden h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface-sunken/70 px-3 font-mono text-xs font-semibold text-ink transition-colors hover:border-[#8B67CE]/45 sm:inline-flex lg:hidden xl:inline-flex",
+                  focusRing
                 )}
               >
-                සිං
-              </Link>
+                <Globe className="h-3.5 w-3.5 text-[#8B67CE]" aria-hidden="true" />
+                {currency === "LKR" ? "LKR" : "USD"}
+              </button>
+
+              <div
+                role="group"
+                aria-label={t.nav.languageAria}
+                className="inline-flex rounded-full border border-line bg-surface-sunken/70 p-0.5 text-xs font-semibold"
+              >
+                {(["en", "si"] as const).map((lng) => (
+                  <LocaleSwitchLink
+                    key={lng}
+                    target={lng}
+                    hrefLang={lng}
+                    lang={lng === "si" && locale === "en" ? undefined : lng}
+                    aria-current={locale === lng ? "true" : undefined}
+                    title={t.nav.langTitles[lng]}
+                    className={cn(
+                      "inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2.5 transition-all sm:h-9 sm:min-w-9",
+                      focusRing,
+                      locale === lng
+                        ? "bg-[#1B1B1B] text-white shadow-xs dark:bg-white dark:text-[#1B1B1B]"
+                        : "text-ink-muted hover:text-ink"
+                    )}
+                  >
+                    {t.nav.langLabels[lng]}
+                  </LocaleSwitchLink>
+                ))}
+              </div>
+
+              <button
+                suppressHydrationWarning
+                type="button"
+                onClick={() => openFreeCheck()}
+                className={cn(
+                  "group/cta hidden h-10 cursor-pointer items-center gap-2 rounded-full bg-[#1B1B1B] pl-4 pr-2 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(27,27,27,0.16)] transition-all hover:bg-[#272235] hover:shadow-[0_12px_28px_rgba(139,103,206,0.3)] sm:inline-flex dark:bg-white dark:text-[#1B1B1B] dark:hover:bg-[#F3EEFF]",
+                  focusRing
+                )}
+              >
+                <span>{t.nav.freeCheck}</span>
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#8B67CE] text-white transition-transform duration-200 group-hover/cta:rotate-45">
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </button>
+
+              <button
+                suppressHydrationWarning
+                type="button"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-nav"
+                className={cn(
+                  "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface-sunken/70 text-ink lg:hidden",
+                  focusRing
+                )}
+              >
+                {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              </button>
             </div>
-
-            <Button
-              variant="primary"
-              size="sm"
-              className="hidden sm:inline-flex"
-              onClick={() => openDemoModal()}
-            >
-              {t.nav.bookDemo}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label="Toggle navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white hover:bg-white/10 lg:hidden cursor-pointer"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
           </div>
+
+          {/* Live GOGO Spectrum Scroll Progress Hairline */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX, transformOrigin: "0% 50%" }}
+            className={cn(
+              "bg-gogo-spectrum pointer-events-none absolute inset-x-0 bottom-0 h-[2px] transition-opacity duration-300",
+              scrolled ? "opacity-100" : "opacity-0"
+            )}
+          />
         </div>
-      </div>
 
-      {/* Desktop Mega Menus */}
-      <AnimatePresence>
-        {activeMenu && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.985 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="mx-auto mt-2.5 hidden max-w-6xl rounded-3xl border border-zinc-200 bg-white/95 p-6 shadow-[0_30px_90px_rgba(24,24,27,0.14)] backdrop-blur-2xl dark:border-white/12 dark:bg-[#0B0B12]/95 dark:shadow-[0_30px_90px_rgba(0,0,0,0.85)] lg:block pointer-events-auto"
-          >
-            {activeMenu === "products" && (
-              <div className="grid grid-cols-3 gap-3">
-                {productsData.map((product) => {
-                  const Icon = productIcons[product.iconName];
+        {/* Desktop floating glass dropdown */}
+        <AnimatePresence>
+          {currentGroup && (
+            <motion.div
+              key={currentGroup.key}
+              ref={panelRef}
+              id={`${baseId}-${currentGroup.key}`}
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.12 } }}
+              onKeyDown={onPanelKeyDown}
+              style={panelLeft !== null ? { left: panelLeft } : undefined}
+              className="absolute left-1/2 top-full mt-2.5 hidden w-[25rem] -translate-x-1/2 rounded-[26px] border border-line bg-white/95 p-2.5 shadow-[0_28px_80px_rgba(27,27,27,0.14)] backdrop-blur-2xl dark:bg-[#110E1C]/95 dark:shadow-[0_28px_80px_rgba(0,0,0,0.85)] lg:block"
+            >
+              <div className="mb-1.5 flex items-center justify-between px-3 pt-1">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                  {t.nav.groups[currentGroup.key]}
+                </span>
+                <TriDots size="xs" />
+              </div>
+              <ul className="space-y-1">
+                {currentGroup.items.map((item) => {
+                  const Icon = icons[item.icon];
+                  const copy = t.nav.items[item.key];
+                  const active = activeSection === item.id;
                   return (
-                    <Link
-                      key={product.slug}
-                      href={`/products/${product.slug}`}
-                      onClick={() => setActiveMenu(null)}
-                      className="group rounded-2xl bg-[#F4F4F8] p-4 transition-all hover:bg-[#EAEAF2] dark:bg-[#14141E] dark:hover:bg-[#1B1B28]"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900/[0.06] text-[#8C67CE] dark:bg-white/[0.06] dark:text-[#D8C4FF]">
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <span className="rounded-full bg-zinc-900/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-zinc-600 dark:bg-white/[0.06] dark:text-zinc-300">
-                          {product.status}
+                    <li key={item.key}>
+                      <Link
+                        data-nav-item
+                        href={homeSectionHref(locale, item.id)}
+                        aria-current={active ? "location" : undefined}
+                        onClick={() => setOpenGroup(null)}
+                        className={cn(
+                          "group flex items-center gap-3 rounded-2xl p-2.5 transition-colors hover:bg-surface-sunken",
+                          focusRing,
+                          active && "bg-surface-sunken"
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105",
+                            itemSwatches[item.key] ?? "bg-[#8B67CE]/15 text-[#8B67CE]"
+                          )}
+                        >
+                          <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                      </div>
-                      <h4 className="mt-3 text-sm font-semibold text-[#18181B] group-hover:text-[#8C67CE] dark:text-white dark:group-hover:text-[#D8C4FF]">
-                        {product.shortName}
-                      </h4>
-                      <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 line-clamp-1">
-                        {product.tagline}
-                      </p>
-                    </Link>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[14.5px] font-bold text-ink">{copy.label}</span>
+                          <span className="block truncate text-[12.5px] text-ink-muted">{copy.description}</span>
+                        </span>
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
                   );
                 })}
-              </div>
-            )}
+              </ul>
+              {currentGroup.key === "results" && (
+                <div className="mt-2 flex items-center justify-between gap-3 border-t border-line px-3 pt-2.5 xl:hidden">
+                  <span className="text-[12.5px] font-medium text-ink-muted">{t.nav.showMoneyIn}</span>
+                  <div className="inline-flex rounded-full bg-surface-sunken p-0.5 font-mono text-xs font-semibold">
+                    {(["LKR", "USD"] as const).map((c) => (
+                      <button
+                        suppressHydrationWarning
+                        key={c}
+                        type="button"
+                        data-nav-item
+                        aria-pressed={currency === c}
+                        onClick={() => setCurrency(c)}
+                        className={cn(
+                          "inline-flex h-8 min-w-12 cursor-pointer items-center justify-center rounded-full px-3",
+                          focusRing,
+                          currency === c ? "bg-[#1B1B1B] text-white dark:bg-white dark:text-[#1B1B1B]" : "text-ink-muted"
+                        )}
+                      >
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-            {activeMenu === "industries" && (
-              <div className="grid grid-cols-4 gap-2.5">
-                {industriesData.map((ind) => {
-                  const Icon = industryIcons[ind.iconName];
+        {/* Mobile menu */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.nav
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.15 } }}
+              id="mobile-nav"
+              aria-label={t.nav.primaryAria}
+              className="mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[28px] border border-line bg-white/96 p-3 shadow-2xl backdrop-blur-2xl dark:bg-[#110E1C]/96 lg:hidden"
+            >
+              <div className="flex flex-col gap-1">
+                {navGroups.map((group) => {
+                  const expanded = mobileGroup === group.key;
+                  const panelId = `${baseId}-m-${group.key}`;
                   return (
-                    <Link
-                      key={ind.slug}
-                      href={`/industries/${ind.slug}`}
-                      onClick={() => setActiveMenu(null)}
-                      className="group flex items-center gap-3 rounded-xl bg-[#F4F4F8] p-3 transition-all hover:bg-[#EAEAF2] dark:bg-[#14141E] dark:hover:bg-[#1B1B28]"
-                    >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900/[0.06] text-[#8C67CE] dark:bg-white/[0.06] dark:text-[#D8C4FF]">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <p className="truncate text-xs font-semibold text-[#18181B] group-hover:text-[#8C67CE] dark:text-white dark:group-hover:text-[#D8C4FF]">
-                        {ind.shortName}
-                      </p>
-                    </Link>
+                    <div key={group.key}>
+                      <button
+                        suppressHydrationWarning
+                        type="button"
+                        aria-expanded={expanded}
+                        aria-controls={panelId}
+                        onClick={() => setMobileGroup(expanded ? null : group.key)}
+                        className={cn(
+                          "flex min-h-12 w-full cursor-pointer items-center justify-between rounded-xl px-4 text-base font-bold text-ink hover:bg-surface-sunken",
+                          focusRing
+                        )}
+                      >
+                        {t.nav.groups[group.key]}
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={cn("h-5 w-5 transition-transform duration-200", expanded && "rotate-180 text-[#8B67CE]")}
+                        />
+                      </button>
+                      <ul id={panelId} hidden={!expanded} className="mb-1 ml-2 border-l border-line pl-2">
+                        {group.items.map((item) => {
+                          const Icon = icons[item.icon];
+                          const copy = t.nav.items[item.key];
+                          return (
+                            <li key={item.key}>
+                              <Link
+                                href={homeSectionHref(locale, item.id)}
+                                onClick={() => setMobileOpen(false)}
+                                aria-current={activeSection === item.id ? "location" : undefined}
+                                className={cn(
+                                  "flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-semibold text-ink hover:bg-surface-sunken",
+                                  focusRing
+                                )}
+                              >
+                                <Icon className="h-4 w-4 shrink-0 text-[#8B67CE]" aria-hidden="true" />
+                                <span>
+                                  {copy.label}
+                                  <span className="block text-[12.5px] font-normal text-ink-muted">
+                                    {copy.description}
+                                  </span>
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
                   );
                 })}
-              </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-h-[82vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:border-white/12 dark:bg-[#0B0B12]/95 lg:hidden pointer-events-auto"
-          >
-            <div className="flex flex-col gap-1.5">
-              <Link
-                href={homePrefix}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
-              >
-                {t.nav.home}
-              </Link>
-              <Link
-                href={`${anchorPrefix}/#simulator`}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
-              >
-                {t.nav.simulator}
-              </Link>
-              <Link
-                href={`${anchorPrefix}/#products`}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
-              >
-                {t.nav.products}
-              </Link>
-              <Link
-                href={`${anchorPrefix}/#industries`}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
-              >
-                {t.nav.industries}
-              </Link>
-              <Link
-                href={`${anchorPrefix}/#roi-calculator`}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06]"
-              >
-                {t.nav.roi}
-              </Link>
+                {simpleLinks.map((link) => (
+                  <Link
+                    key={link.key}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "flex min-h-12 items-center rounded-xl px-4 text-base font-bold text-ink hover:bg-surface-sunken",
+                      focusRing
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
 
-              <div className="mt-2 flex items-center justify-between rounded-xl bg-white/[0.05] px-3.5 py-2.5">
-                <span className="text-xs font-medium text-zinc-400">Currency</span>
+                <div className="mt-2 flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-surface-sunken px-4 py-2">
+                  <span className="text-sm font-medium text-ink-muted">{t.nav.currency}</span>
+                  <button
+                    suppressHydrationWarning
+                    type="button"
+                    onClick={toggleCurrency}
+                    title={t.nav.currencyToggleTitle}
+                    className={cn(
+                      "min-h-10 cursor-pointer rounded-full bg-surface-raised px-4 font-mono text-xs font-bold text-ink ring-1 ring-line",
+                      focusRing
+                    )}
+                  >
+                    {currency === "LKR" ? t.nav.currencyLkr : t.nav.currencyUsd}
+                  </button>
+                </div>
+
                 <button
+                  suppressHydrationWarning
                   type="button"
-                  onClick={toggleCurrency}
-                  className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-white cursor-pointer"
-                >
-                  {currency === "LKR" ? "Sri Lanka (LKR)" : "International (USD)"}
-                </button>
-              </div>
-
-              <div className="mt-3">
-                <Button
-                  variant="primary"
-                  size="md"
-                  className="w-full"
                   onClick={() => {
                     setMobileOpen(false);
-                    openDemoModal();
+                    openFreeCheck();
                   }}
+                  className={cn(
+                    "mt-3 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#754FBE] px-5 text-[15px] font-semibold text-white shadow-[0_10px_28px_rgba(139,103,206,0.34)]",
+                    focusRing
+                  )}
                 >
-                  {t.nav.bookDemo}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+                  {t.nav.freeCheck}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }

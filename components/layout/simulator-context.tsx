@@ -1,8 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
+import type { ServiceKey } from "@/lib/i18n";
 
-export type ServiceKey = "web" | "ai" | "software" | "branding";
+export type { ServiceKey };
 
 interface SimulatorContextValue {
   activeService: ServiceKey;
@@ -27,7 +28,7 @@ export function SimulatorProvider({ children }: { children: React.ReactNode }) {
     setActiveService(service);
     if (typeof document !== "undefined") {
       document
-        .getElementById("simulator")
+        .getElementById("before-after")
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };

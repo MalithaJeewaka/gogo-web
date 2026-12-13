@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-black/75 backdrop-blur-md transition-opacity",
+      "fixed inset-0 z-50 bg-zinc-900/40 backdrop-blur-sm dark:bg-black/75",
       className
     )}
     {...props}
@@ -25,26 +25,42 @@ const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
+interface DialogContentProps
+  extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+  closeLabel?: string;
+}
+
+/**
+ * Phones: full-width bottom sheet (flex column, so callers can make the body
+ * scroll and keep a footer visible). sm and up: centred panel.
+ * Light and dark styles follow the `dark` class on <html> (the portal renders inside it).
+ */
 const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  DialogContentProps
+>(({ className, children, closeLabel = "Close", ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-white/12 bg-[#0C0C12] p-6 sm:p-8 shadow-[0_32px_90px_rgba(0,0,0,0.85)] focus:outline-none max-h-[90vh] overflow-y-auto",
+        "fixed z-50 flex flex-col overflow-hidden border focus:outline-none",
+        "border-zinc-200 bg-white text-zinc-900 shadow-[0_24px_60px_rgba(24,24,27,0.18)]",
+        "dark:border-white/12 dark:bg-[#14141E] dark:text-zinc-100 dark:shadow-[0_32px_90px_rgba(0,0,0,0.85)]",
+        // Phone: bottom sheet
+        "inset-x-0 bottom-0 max-h-[92dvh] rounded-t-3xl",
+        // sm+: centred dialog
+        "sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[94vw] sm:max-w-2xl sm:max-h-[90dvh] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl",
         className
       )}
       {...props}
     >
       {children}
       <DialogPrimitive.Close
-        className="absolute right-5 top-5 rounded-full bg-white/[0.06] p-2 text-zinc-400 hover:bg-white/12 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#8C67CE] cursor-pointer"
-        aria-label="Close dialog"
+        className="absolute right-3 top-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C67CE] dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
+        aria-label={closeLabel}
       >
-        <X className="h-4 w-4" />
+        <X className="h-5 w-5" aria-hidden="true" />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>
@@ -65,7 +81,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-xl font-semibold tracking-tight text-white",
+      "text-xl font-semibold tracking-tight text-zinc-900 dark:text-white",
       className
     )}
     {...props}
@@ -79,7 +95,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-zinc-400", className)}
+    className={cn("text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400", className)}
     {...props}
   />
 ));

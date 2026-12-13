@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useLayoutEffect, useSyncExternalStore } from "react";
 
 export type ThemeMode = "dark" | "light";
 
@@ -13,40 +13,68 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 const STORAGE_KEY = "gogo-theme";
+const THEME_EVENT = "gogo-theme-change";
+
+function readStoredTheme(): ThemeMode | null {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return stored === "light" || stored === "dark" ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(mode: ThemeMode) {
+  const root = document.documentElement;
+  root.classList.toggle("dark", mode === "dark");
+  root.style.colorScheme = mode;
+}
+
+// The source of truth is the class on <html>, set before paint by ThemeScript.
+function subscribe(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(THEME_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+const getSnapshot = (): ThemeMode =>
+  document.documentElement.classList.contains("dark") ? "dark" : "light";
+
+// The server can't know the visitor's theme. Anything theme-dependent in JS
+// re-renders after hydration; colours themselves come from CSS (dark: variants).
+const getServerSnapshot = (): ThemeMode => "dark";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      try {
-        const stored = window.localStorage.getItem(STORAGE_KEY);
-        if (stored === "light" || stored === "dark") {
-          setThemeState(stored);
-          document.documentElement.classList.toggle("dark", stored === "dark");
-          document.documentElement.style.colorScheme = stored;
-        }
-      } catch {
-        // Ignore storage errors
-      }
-    });
-    return () => cancelAnimationFrame(id);
+  // React's dev-mode remount resets <html> attributes; re-apply before paint.
+  useLayoutEffect(() => {
+    const stored = readStoredTheme();
+    const mode =
+      stored ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    if (getSnapshot() !== mode) {
+      applyTheme(mode);
+      window.dispatchEvent(new Event(THEME_EVENT));
+    }
   }, []);
 
-  const setTheme = (next: ThemeMode) => {
-    setThemeState(next);
-    if (typeof document !== "undefined") {
-      document.documentElement.classList.toggle("dark", next === "dark");
-      document.documentElement.style.colorScheme = next;
-    }
+  const setTheme = useCallback((next: ThemeMode) => {
+    applyTheme(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignore storage errors
+      // Storage can be unavailable (private mode); the class still applies.
     }
-  };
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }, []);
 
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+  const toggleTheme = useCallback(
+    () => setTheme(getSnapshot() === "dark" ? "light" : "dark"),
+    [setTheme]
+  );
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>

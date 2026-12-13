@@ -6,7 +6,6 @@ import React, {
   useContext,
   useSyncExternalStore,
 } from "react";
-import { usePathname } from "next/navigation";
 import {
   type CurrencyCode,
   detectVisitorCurrency,
@@ -62,13 +61,17 @@ function getServerCurrencySnapshot(): CurrencyCode {
   return "LKR";
 }
 
+/**
+ * The locale comes from the root layout (app/(en) or app/(si)), not from the URL,
+ * so pages with unknown dynamic params can still be prerendered.
+ */
 export function LocaleCurrencyProvider({
+  locale,
   children,
 }: {
+  locale: Locale;
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-  const locale: Locale = pathname?.startsWith("/si") ? "si" : "en";
   const t = dictionaries[locale];
 
   const currency = useSyncExternalStore(

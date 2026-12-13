@@ -1,17 +1,22 @@
+import type { Locale } from "@/lib/i18n";
+
 export const companyConfig = {
   name: "GOGO Digital Labs",
   shortName: "GOGO",
-  tagline: "Engineering Intelligent Businesses.",
+  tagline: "Build smarter. Grow faster.",
   description:
-    "A Sri Lankan technology company engineering advanced business software, enterprise platforms, intelligent automation, and digital transformation systems.",
-  location: "Colombo, Sri Lanka",
+    "GOGO Digital Labs builds AI automation, custom software, websites, digital marketing and branding that help businesses save time and win more customers. Based in Sri Lanka, working with businesses worldwide.",
+  location: "Sri Lanka",
   contact: {
-    email: "hello@gogodigitallabs.com",
-    phone: "+94 77 000 0000",
-    whatsappNumber: "94770000000",
-    whatsappDisplay: "+94 77 000 0000",
-    whatsappPrefill:
-      "Hello GOGO Digital Labs, I would like to discuss a software solution or book a free business demonstration.",
+    email: "gogodigitallabs@gmail.com",
+    phone: "+94 74 354 8826",
+    phoneHref: "tel:+94743548826",
+    whatsappNumber: "94743548826",
+    whatsappDisplay: "+94 74 354 8826",
+    whatsappPrefill: {
+      en: "Hello GOGO, I'd like a free business check for my business.",
+      si: "ආයුබෝවන් GOGO, මගේ ව්‍යාපාරයට නොමිලේ ව්‍යාපාර පරීක්ෂාවක් ලබාගන්න කැමතියි.",
+    },
   },
   social: {
     facebook: "https://facebook.com/gogodigitallabs",
@@ -24,9 +29,15 @@ export const companyConfig = {
   },
 } as const;
 
-export function getWhatsAppUrl(customMessage?: string): string {
+/** wa.me link; the prefilled message follows the visitor's locale unless one is given. */
+export function getWhatsAppUrl(customMessage?: string, locale: Locale = "en"): string {
   const message = encodeURIComponent(
-    customMessage ?? companyConfig.contact.whatsappPrefill
+    customMessage ?? companyConfig.contact.whatsappPrefill[locale]
   );
   return `https://wa.me/${companyConfig.contact.whatsappNumber}?text=${message}`;
+}
+
+export function getMailtoUrl(subject?: string): string {
+  const query = subject ? `?subject=${encodeURIComponent(subject)}` : "";
+  return `mailto:${companyConfig.contact.email}${query}`;
 }

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { features } from "@/lib/features";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -128,12 +129,15 @@ export function IndustriesSection() {
                       </div>
                     </div>
 
-                    <Button variant="primary" size="md" asChild>
-                      <Link href={`/industries/${activeIndustry.slug}`}>
-                        {t.industries.openBlueprint}
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    </Button>
+                    {/* Hidden while features.industryPages is false */}
+                    {features.industryPages && (
+                      <Button variant="primary" size="md" asChild>
+                        <Link href={`/industries/${activeIndustry.slug}`}>
+                          {t.industries.openBlueprint}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </Button>
+                    )}
                   </div>
 
                   <div className="lg:col-span-5 rounded-2xl bg-[#171722] p-5 shadow-xs space-y-2.5">

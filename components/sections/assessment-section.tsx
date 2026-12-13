@@ -1,280 +1,266 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, CheckCircle2, MessageSquare, ShieldCheck } from "lucide-react";
-import { SectionHeader } from "@/components/ui/section-header";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { industriesData } from "@/lib/industries-data";
-import { productsData } from "@/lib/products-data";
-import { getWhatsAppUrl } from "@/lib/company";
+import { Mascot } from "@/components/ui/mascot";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { WhatsAppLink } from "@/components/ui/contact-links";
+import { Reveal, StudioPill, TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
+import {
+  NeedPicker,
+  PhoneField,
+  formErrorClass,
+  formInputClass,
+  formLabelClass,
+  needsPayload,
+  phoneError,
+  useGuessedCountry,
+} from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
+import type { NeedKey } from "@/lib/i18n";
+import { getWhatsAppUrl } from "@/lib/company";
+import { composePhone, countryByIso } from "@/lib/countries";
+import { sectionIds } from "@/lib/navigation";
+
+type FieldKey = "fullName" | "phone" | "companyName" | "email";
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function AssessmentSection() {
-  const { t } = useLocaleCurrency();
-  const [formState, setFormState] = useState({
-    fullName: "",
-    companyName: "",
-    industry: industriesData[0].name,
-    contactNumber: "",
-    email: "",
-    currentMethod: "Spreadsheets & Manual Ledgers",
-    biggestChallenge: "",
-    preferredSolution: productsData[0].name,
-  });
+  const { t, locale } = useLocaleCurrency();
+  const f = t.freeCheck;
+  const s = t.freeCheckSection;
+  const guessedCountry = useGuessedCountry();
 
+  const [values, setValues] = useState({ fullName: "", phone: "", companyName: "", email: "", challenge: "" });
+  const [pickedCountry, setPickedCountry] = useState<string | null>(null);
+  const [needs, setNeeds] = useState<NeedKey[]>([]);
+  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const country = pickedCountry ?? guessedCountry;
+  const dial = countryByIso(country).dial;
+
+  const set = (key: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setValues((v) => ({ ...v, [key]: e.target.value }));
+
+  const validate = () => {
+    const next: Partial<Record<FieldKey, string>> = {};
+    if (!values.fullName.trim()) next.fullName = f.errors.name;
+    const phoneProblem = phoneError(dial, values.phone, f.errors);
+    if (phoneProblem) next.phone = phoneProblem;
+    if (!values.companyName.trim()) next.companyName = f.errors.business;
+    if (values.email.trim() && !emailRegex.test(values.email.trim())) next.email = f.errors.email;
+    return next;
+  };
+
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    const found = validate();
+    setErrors(found);
+    setFormError(null);
+    const first = (Object.keys(found) as FieldKey[])[0];
+    if (first) {
+      document.getElementById(`fs-${first}`)?.focus();
+      return;
+    }
+    const contactNumber = composePhone(dial, values.phone);
     setSubmitting(true);
-    setError(null);
-
     try {
-      const response = await fetch("/api/assessment", {
+      const res = await fetch("/api/assessment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          requestType: "assessment",
-          ...formState,
+          requestType: "free-check",
+          fullName: values.fullName.trim(),
+          companyName: values.companyName.trim(),
+          contactNumber,
+          country,
+          email: values.email.trim(),
+          biggestChallenge: values.challenge.trim(),
+          ...needsPayload(needs),
+          locale,
         }),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        setError(data.error || "Please verify all required fields.");
-      } else {
-        setSubmittedRef(data.referenceId || "GOGO-ASSESS");
-      }
+      if (!res.ok) setFormError(f.errors.generic);
+      else setSentTo(contactNumber);
     } catch {
-      setError("Network error. Please contact us via WhatsApp.");
+      setFormError(f.errors.network);
     } finally {
       setSubmitting(false);
     }
   };
 
-  const fieldClass =
-    "w-full rounded-xl bg-[#171722] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8C67CE]";
+  const field = (key: FieldKey) => ({
+    id: `fs-${key}`,
+    "aria-invalid": errors[key] ? true : undefined,
+    "aria-describedby": errors[key] ? `fs-${key}-error` : undefined,
+  });
+  const errorText = (key: FieldKey) =>
+    errors[key] ? (
+      <p id={`fs-${key}-error`} className={formErrorClass}>
+        {errors[key]}
+      </p>
+    ) : null;
 
   return (
-    <section id="assessment" className="relative bg-[#060609] py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[36px] bg-[#0F0F16] p-6 sm:p-12">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5 space-y-6">
-              <SectionHeader
-                eyebrow={t.assessment.eyebrow}
-                title={t.assessment.title}
-                description={t.assessment.subtitle}
+    <section id={sectionIds.freeCheck} aria-labelledby="fc-section-title" className="relative overflow-hidden py-20 sm:py-28">
+      <SectionAtmosphere variant="launchpad" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="grid grid-cols-1 overflow-hidden rounded-[36px] border border-line bg-surface-raised shadow-[0_28px_80px_rgba(20,17,31,0.10)] lg:grid-cols-12">
+            {/* Left Obsidian Studio Invitation */}
+            <div className="relative flex flex-col justify-between overflow-hidden bg-[#13101F] p-7 text-white sm:p-10 lg:col-span-5 lg:p-12">
+              <div
+                className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#8B67CE]/30 blur-[100px]"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#FC636B]/20 blur-[95px]"
+                aria-hidden="true"
               />
 
-              <div className="rounded-2xl bg-[#171722] p-5 shadow-xs space-y-3">
-                <p className="text-xs font-semibold text-white">
-                  Prefer instant messaging?
-                </p>
-                <Button variant="secondary" size="md" className="w-full" asChild>
-                  <a
-                    href={getWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="!bg-[#15AD41] !text-white hover:!opacity-90"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    {t.assessment.whatsapp}
-                  </a>
-                </Button>
+              <div className="relative z-10 space-y-5">
+                <StudioPill dark>
+                  {locale === "si" ? "නොමිලේ ව්‍යාපාර පරීක්ෂාව" : "FREE SYSTEM BLUEPRINT"}
+                </StudioPill>
+
+                <h2
+                  id="fc-section-title"
+                  className="font-display text-3xl font-extrabold tracking-[-0.04em] text-white sm:text-4xl lg:leading-[1.08]"
+                >
+                  {s.title}
+                </h2>
+                <p className="text-base leading-relaxed text-white/70">{s.subtitle}</p>
+
+                <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur-md">
+                  <p className="text-xs font-medium text-white/65">{s.whatsappPrefix}</p>
+                  <WhatsAppLink
+                    className="mt-1 text-base font-bold text-white underline-offset-4 hover:underline"
+                    iconClassName="h-5 w-5 text-[#25D366]"
+                  />
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-8 hidden items-end justify-between pt-4 lg:flex">
+                <TriDots size="md" />
+                <Mascot
+                  size="md"
+                  alt={t.mascot.alt}
+                  tapLabel={t.mascot.tapAria}
+                  tips={[t.mascot.formTip]}
+                  showTipInitially
+                  bubbleSide="left"
+                />
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              {submittedRef ? (
-                <div className="rounded-3xl bg-[#171722] p-10 text-center shadow-xs space-y-4">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#15AD41]" />
-                  <span className="inline-block rounded-full bg-[#15AD41]/12 px-3 py-1 font-mono text-xs font-semibold text-[#15AD41]">
-                    REF: {submittedRef}
+            {/* Right Clean Studio Form */}
+            <div className="p-6 sm:p-10 lg:col-span-7 lg:p-12">
+              {sentTo ? (
+                <div className="flex h-full flex-col items-center justify-center space-y-4 py-8 text-center" role="status">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#8B67CE]/15 text-[#8B67CE]">
+                    <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                   </span>
-                  <h3 className="text-2xl font-bold text-white">
-                    Assessment Request Confirmed
-                  </h3>
-                  <p className="text-sm text-zinc-400">
-                    Thank you, {formState.fullName}. Our team will contact you shortly.
+                  <h3 className="font-display text-2xl font-extrabold text-ink">{f.successTitle}</h3>
+                  <p className="text-base text-ink-muted">
+                    {f.successBody.split("{phone}")[0]}
+                    <span className="whitespace-nowrap font-semibold text-ink">{sentTo}</span>
+                    {f.successBody.split("{phone}")[1]}
                   </p>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => setSubmittedRef(null)}
-                  >
-                    Submit Another
-                  </Button>
+                  <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+                    <a
+                      href={getWhatsAppUrl(undefined, locale)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1B1B1B] px-6 text-[15px] font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple dark:bg-white dark:text-[#1B1B1B]"
+                    >
+                      <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                      {f.whatsappNow}
+                    </a>
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      onClick={() => {
+                        setSentTo(null);
+                        setNeeds([]);
+                        setValues({ fullName: "", phone: "", companyName: "", email: "", challenge: "" });
+                      }}
+                    >
+                      {s.sendAnother}
+                    </Button>
+                  </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {error && (
-                    <div className="rounded-xl bg-[#FC5A78]/12 px-4 py-3 text-xs font-medium text-[#FDA4AF]">
-                      {error}
+                <form onSubmit={onSubmit} noValidate className="space-y-5">
+                  {formError && (
+                    <div role="alert" className="rounded-xl border border-[#FC636B]/40 bg-[#FC636B]/10 px-4 py-3 text-sm font-medium text-brand-pink-text">
+                      {formError}
                     </div>
                   )}
-
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="assess-name" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                        Full name *
-                      </label>
-                      <input
-                        id="assess-name"
-                        type="text"
-                        required
-                        value={formState.fullName}
-                        onChange={(e) =>
-                          setFormState((s) => ({ ...s, fullName: e.target.value }))
-                        }
-                        placeholder="Dilshan Fernando"
-                        className={fieldClass}
-                      />
+                      <label htmlFor="fs-fullName" className={formLabelClass}>{f.nameLabel}</label>
+                      <input suppressHydrationWarning type="text" autoComplete="name" required value={values.fullName} onChange={set("fullName")} placeholder={f.namePlaceholder} className={formInputClass} {...field("fullName")} />
+                      {errorText("fullName")}
                     </div>
                     <div>
-                      <label htmlFor="assess-company" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                        Company name *
-                      </label>
-                      <input
-                        id="assess-company"
-                        type="text"
-                        required
-                        value={formState.companyName}
-                        onChange={(e) =>
-                          setFormState((s) => ({ ...s, companyName: e.target.value }))
-                        }
-                        placeholder="Lanka Retail (Pvt) Ltd"
-                        className={fieldClass}
+                      <label htmlFor="fs-companyName" className={formLabelClass}>{f.businessLabel}</label>
+                      <input suppressHydrationWarning type="text" autoComplete="organization" required value={values.companyName} onChange={set("companyName")} placeholder={f.businessPlaceholder} className={formInputClass} {...field("companyName")} />
+                      {errorText("companyName")}
+                    </div>
+                    <div className="sm:col-span-2">
+                      <PhoneField
+                        idPrefix="fs"
+                        country={country}
+                        onCountryChange={setPickedCountry}
+                        value={values.phone}
+                        onChange={(phone) => setValues((v) => ({ ...v, phone }))}
+                        invalidProps={{
+                          "aria-invalid": errors.phone ? true : undefined,
+                          "aria-describedby": errors.phone ? "fs-phone-error" : undefined,
+                        }}
+                        error={errorText("phone")}
                       />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label htmlFor="fs-email" className={formLabelClass}>{f.emailLabel}</label>
+                      <input suppressHydrationWarning type="email" autoComplete="email" inputMode="email" value={values.email} onChange={set("email")} placeholder={f.emailPlaceholder} className={formInputClass} {...field("email")} />
+                      {errorText("email")}
                     </div>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="assess-industry" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                        Industry *
-                      </label>
-                      <select
-                        id="assess-industry"
-                        value={formState.industry}
-                        onChange={(e) =>
-                          setFormState((s) => ({ ...s, industry: e.target.value }))
-                        }
-                        className={fieldClass}
-                      >
-                        {industriesData.map((ind) => (
-                          <option key={ind.slug} value={ind.name}>
-                            {ind.name}
-                          </option>
-                        ))}
-                        <option value="Other">Other</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="assess-phone" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                        Contact number *
-                      </label>
-                      <input
-                        id="assess-phone"
-                        type="tel"
-                        required
-                        value={formState.contactNumber}
-                        onChange={(e) =>
-                          setFormState((s) => ({
-                            ...s,
-                            contactNumber: e.target.value,
-                          }))
-                        }
-                        placeholder="+94 77 123 4567"
-                        className={fieldClass}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="assess-email" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                        Email *
-                      </label>
-                      <input
-                        id="assess-email"
-                        type="email"
-                        required
-                        value={formState.email}
-                        onChange={(e) =>
-                          setFormState((s) => ({ ...s, email: e.target.value }))
-                        }
-                        placeholder="name@company.lk"
-                        className={fieldClass}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="assess-solution" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                        Preferred solution *
-                      </label>
-                      <select
-                        id="assess-solution"
-                        value={formState.preferredSolution}
-                        onChange={(e) =>
-                          setFormState((s) => ({
-                            ...s,
-                            preferredSolution: e.target.value,
-                          }))
-                        }
-                        className={fieldClass}
-                      >
-                        {productsData.map((p) => (
-                          <option key={p.slug} value={p.name}>
-                            {p.name}
-                          </option>
-                        ))}
-                        <option value="Web Development">Web Development</option>
-                        <option value="Branding">Branding</option>
-                      </select>
-                    </div>
-                  </div>
+                  <NeedPicker name="fs-need" value={needs} onChange={setNeeds} />
 
                   <div>
-                    <label htmlFor="assess-challenge" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                      Biggest business challenge *
-                    </label>
+                    <label htmlFor="fs-challenge" className={formLabelClass}>{s.challengeLabel}</label>
                     <textarea
-                      id="assess-challenge"
-                      required
-                      rows={3}
-                      value={formState.biggestChallenge}
-                      onChange={(e) =>
-                        setFormState((s) => ({
-                          ...s,
-                          biggestChallenge: e.target.value,
-                        }))
-                      }
-                      placeholder="Briefly describe your operational bottleneck..."
-                      className={fieldClass}
+                      id="fs-challenge"
+                      rows={2}
+                      value={values.challenge}
+                      onChange={set("challenge")}
+                      placeholder={s.challengePlaceholder}
+                      className={formInputClass}
+                      suppressHydrationWarning
                     />
                   </div>
 
-                  <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#B79CF0]" />
-                      Confidential &amp; secure
-                    </span>
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="lg"
-                      disabled={submitting}
-                    >
-                      {submitting ? "Submitting..." : t.assessment.submit}
-                      <ArrowRight className="h-4 w-4" />
+                  <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-xs text-ink-muted">{f.noObligation}</p>
+                    <Button type="submit" variant="violet" size="lg" disabled={submitting} className="min-h-12 w-full shrink-0 sm:w-auto">
+                      {submitting ? f.sending : f.submit}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </div>
                 </form>
               )}
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
