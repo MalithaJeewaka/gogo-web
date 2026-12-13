@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Globe2 } from "lucide-react";
 import { GogoLogo } from "@/components/ui/gogo-logo";
 import { TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { EmailLink, PhoneLink, WhatsAppLink } from "@/components/ui/contact-links";
 import { useFreeCheck } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
@@ -25,6 +26,8 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 overflow-hidden border-t border-line bg-surface-raised text-ink-muted dark:bg-[#08070D]">
+      <div className="pointer-events-none absolute inset-0 z-0 bg-studio-grid opacity-55 dark:opacity-45" aria-hidden="true" />
+      <SectionAtmosphere variant="launchpad" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pt-20 lg:pb-12">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand and contact */}

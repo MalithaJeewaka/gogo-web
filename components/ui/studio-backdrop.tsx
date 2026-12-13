@@ -8,6 +8,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
+import { useIsDesktop, useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,6 +20,9 @@ import { cn } from "@/lib/utils";
  */
 export function StudioBackdrop() {
   const reduce = useReducedMotion();
+  const isDesktop = useIsDesktop();
+  const finePointer = useMediaQuery("(pointer: fine)", false);
+  const showCursorLamp = isDesktop && finePointer && !reduce;
 
   const mouseX = useMotionValue(-900);
   const mouseY = useMotionValue(-900);
@@ -27,20 +31,19 @@ export function StudioBackdrop() {
   const cursorLamp = useMotionTemplate`radial-gradient(560px circle at ${lampX}px ${lampY}px, rgba(139, 103, 206, 0.09), transparent 70%)`;
 
   useEffect(() => {
-    if (reduce) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (!showCursorLamp) return;
     const onMove = (e: PointerEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [reduce, mouseX, mouseY]);
+  }, [showCursorLamp, mouseX, mouseY]);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <div className="bg-studio-grid absolute inset-0 opacity-65 dark:opacity-55" />
-      {!reduce && <motion.div style={{ background: cursorLamp }} className="absolute inset-0" />}
+      {showCursorLamp && <motion.div style={{ background: cursorLamp }} className="absolute inset-0" />}
       <div className="bg-studio-grain absolute inset-0 opacity-[0.03] dark:opacity-[0.045]" />
     </div>
   );

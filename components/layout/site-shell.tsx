@@ -12,14 +12,15 @@ import { Footer } from "@/components/layout/footer";
 import { StickyActionBar } from "@/components/layout/sticky-action-bar";
 import { StudioBackdrop } from "@/components/ui/studio-backdrop";
 import GlowCursor from "@/components/ui/GlowCursor";
-import { useMediaQuery } from "@/lib/use-media-query";
+import { useIsDesktop, useMediaQuery } from "@/lib/use-media-query";
 import type { Locale } from "@/lib/i18n";
 
 function CursorEffect() {
   const { theme } = useTheme();
+  const isDesktop = useIsDesktop();
   const finePointer = useMediaQuery("(pointer: fine)", false);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", true);
-  if (!finePointer || reducedMotion) return null;
+  if (!isDesktop || !finePointer || reducedMotion) return null;
   return (
     <div className="pointer-events-none fixed inset-0 z-[45]" aria-hidden="true">
       <GlowCursor
