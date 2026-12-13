@@ -9,6 +9,7 @@ import {
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import {
@@ -303,7 +304,9 @@ const SNAPS = [0, 50, 100];
 function CompareBeamStage({ service }: { service: ServiceKey }) {
   const { t } = useLocaleCurrency();
   const stageRef = useRef<HTMLDivElement>(null);
-  const split = useMotionValue(50);
+  const interactedRef = useRef(false);
+  const targetSplit = useMotionValue(50);
+  const split = useSpring(targetSplit, { stiffness: 300, damping: 32, mass: 0.45 });
   const [value, setValue] = useState(50);
   const [dragging, setDragging] = useState(false);
   const reduce = useReducedMotion();
@@ -313,47 +316,65 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
 
   // Gentle invitation sweep when first scrolled into view
   useEffect(() => {
-    if (!inView || reduce) return;
-    const controls = animate(split, [50, 32, 50], {
-      duration: 1.35,
+    if (!inView || reduce || interactedRef.current) return;
+    const controls = animate(targetSplit, [50, 34, 50], {
+      duration: 1.25,
       ease: [0.22, 1, 0.36, 1],
     });
     return () => controls.stop();
-  }, [inView, reduce, split]);
+  }, [inView, reduce, targetSplit]);
 
   const clip = useTransform(split, (v) => `inset(0 ${100 - v}% 0 0)`);
   const left = useMotionTemplate`${split}%`;
 
   const setTo = useCallback(
-    (v: number, smooth = true) => {
+    (v: number) => {
       const next = Math.max(0, Math.min(100, v));
-      if (smooth && !reduce) animate(split, next, { duration: 0.28, ease: [0.22, 1, 0.36, 1] });
-      else split.set(next);
+      targetSplit.set(next);
+      if (reduce) split.jump(next);
     },
-    [split, reduce]
+    [targetSplit, split, reduce]
   );
 
   const fromPointer = (clientX: number) => {
     const r = stageRef.current?.getBoundingClientRect();
     if (!r) return;
-    split.set(Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100)));
+    const next = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+    targetSplit.set(next);
+    if (reduce) split.jump(next);
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    interactedRef.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
     fromPointer(e.clientX);
   };
+
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "touch" && !reduce) {
+      interactedRef.current = true;
+      fromPointer(e.clientX);
+      return;
+    }
     if (dragging) fromPointer(e.clientX);
   };
+
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
     setDragging(false);
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
-    const v = split.get();
-    if (v < 14 || v > 86) {
-      setTo(SNAPS.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)));
+    if (e.pointerType === "touch") {
+      const v = targetSplit.get();
+      if (v < 14 || v > 86) {
+        setTo(SNAPS.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)));
+      }
+    }
+  };
+
+  const onPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "touch" && !dragging) {
+      setTo(50);
     }
   };
 
@@ -389,10 +410,11 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={onPointerLeave}
         className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[32px] border border-line shadow-[0_28px_80px_rgba(20,17,31,0.16)]"
       >
         {/* Base Layer: WITH GOGO (Obsidian luxury studio surface) */}
-        <div className="relative grid min-h-[380px] grid-cols-2 overflow-hidden bg-[#13101F] text-white">
+        <div className="relative z-0 grid min-h-[380px] grid-cols-2 overflow-hidden bg-[#13101F] text-white">
           <div
             className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full opacity-25 blur-[90px] transition-colors duration-500"
             style={{ backgroundColor: accentHex }}
@@ -411,7 +433,7 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
         {/* Clipped Top Layer: WITHOUT GOGO (Muted noisy slate surface) */}
         <motion.div
           style={{ clipPath: clip }}
-          className="pointer-events-none absolute inset-0 grid grid-cols-2 bg-[#ECE9F5] dark:bg-[#191625]"
+          className="pointer-events-none absolute inset-0 z-10 grid grid-cols-2 bg-[#ECE9F5] dark:bg-[#191625]"
         >
           <div className="flex items-center p-9 lg:p-11">
             <StageCopy service={service} side="before" />

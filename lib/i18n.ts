@@ -969,22 +969,21 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           title: "Discover and plan",
           when: "Days 1–3",
-          summary:
-            "We learn how your business works, find where technology will help most, and agree the scope, timeline and price.",
+          summary: "We spot bottlenecks and lock scope, timeline, and price.",
           gets: ["A short list of what's slowing you down", "A clear plan with scope, timeline and price"],
           yourPart: "Tell us how a normal week goes and what you want to achieve.",
         },
         {
           title: "Design and build",
           when: "Weekly",
-          summary: "We design and build in short cycles. Every week you try real screens, not slides.",
+          summary: "Weekly sprints where you test real working screens.",
           gets: ["Working screens to try each week", "Changes made from your feedback"],
           yourPart: "Try it and tell us what feels wrong.",
         },
         {
           title: "Launch and support",
           when: "After launch",
-          summary: "We test everything, launch, train your team and stay on hand for support.",
+          summary: "We ship, train your team, and stay on call.",
           gets: ["A tested launch with clear handover notes", "Training for your team, and support when you need it"],
           yourPart: "Use it every day. Call us when you need us.",
         },
