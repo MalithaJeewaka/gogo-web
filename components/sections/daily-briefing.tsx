@@ -7,7 +7,10 @@ import { Button } from "@/components/ui/button";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { Reveal, StudioPill } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
+import WebThreads from "@/components/ui/WebThreads";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
+import { useTheme } from "@/components/layout/theme-context";
+import { useIsDesktop } from "@/lib/use-media-query";
 import { sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +23,8 @@ type Phase = "typing" | "writing" | "done";
  */
 export function DailyBriefingSection() {
   const { t, locale, formatAmount } = useLocaleCurrency();
+  const { theme } = useTheme();
+  const isDesktop = useIsDesktop();
   const b = t.briefing;
   const reduce = useReducedMotion();
 
@@ -92,9 +97,29 @@ export function DailyBriefingSection() {
       className="relative overflow-hidden py-16 sm:py-24"
     >
       <SectionAtmosphere variant="dawn" />
+      {isDesktop && (
+        <div
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <WebThreads
+            preset="aurora"
+            colors={["#8B67CE", "#6A67CE"]}
+            lightMode={theme === "light"}
+            opacity={0.75}
+            spread={0.15}
+          />
+        </div>
+      )}
       <div ref={sectionRef} className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-[#13101F] p-6 text-white shadow-[0_32px_90px_rgba(19,16,31,0.28)] sm:p-12 lg:p-14">
+          <div className="relative overflow-hidden rounded-[36px] border border-white/12 bg-[#13101F]/65 p-6 text-white shadow-[0_32px_90px_rgba(19,16,31,0.28)] backdrop-blur-md sm:p-12 lg:p-14">
             {/* Ambient Brand Glows */}
             <div
               className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#8B67CE]/28 blur-[110px]"
