@@ -6,6 +6,7 @@ import { BatteryFull, Check, CheckCheck, RotateCcw, Signal, Sparkles, Wifi } fro
 import { Button } from "@/components/ui/button";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { Reveal, StudioPill } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -88,9 +89,10 @@ export function DailyBriefingSection() {
     <section
       id={sectionIds.morningMessage}
       aria-labelledby="briefing-title"
-      className="relative py-16 sm:py-24"
+      className="relative overflow-hidden py-16 sm:py-24"
     >
-      <div ref={sectionRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionAtmosphere variant="dawn" />
+      <div ref={sectionRef} className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-[#13101F] p-6 text-white shadow-[0_32px_90px_rgba(19,16,31,0.28)] sm:p-12 lg:p-14">
             {/* Ambient Brand Glows */}

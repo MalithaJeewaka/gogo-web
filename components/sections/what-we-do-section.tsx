@@ -25,6 +25,7 @@ import {
 import { SectionHeader } from "@/components/ui/section-header";
 import { POST_STYLE, SAMPLE_WEEK } from "@/components/ui/post-type";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { sectionIds } from "@/lib/navigation";
@@ -1202,7 +1203,12 @@ export function WhatWeDoSection() {
   const copy = t.whatWeFix;
 
   return (
-    <section id={sectionIds.whatWeFix} aria-labelledby="fix-title" className="relative py-20 sm:py-28">
+    <section
+      id={sectionIds.whatWeFix}
+      aria-labelledby="fix-title"
+      className="relative overflow-hidden py-20 sm:py-28"
+    >
+      <SectionAtmosphere variant="lab" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

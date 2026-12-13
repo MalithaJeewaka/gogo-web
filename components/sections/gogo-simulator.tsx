@@ -29,6 +29,7 @@ import {
 import { SectionHeader } from "@/components/ui/section-header";
 import { POST_STYLE, SAMPLE_WEEK } from "@/components/ui/post-type";
 import { Reveal, TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useSimulator } from "@/components/layout/simulator-context";
 import { sectionIds } from "@/lib/navigation";
@@ -518,8 +519,9 @@ export function GogoSimulatorSection() {
     <section
       id={sectionIds.beforeAfter}
       aria-labelledby="ba-title"
-      className="relative py-20 sm:py-28"
+      className="relative overflow-hidden py-20 sm:py-28"
     >
+      <SectionAtmosphere variant="shift" />
       <span id="simulator" className="absolute top-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

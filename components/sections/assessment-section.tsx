@@ -7,6 +7,7 @@ import { Mascot } from "@/components/ui/mascot";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { WhatsAppLink } from "@/components/ui/contact-links";
 import { Reveal, StudioPill, TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import {
   NeedPicker,
   PhoneField,
@@ -107,8 +108,9 @@ export function AssessmentSection() {
     ) : null;
 
   return (
-    <section id={sectionIds.freeCheck} aria-labelledby="fc-section-title" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id={sectionIds.freeCheck} aria-labelledby="fc-section-title" className="relative overflow-hidden py-20 sm:py-28">
+      <SectionAtmosphere variant="launchpad" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-1 overflow-hidden rounded-[36px] border border-line bg-surface-raised shadow-[0_28px_80px_rgba(20,17,31,0.10)] lg:grid-cols-12">
             {/* Left Obsidian Studio Invitation */}

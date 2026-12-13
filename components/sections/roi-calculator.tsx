@@ -6,6 +6,7 @@ import { SlidersHorizontal, Sparkles } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Mascot } from "@/components/ui/mascot";
 import { Reveal, SpotlightCard } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { sectionIds } from "@/lib/navigation";
@@ -168,8 +169,9 @@ export function RoiCalculatorSection() {
   }, [staff, hours, hourlyCostLkr, monthlySalesLkr, lossPct, setupLkr, monthlyCostLkr]);
 
   return (
-    <section id={sectionIds.savings} aria-labelledby="savings-title" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id={sectionIds.savings} aria-labelledby="savings-title" className="relative overflow-hidden py-20 sm:py-28">
+      <SectionAtmosphere variant="orbital" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeader

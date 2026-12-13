@@ -20,6 +20,7 @@ import WebThreads from "@/components/ui/WebThreads";
 import { Mascot } from "@/components/ui/mascot";
 import { TiltCard3D } from "@/components/ui/tilt-card-3d";
 import { Magnetic, SpeechCapsule, StudioPill, TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { WhatsAppLink } from "@/components/ui/contact-links";
 import { useFreeCheck } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
@@ -143,6 +144,7 @@ export function HeroSection() {
       aria-labelledby="hero-title"
       className="relative flex flex-col justify-between overflow-x-clip pt-26 pb-0 lg:min-h-[100svh] lg:pt-28"
     >
+      <SectionAtmosphere variant="runway" />
       {/* Parallax Brand Spectrum Ambient Orbs (exact Gogo Logo Puple.png hues) */}
       <motion.div
         style={reduce ? undefined : { y: orbY }}

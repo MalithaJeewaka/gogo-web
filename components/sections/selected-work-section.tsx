@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { WorkCaseCard } from "@/components/ui/work-case-card";
 import { Reveal } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { workCases } from "@/lib/site-content";
 import { pageHref, sectionIds } from "@/lib/navigation";
@@ -15,7 +16,12 @@ export function SelectedWorkSection() {
   const copy = t.work;
 
   return (
-    <section id={sectionIds.ourWork} aria-labelledby="work-title" className="relative py-20 sm:py-28">
+    <section
+      id={sectionIds.ourWork}
+      aria-labelledby="work-title"
+      className="relative overflow-hidden py-20 sm:py-28"
+    >
+      <SectionAtmosphere variant="gallery" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

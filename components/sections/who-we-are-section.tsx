@@ -22,6 +22,7 @@ import {
 import { SectionHeader } from "@/components/ui/section-header";
 import { Mascot } from "@/components/ui/mascot";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -626,7 +627,12 @@ export function WhoWeAreSection() {
   const inView = useInView(sectionRef, { amount: 0.18 });
 
   return (
-    <section id={sectionIds.whyUs} aria-labelledby="why-title" className="relative py-20 sm:py-28">
+    <section
+      id={sectionIds.whyUs}
+      aria-labelledby="why-title"
+      className="relative overflow-hidden py-20 sm:py-28"
+    >
+      <SectionAtmosphere variant="dna" />
       <div ref={sectionRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader

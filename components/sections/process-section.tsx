@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
+import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { sectionIds } from "@/lib/navigation";
@@ -425,7 +426,8 @@ export function ProcessSection() {
   const inView = useInView(sectionRef, { amount: 0.25 });
 
   return (
-    <section id={sectionIds.howWeWork} aria-labelledby="hw-title" className="relative py-20 sm:py-28">
+    <section id={sectionIds.howWeWork} aria-labelledby="hw-title" className="relative overflow-hidden py-20 sm:py-28">
+      <SectionAtmosphere variant="runway" />
       <div ref={sectionRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
