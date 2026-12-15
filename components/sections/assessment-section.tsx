@@ -8,6 +8,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { WhatsAppLink } from "@/components/ui/contact-links";
 import { Reveal, StudioPill, TriDots } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
+import WebThreads from "@/components/ui/WebThreads";
 import {
   NeedPicker,
   PhoneField,
@@ -19,6 +20,8 @@ import {
   useGuessedCountry,
 } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
+import { useTheme } from "@/components/layout/theme-context";
+import { useIsDesktop } from "@/lib/use-media-query";
 import type { NeedKey } from "@/lib/i18n";
 import { getWhatsAppUrl } from "@/lib/company";
 import { composePhone, countryByIso } from "@/lib/countries";
@@ -29,6 +32,8 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function AssessmentSection() {
   const { t, locale } = useLocaleCurrency();
+  const { theme } = useTheme();
+  const isDesktop = useIsDesktop();
   const f = t.freeCheck;
   const s = t.freeCheckSection;
   const guessedCountry = useGuessedCountry();
@@ -110,43 +115,53 @@ export function AssessmentSection() {
   return (
     <section id={sectionIds.freeCheck} aria-labelledby="fc-section-title" className="relative overflow-hidden py-20 sm:py-28">
       <SectionAtmosphere variant="launchpad" />
+      {isDesktop && (
+        <div
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <WebThreads
+            preset="aurora"
+            colors={["#8B67CE", "#6A67CE"]}
+            lightMode={theme === "light"}
+            opacity={0.7}
+          />
+        </div>
+      )}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="grid grid-cols-1 overflow-hidden rounded-[36px] border border-line bg-surface-raised shadow-[0_28px_80px_rgba(20,17,31,0.10)] lg:grid-cols-12">
-            {/* Left Obsidian Studio Invitation */}
-            <div className="relative flex flex-col justify-between overflow-hidden bg-[#13101F] p-7 text-white sm:p-10 lg:col-span-5 lg:p-12">
-              <div
-                className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#8B67CE]/30 blur-[100px]"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#8B67CE]/22 blur-[95px]"
-                aria-hidden="true"
-              />
-
-              <div className="relative z-10 space-y-5">
-                <StudioPill dark>
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Editorial Column (no card wrapper) */}
+            <div className="flex flex-col justify-between space-y-8 lg:col-span-5">
+              <div className="space-y-5">
+                <StudioPill>
                   {locale === "si" ? "නොමිලේ ව්‍යාපාර පරීක්ෂාව" : "FREE SYSTEM BLUEPRINT"}
                 </StudioPill>
 
                 <h2
                   id="fc-section-title"
-                  className="font-display text-3xl font-extrabold tracking-[-0.04em] text-white sm:text-4xl lg:leading-[1.08]"
+                  className="font-display text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-4xl lg:text-[46px] lg:leading-[1.06]"
                 >
                   {s.title}
                 </h2>
-                <p className="text-base leading-relaxed text-white/70">{s.subtitle}</p>
+                <p className="text-base leading-relaxed text-ink-muted sm:text-lg">{s.subtitle}</p>
 
-                <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur-md">
-                  <p className="text-xs font-medium text-white/65">{s.whatsappPrefix}</p>
+                <div className="rounded-2xl border border-line bg-surface-raised/80 p-4 backdrop-blur-sm">
+                  <p className="text-xs font-medium text-ink-muted">{s.whatsappPrefix}</p>
                   <WhatsAppLink
-                    className="mt-1 text-base font-bold text-white underline-offset-4 hover:underline"
+                    className="mt-1 text-base font-bold text-ink underline-offset-4 hover:underline"
                     iconClassName="h-5 w-5 text-[#25D366]"
                   />
                 </div>
               </div>
 
-              <div className="relative z-10 mt-8 hidden items-end justify-between pt-4 lg:flex">
+              <div className="hidden items-end justify-between pt-4 lg:flex">
                 <TriDots size="md" />
                 <Mascot
                   size="md"
@@ -159,8 +174,8 @@ export function AssessmentSection() {
               </div>
             </div>
 
-            {/* Right Clean Studio Form */}
-            <div className="p-6 sm:p-10 lg:col-span-7 lg:p-12">
+            {/* Right Form Column (sits directly on section background) */}
+            <div className="lg:col-span-7">
               {sentTo ? (
                 <div className="flex h-full flex-col items-center justify-center space-y-4 py-8 text-center" role="status">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#8B67CE]/15 text-[#8B67CE]">
