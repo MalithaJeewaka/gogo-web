@@ -442,7 +442,7 @@ export function HeroSection() {
                       {/* Animated 7-bar sparkline */}
                       <div className="flex h-24 items-end gap-2 pt-2">
                         {[38, 52, 46, 70, 64, 92, 84].map((h, idx) => (
-                          <div key={idx} className="flex flex-1 flex-col items-center gap-1.5">
+                          <div key={idx} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
                             <motion.span
                               initial={{ height: 0 }}
                               animate={{ height: `${h}%` }}
