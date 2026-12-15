@@ -8,7 +8,7 @@ import { WorkCaseCard } from "@/components/ui/work-case-card";
 import { Reveal } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
-import { workCases } from "@/lib/site-content";
+import { featuredWorkCount, workCases } from "@/lib/site-content";
 import { pageHref, sectionIds } from "@/lib/navigation";
 
 export function SelectedWorkSection() {
@@ -45,7 +45,7 @@ export function SelectedWorkSection() {
         </Reveal>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {workCases.map((item, idx) => (
+          {workCases.slice(0, featuredWorkCount).map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.07}>
               <WorkCaseCard item={item} />
             </Reveal>

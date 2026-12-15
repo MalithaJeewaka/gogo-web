@@ -339,33 +339,31 @@ Count: 524
 | `savings.hoursShort` | h a week | පැය, සතියකට |
 | `savings.perMonthShort` | a month | මසකට |
 | `work.title` | Done the GOGO way | GOGO සමඟ අප කළ දේ |
-| `work.subtitle` | What we've done for real businesses, plus one idea we built to show what's possible. | සැබෑ ව්‍යාපාර සඳහා අප කළ දේ, සහ කළ හැකි දේ පෙන්වීමට අප හැදූ එක් අදහසක්. |
-| `work.problem` | The problem | ගැටලුව |
-| `work.whatWeDid` | What we did | අප කළ දේ |
-| `work.whatWeBuilt` | What we built | අප හැදූ දේ |
-| `work.whatChanged` | What changed | වෙනස් වූ දේ |
-| `work.whatItWouldDo` | What it would do | මෙයින් කළ හැකි දේ |
-| `work.clientTag` | Client project | පාරිභෝගික ව්‍යාපෘතිය |
-| `work.conceptTag` | Concept | අදහසක් (Concept) |
+| `work.subtitle` | Products and platforms we've designed, built and shipped. | අප නිර්මාණය කර, ගොඩනඟා, දියත් කළ නිෂ්පාදන සහ වේදිකා. |
+| `work.highlightLabel` | Key build | ප්‍රධාන තාක්ෂණය |
+| `work.roleLabel` | Our role | අපේ කාර්යභාරය |
+| `work.stackLabel` | Built with | භාවිත තාක්ෂණය |
 | `work.seeAll` | See all our work | අපේ සියලු වැඩ බලන්න |
-| `work.cases.ceylon-mart.category` | Software: billing and stock | මෘදුකාංග: බිල්පත් සහ තොග |
-| `work.cases.ceylon-mart.problem` | Three branches kept stock in separate Excel sheets, and the cash didn't add up at the end of the day. | ශාඛා තුනේම තොග වෙන වෙනම Excel ගොනුවල තිබුණා. දවස අවසානයේ මුදල් ගැළපුණේ නැහැ. |
-| `work.cases.ceylon-mart.did` | One billing system for all three branches, which keeps working when the internet drops. | ශාඛා තුනටම එකම බිල්පත් පද්ධතියක්. අන්තර්ජාලය නැති වුණත් එය දිගටම වැඩ කරනවා. |
-| `work.cases.ceylon-mart.outcome` | Stock now matches across all three branches, and staff spend much less time on end-of-day paperwork. | දැන් ශාඛා තුනේම තොග ගැළපෙනවා. දවස අවසානයේ ලියකියවිලි වැඩට කාර්ය මණ්ඩලය ගත කරන කාලය බොහෝ අඩු වෙලා. |
-| `work.cases.ceylon-mart.outcomeVerified` | Stock is 99.4% accurate across the branches, and staff save 4.5 hours of paperwork every day. | ශාඛා පුරා තොග 99.4% නිවැරදියි. කාර්ය මණ්ඩලයට දිනකට ලියකියවිලි වැඩ පැය 4.5ක් ඉතිරි වෙනවා. |
-| `work.cases.ceylon-mart.metricsVerified.0` | 99.4% stock accuracy | තොග නිරවද්‍යතාව 99.4% |
-| `work.cases.ceylon-mart.metricsVerified.1` | 4.5 hours saved a day | දිනකට පැය 4.5ක් ඉතිරියි |
-| `work.cases.serendib-direct.category` | AI and e-commerce | AI සහ e-commerce |
-| `work.cases.serendib-direct.problem` | Customers who messaged on WhatsApp at night waited until morning for a price. | රාත්‍රියේ WhatsApp එකෙන් පණිවිඩ එවූ පාරිභෝගිකයන්ට මිල දැනගන්න උදේ වෙනකම් ඉන්න වුණා. |
-| `work.cases.serendib-direct.did` | A fast online shop with an assistant that knows what's in stock. | තොගයේ ඇති දේ දන්නා සහායකයෙක් සහිත වේගවත් online සාප්පුවක්. |
-| `work.cases.serendib-direct.wouldDo` | Answer price and stock questions straight away, day or night, and pass anything unusual to a person. | දිවා රෑ නොබලා මිල සහ තොග ගැන ප්‍රශ්නවලට වහාම පිළිතුරු දීම, සහ අසාමාන්‍ය දේ මිනිසෙකුට යොමු කිරීම. |
-| `work.cases.kandy-craft.category` | Branding and website | සන්නාමය සහ වෙබ් අඩවිය |
-| `work.cases.kandy-craft.problem` | Old packaging and mixed social media posts meant shoppers didn't recognise the coffee on the shelf. | පරණ ඇසුරුම් සහ නොගැළපෙන සමාජ මාධ්‍ය පළකිරීම් නිසා රාක්කයේ තිබුණු කෝපි පාරිභෝගිකයන්ට හඳුනාගන්න බැරි වුණා. |
-| `work.cases.kandy-craft.did` | A new logo, colours and packaging, plus an online shop that matches. | නව ලාංඡනයක්, වර්ණ සහ ඇසුරුම්, ඒවාට ගැළපෙන online සාප්පුවක් සමඟ. |
-| `work.cases.kandy-craft.outcome` | The brand now looks the same on the shelf, online and on social media, and more customers order again online. | දැන් රාක්කයේ, online සහ සමාජ මාධ්‍යවල සන්නාමය එකම විදිහට පෙනෙනවා. වැඩි පාරිභෝගිකයන් නැවත online ඇණවුම් කරනවා. |
-| `work.cases.kandy-craft.outcomeVerified` | Repeat online orders went up 62% within 60 days of the relaunch. | නැවත දියත් කිරීමෙන් දින 60ක් ඇතුළත නැවත online ඇණවුම් 62%කින් වැඩි වුණා. |
-| `work.cases.kandy-craft.metricsVerified.0` | +62% repeat orders | නැවත ඇණවුම් +62% |
-| `work.cases.kandy-craft.metricsVerified.1` | Full brand kit | සම්පූර්ණ සන්නාම කට්ටලය |
+| `work.cases.gogo-studio.category` | B2B SaaS · Studio operations | B2B SaaS · ස්ටුඩියෝ කළමනාකරණය |
+| `work.cases.gogo-studio.summary` | One operating system for photography studios and creative teams: projects, shoot scheduling, equipment, invoicing and client CRM in one place. | ඡායාරූප ස්ටුඩියෝ සහ නිර්මාණ කණ්ඩායම් සඳහා එකම පද්ධතියක්: ව්‍යාපෘති, රූගත කිරීම් කාලසටහන්, උපකරණ, ඉන්වොයිස් සහ පාරිභෝගික CRM එකම තැනක. |
+| `work.cases.gogo-studio.highlight` | Multi-tenant from day one. Each studio's data is isolated at the database level, with role-based access for owners, staff and freelancers. | මුල සිටම multi-tenant. එක් එක් ස්ටුඩියෝවේ දත්ත database මට්ටමින්ම වෙන් කර ඇති අතර, හිමිකරුවන්ට, කාර්ය මණ්ඩලයට සහ freelancers ලාට වෙන වෙනම අවසර ඇත. |
+| `work.cases.gogo-studio.role` | System design and full-stack development | පද්ධති නිර්මාණය සහ full-stack සංවර්ධනය |
+| `work.cases.edu-stream.category` | E-learning platform | e-learning වේදිකාව |
+| `work.cases.edu-stream.summary` | An online course platform where students browse, subscribe and learn, with secure Google sign-in and Stripe payments. | සිසුන්ට පාඨමාලා සොයා, දායක වී ඉගෙනීමට හැකි online පාඨමාලා වේදිකාවක්. ආරක්ෂිත Google පිවිසුම සහ Stripe ගෙවීම් සමඟ. |
+| `work.cases.edu-stream.highlight` | Sign-in, courses and payments run as separate microservices in Docker behind Nginx, so each part deploys and scales on its own. | පිවිසුම, පාඨමාලා සහ ගෙවීම් වෙන වෙනම microservices ලෙස Nginx පිටුපස Docker තුළ ධාවනය වේ. එබැවින් සෑම කොටසක්ම තනිවම deploy කර පරිමාණය කළ හැක. |
+| `work.cases.edu-stream.role` | System architecture and full-stack engineering | පද්ධති ගෘහනිර්මාණය සහ full-stack ඉංජිනේරු කටයුතු |
+| `work.cases.code-shield.category` | AI · Code security | AI · කේත ආරක්ෂාව |
+| `work.cases.code-shield.summary` | An AI security agent that scans codebases for vulnerabilities, explains why each one matters and suggests a fix, for Python, JavaScript and Java. | කේතයේ ආරක්ෂක දුර්වලතා සොයා, ඒවා වැදගත් වන්නේ ඇයිදැයි පැහැදිලි කර, විසඳුම් යෝජනා කරන AI ආරක්ෂක agent කෙනෙක්. Python, JavaScript සහ Java සඳහා. |
+| `work.cases.code-shield.highlight` | A multi-agent LangGraph workflow pairs Semgrep analysis with RAG over the whole repository, then re-checks every suggested fix before showing it. | LangGraph multi-agent workflow එකක් Semgrep විශ්ලේෂණය සමස්ත repository එක පිළිබඳ RAG සමඟ එකතු කර, සෑම විසඳුමක්ම පෙන්වීමට පෙර නැවත පරීක්ෂා කරයි. |
+| `work.cases.code-shield.role` | AI engineering and full-stack development | AI ඉංජිනේරු කටයුතු සහ full-stack සංවර්ධනය |
+| `work.cases.jk-photography.category` | Portfolio and marketplace | Portfolio සහ marketplace |
+| `work.cases.jk-photography.summary` | A complete online home for award-winning Sri Lankan photographer Jagath Kalupahana: a striking gallery, a print marketplace and an easy admin dashboard. | සම්මානලාභී ශ්‍රී ලාංකික ඡායාරූප ශිල්පී ජගත් කළුපහන සඳහා සම්පූර්ණ online නිවහනක්: ආකර්ෂණීය gallery එකක්, ඡායාරූප marketplace එකක් සහ පහසු admin dashboard එකක්. |
+| `work.cases.jk-photography.highlight` | A built-in content manager lets the client update galleries, awards and products without needing a developer. | ගොඩනැගූ content manager එක නිසා developer කෙනෙකු නැතිවම gallery, සම්මාන සහ නිෂ්පාදන යාවත්කාලීන කිරීමට පාරිභෝගිකයාට හැකියි. |
+| `work.cases.jk-photography.role` | Full-stack development and UX/UI design | Full-stack සංවර්ධනය සහ UX/UI නිර්මාණය |
+| `work.cases.aura-chain.category` | AI · Blockchain · Civic tech | AI · Blockchain · පුරවැසි තාක්ෂණය |
+| `work.cases.aura-chain.summary` | A civic incident platform where citizens report problems safely and anonymously, and authorities act on a tamper-proof record. | පුරවැසියන්ට ගැටලු ආරක්ෂිතව සහ නිර්නාමිකව වාර්තා කිරීමටත්, බලධාරීන්ට වෙනස් කළ නොහැකි වාර්තාවක් මත ක්‍රියා කිරීමටත් හැකි වේදිකාවක්. |
+| `work.cases.aura-chain.highlight` | Zero-knowledge proofs hide who reported, smart contracts and IPFS keep the audit trail, and an AI oracle filters spam and lifts emergencies. Gasless, so nobody needs crypto. | Zero-knowledge proofs මගින් වාර්තා කළ අය සඟවයි, smart contracts සහ IPFS විගණන සටහන ආරක්ෂා කරයි, AI oracle එකක් spam ඉවත් කර හදිසි අවස්ථා ඉහළට ගෙනෙයි. Gasless නිසා කිසිවෙකුට crypto අවශ්‍ය නැහැ. |
+| `work.cases.aura-chain.role` | System architecture and software engineering | පද්ධති ගෘහනිර්මාණය සහ මෘදුකාංග ඉංජිනේරු කටයුතු |
 | `howWeWork.title` | From first call to launch, in three steps | පළමු ඇමතුමේ සිට දියත් කිරීම දක්වා, පියවර තුනකින් |
 | `howWeWork.subtitle` | Tap a step to see what happens and what you get. | සිදුවන දේ සහ ඔබට ලැබෙන දේ බැලීමට පියවරක් තට්ටු කරන්න. |
 | `howWeWork.step` | Step | පියවර |
@@ -519,7 +517,7 @@ Count: 524
 | `portfolio.metaTitle` | Our work | අපේ වැඩ |
 | `portfolio.metaDescription` | Work by GOGO Digital Labs: AI and automation, software and websites, digital marketing and branding for growing businesses. | GOGO Digital Labs කළ වැඩ: වර්ධනය වන ව්‍යාපාර සඳහා AI සහ ස්වයංක්‍රීයකරණය, මෘදුකාංග සහ වෙබ් අඩවි, ඩිජිටල් අලෙවිකරණය සහ සන්නාමකරණය. |
 | `portfolio.title` | Our work | අපේ වැඩ |
-| `portfolio.subtitle` | Real problems we've solved for real businesses. More projects are on their way. | සැබෑ ව්‍යාපාර සඳහා අප විසඳූ සැබෑ ගැටලු. තවත් ව්‍යාපෘති ළඟදීම. |
+| `portfolio.subtitle` | Platforms we've designed and built, from AI security to SaaS. More projects are on their way. | AI ආරක්ෂාවේ සිට SaaS දක්වා, අප නිර්මාණය කර ගොඩනැගූ වේදිකා. තවත් ව්‍යාපෘති ළඟදීම. |
 | `portfolio.filterAll` | All | සියල්ල |
 | `portfolio.filtersAria` | Show work by type | වැඩ වර්ගය අනුව පෙන්වන්න |
 | `portfolio.categories.ai` | AI and automation | AI සහ ස්වයංක්‍රීයකරණය |
@@ -529,7 +527,7 @@ Count: 524
 | `portfolio.comingSoonTitle` | New project coming soon | නව ව්‍යාපෘතියක් ළඟදීම |
 | `portfolio.comingSoonText` | We're preparing this story. Check back soon. | මෙම කතාව අපි සූදානම් කරමින් සිටිනවා. ළඟදීම නැවත බලන්න. |
 | `portfolio.emptyFilter` | No projects of this type yet. | මෙම වර්ගයේ ව්‍යාපෘති තවම නැහැ. |
-| `portfolio.ctaTitle` | Want results like these? | මෙවැනි ප්‍රතිඵල ඔබටත් ඕනෙද? |
+| `portfolio.ctaTitle` | Want to build something like this? | මෙවැනි දෙයක් ඔබටත් ගොඩනඟමුද? |
 | `portfolio.ctaText` | Start with a free business check. | නොමිලේ ව්‍යාපාර පරීක්ෂාවකින් අරඹන්න. |
 | `portfolio.backHome` | Back to the home page | මුල් පිටුවට ආපසු |
 ## Outside the dictionary
