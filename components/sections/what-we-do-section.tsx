@@ -10,12 +10,11 @@ import {
   Palette,
   UserCheck,
   Zap,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { POST_STYLE, SAMPLE_WEEK } from "@/components/ui/post-type";
 import { Reveal, SpotlightCard } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
-import LightRays from "@/components/ui/LightRays";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { sectionIds } from "@/lib/navigation";
@@ -615,9 +614,6 @@ export function WhatWeDoSection() {
       className="relative overflow-hidden py-20 sm:py-28"
     >
       <SectionAtmosphere variant="lab" />
-      <div className="pointer-events-none absolute inset-0 z-[1] opacity-75 dark:opacity-90" aria-hidden="true">
-        <LightRays preset="sunbeam" raysOrigin="top-right" raysColor="#8B67CE" glow={0.3} />
-      </div>
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
