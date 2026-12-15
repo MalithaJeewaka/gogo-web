@@ -582,8 +582,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     beforeAfter: {
       title: "Chaos in. Clarity out.",
-      subtitle: "Drag the beam or switch crafts to feel the shift.",
-      hintDesktop: "Drag the glowing beam to compare",
+      subtitle: "Move across the beam to feel the shift.",
+      hintDesktop: "Move cursor across to compare",
       before: "Before",
       after: "After",
       withoutGogo: "Without GOGO",

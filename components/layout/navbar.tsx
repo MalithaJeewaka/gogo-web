@@ -293,7 +293,7 @@ export function Navbar() {
                   focusRing
                 )}
               >
-                <Sun className="hidden h-4 w-4 text-[#FBBC05] dark:block" aria-hidden="true" />
+                <Sun className="hidden h-4 w-4 text-[#8B67CE] dark:block" aria-hidden="true" />
                 <Moon className="block h-4 w-4 text-[#8B67CE] dark:hidden" aria-hidden="true" />
               </button>
 

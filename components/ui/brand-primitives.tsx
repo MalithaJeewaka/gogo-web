@@ -98,7 +98,7 @@ export function StudioPill({
 export function SpeechCapsule({
   children,
   color = "#8B67CE",
-  textColor = "#FFFFFF",
+  textColor,
   className,
 }: {
   children: React.ReactNode;
@@ -110,9 +110,10 @@ export function SpeechCapsule({
     <span
       className={cn(
         "relative inline-flex items-center rounded-full px-[0.38em] py-[0.05em] leading-[1.08]",
+        !textColor && "text-white dark:text-[#1B1B1B]",
         className
       )}
-      style={{ backgroundColor: color, color: textColor }}
+      style={{ backgroundColor: color, ...(textColor ? { color: textColor } : undefined) }}
     >
       {children}
       {/* Crisp speech-bubble tail at bottom-right matching the GOGO logo */}

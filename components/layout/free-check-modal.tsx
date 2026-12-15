@@ -42,7 +42,7 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Shared input look: 16px text (no iOS zoom), visible border in both themes. */
 export const formInputClass =
-  "block w-full min-h-12 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-base text-zinc-900 placeholder:text-zinc-500 transition-colors focus:border-[#8C67CE] focus:outline-none focus:ring-2 focus:ring-[#8C67CE]/40 aria-[invalid=true]:border-[#C2455C] dark:border-white/15 dark:bg-[#0F0F16] dark:text-white dark:placeholder:text-zinc-500 dark:aria-[invalid=true]:border-[#FF8EA4]";
+  "block w-full min-h-12 rounded-xl border border-black/10 bg-white/80 px-4 py-3 text-base text-zinc-900 placeholder:text-zinc-500 backdrop-blur-md transition-colors focus:border-[#8B67CE] focus:outline-none focus:ring-2 focus:ring-[#8B67CE]/40 aria-[invalid=true]:border-[#C2455C] dark:border-[#8B67CE]/25 dark:bg-[#1A152C]/70 dark:text-white dark:placeholder:text-[#A39EB5] dark:focus:bg-[#211B38]/85 dark:aria-[invalid=true]:border-[#FF8EA4]";
 
 export const formLabelClass = "mb-1.5 block text-[15px] font-medium text-zinc-800 dark:text-zinc-200";
 
@@ -111,7 +111,7 @@ export function PhoneField({
           {/* What you see; the transparent <select suppressHydrationWarning> on top does the work */}
           <span
             aria-hidden="true"
-            className="flex min-h-12 items-center gap-1.5 rounded-xl border border-zinc-300 bg-white pl-3.5 pr-9 text-base tabular-nums text-zinc-900 dark:border-white/15 dark:bg-[#0F0F16] dark:text-white"
+            className="flex min-h-12 items-center gap-1.5 rounded-xl border border-black/10 bg-white/80 pl-3.5 pr-9 text-base tabular-nums text-zinc-900 backdrop-blur-md dark:border-[#8B67CE]/25 dark:bg-[#1A152C]/70 dark:text-white"
           >
             <span className="text-[13px] font-semibold text-zinc-600 dark:text-zinc-400">{selected.iso}</span>
             {selected.dial}

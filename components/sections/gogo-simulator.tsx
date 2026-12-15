@@ -14,12 +14,10 @@ import {
 } from "framer-motion";
 import {
   AlertTriangle,
-  ArrowRight,
   Bot,
   CheckCircle2,
   CodeXml,
   FileSpreadsheet,
-  Globe,
   GripVertical,
   Megaphone,
   Palette,
@@ -27,41 +25,46 @@ import {
   Zap,
 } from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
-import { POST_STYLE, SAMPLE_WEEK } from "@/components/ui/post-type";
 import { Reveal, TriDots } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
-import { useSimulator } from "@/components/layout/simulator-context";
 import { sectionIds } from "@/lib/navigation";
-import type { ServiceKey } from "@/lib/i18n";
-import { serviceOrder, serviceTone, tones } from "@/lib/tones";
 import { cn } from "@/lib/utils";
-
-const SERVICE_ICONS: Record<ServiceKey, React.ComponentType<{ className?: string }>> = {
-  ai: Bot,
-  software: CodeXml,
-  marketing: Megaphone,
-  branding: Palette,
-};
 
 type Side = "before" | "after";
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple";
 
 /* ------------------------------------------------------------------------- */
-/* Visual Stage Panels (Low-word, high-impact visual contrast)               */
+/* Unified All-In-One Before / After Panels (AI + Web + Social + Brand)      */
 /* ------------------------------------------------------------------------- */
 
-function StageCopy({ service, side }: { service: ServiceKey; side: Side }) {
+function UnifiedCopy({ side }: { side: Side }) {
   const { t } = useLocaleCurrency();
-  const c = t.beforeAfter.services[service];
+  const s = t.beforeAfter.stage;
   const before = side === "before";
-  const accentHex = tones[serviceTone[service]].hex;
+
+  const beforeItems = [
+    { icon: Bot, text: t.beforeAfter.services.ai.beforePoints[0] },
+    { icon: FileSpreadsheet, text: t.beforeAfter.services.software.beforePoints[1] },
+    { icon: Megaphone, text: t.beforeAfter.services.marketing.beforePoints[0] },
+    { icon: Palette, text: t.beforeAfter.services.branding.beforePoints[1] },
+  ];
+
+  const afterItems = [
+    { icon: Bot, text: t.beforeAfter.services.ai.afterPoints[0] },
+    { icon: CodeXml, text: t.beforeAfter.services.software.afterPoints[1] },
+    { icon: Megaphone, text: t.beforeAfter.services.marketing.afterPoints[0] },
+    { icon: Palette, text: t.beforeAfter.services.branding.afterPoints[0] },
+  ];
+
+  const items = before ? beforeItems : afterItems;
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider",
+          "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider",
           before
             ? "bg-[#FC636B]/18 text-[#B8323C] dark:bg-[#FC636B]/20 dark:text-[#FF949B]"
             : "bg-white/10 text-white"
@@ -70,37 +73,37 @@ function StageCopy({ service, side }: { service: ServiceKey; side: Side }) {
         {before ? (
           <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
         ) : (
-          <Sparkles className="h-3.5 w-3.5" style={{ color: accentHex }} aria-hidden="true" />
+          <Sparkles className="h-3.5 w-3.5 text-[#8B67CE]" aria-hidden="true" />
         )}
         {before ? t.beforeAfter.withoutGogo : t.beforeAfter.withGogo}
       </span>
 
       <h3
         className={cn(
-          "font-display text-2xl font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-[28px]",
+          "font-display text-2xl font-extrabold leading-[1.12] tracking-[-0.03em] sm:text-3xl lg:text-[34px]",
           before ? "text-[#1B1B1B] dark:text-white" : "text-white"
         )}
       >
-        {before ? c.beforeTitle : c.afterTitle}
+        {before ? s.captionBefore : s.caption}
       </h3>
 
-      <ul className="flex flex-wrap gap-2 pt-1">
-        {(before ? c.beforePoints : c.afterPoints).map((pt) => (
+      <ul className="grid gap-3 pt-2 sm:grid-cols-2">
+        {items.map(({ icon: Icon, text }) => (
           <li
-            key={pt}
+            key={text}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[13.5px] font-medium",
+              "inline-flex items-center gap-2.5 rounded-2xl px-4 py-3 text-[14px] font-medium leading-snug",
               before
                 ? "border border-black/10 bg-white/75 text-[#3F3B4D] dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75"
                 : "border border-white/10 bg-white/[0.07] text-white/92 backdrop-blur-sm"
             )}
           >
             {before ? (
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FC636B]" aria-hidden="true" />
+              <Icon className="h-3.5 w-3.5 shrink-0 text-[#FC636B]" aria-hidden="true" />
             ) : (
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" style={{ color: accentHex }} aria-hidden="true" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#8B67CE]" aria-hidden="true" />
             )}
-            <span>{pt}</span>
+            <span>{text}</span>
           </li>
         ))}
       </ul>
@@ -108,187 +111,89 @@ function StageCopy({ service, side }: { service: ServiceKey; side: Side }) {
   );
 }
 
-function StageVisual({ service, side }: { service: ServiceKey; side: Side }) {
+function UnifiedVisual({ side }: { side: Side }) {
   const { t, formatAmount } = useLocaleCurrency();
-  const v = t.beforeAfter.visuals;
+  const s = t.beforeAfter.stage;
 
-  if (service === "ai") {
-    return side === "before" ? (
-      <div className="space-y-2.5" aria-hidden="true">
-        {v.ai.tasks.map((task, idx) => (
+  if (side === "before") {
+    const chaosCards = [
+      { icon: FileSpreadsheet, label: s.items[0], tag: "Manual", rot: -2 },
+      { icon: FileSpreadsheet, label: s.items[1], tag: "v4_final", rot: 1.5 },
+      { icon: Bot, label: s.items[2], tag: "Waiting", rot: -1 },
+      { icon: Megaphone, label: s.items[3], tag: "Quiet", rot: 1.8 },
+    ];
+
+    return (
+      <div className="grid grid-cols-2 gap-3" aria-hidden="true">
+        {chaosCards.map(({ icon: Icon, label, tag, rot }) => (
           <div
-            key={task.label}
-            style={{ transform: `rotate(${idx === 0 ? -1.5 : idx === 1 ? 1.2 : -0.8}deg)` }}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-black/15 bg-white/85 p-3.5 shadow-xs dark:border-white/15 dark:bg-white/[0.04]"
+            key={label}
+            style={{ transform: `rotate(${rot}deg)` }}
+            className="flex flex-col justify-between gap-2.5 rounded-2xl border border-dashed border-black/18 bg-white/85 p-3.5 shadow-xs dark:border-white/15 dark:bg-white/[0.05]"
           >
-            <span className="text-[14px] font-medium text-[#2A2733] dark:text-white/80">{task.label}</span>
-            <span className="shrink-0 rounded-full bg-[#FC636B]/16 px-2.5 py-0.5 font-mono text-xs font-bold text-[#B8323C] dark:text-[#FF949B]">
-              {task.time}
+            <div className="flex items-center justify-between gap-2">
+              <Icon className="h-4 w-4 text-[#FC636B]" />
+              <span className="rounded-full bg-[#FC636B]/16 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B8323C] dark:text-[#FF949B]">
+                {tag}
+              </span>
+            </div>
+            <span className="text-[13px] font-semibold leading-snug text-[#2A2733] dark:text-white/80">
+              {label}
             </span>
           </div>
         ))}
       </div>
-    ) : (
-      <div className="rounded-2xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-md" aria-hidden="true">
-        <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#CBB6F8]">
-            AUTOPILOT PIPELINE
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#8B67CE]/25 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#E2D6FC]">
-            <Zap className="h-3 w-3" /> 0.4s
-          </span>
-        </div>
-        <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {v.ai.flow.map((step, i) => (
-            <li key={step} className="relative flex items-center">
-              <span
-                className={cn(
-                  "flex min-h-14 w-full items-center justify-center rounded-xl px-2.5 text-center text-[12.5px] font-semibold leading-tight",
-                  i === 1
-                    ? "bg-gradient-to-br from-[#8B67CE] to-[#6A67CE] text-white shadow-[0_8px_24px_rgba(139,103,206,0.45)]"
-                    : "border border-white/10 bg-white/[0.06] text-white/90"
-                )}
-              >
-                {step}
-              </span>
-              {i < v.ai.flow.length - 1 && (
-                <ArrowRight className="absolute -right-2 z-10 hidden h-3.5 w-3.5 text-[#CBB6F8] sm:block" />
-              )}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-white/75">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#FBBC05]" />
-          {v.ai.flowNote}
-        </p>
-      </div>
     );
   }
 
-  if (service === "software") {
-    return side === "before" ? (
-      <div className="relative h-44" aria-hidden="true">
-        {[
-          { label: v.software.files[0], icon: FileSpreadsheet, cls: "left-0 top-2 -rotate-6" },
-          { label: v.software.files[1], icon: FileSpreadsheet, cls: "right-2 top-1 rotate-5" },
-          { label: v.software.files[2], icon: Globe, cls: "left-6 bottom-2 rotate-2" },
-        ].map((f) => (
-          <span
-            key={f.label}
-            className={cn(
-              "absolute inline-flex items-center gap-2 rounded-2xl border border-dashed border-black/20 bg-white/90 px-4 py-3 font-mono text-[13px] font-semibold text-[#4A4658] shadow-sm dark:border-white/15 dark:bg-white/[0.06] dark:text-white/75",
-              f.cls
-            )}
-          >
-            <f.icon className="h-4 w-4 text-[#FC636B]" />
-            {f.label}
-          </span>
-        ))}
-      </div>
-    ) : (
-      <div className="grid grid-cols-2 gap-3" aria-hidden="true">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-white/60">{v.software.sales}</p>
-          <p className="font-display mt-1 text-xl font-extrabold tabular-nums text-white">{formatAmount(1284500)}</p>
-        </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-white/60">{v.software.owed}</p>
-          <p className="font-display mt-1 text-xl font-extrabold tabular-nums text-[#FBBC05]">{formatAmount(62000)}</p>
-        </div>
-        <div className="col-span-2 flex items-center justify-between rounded-2xl border border-[#6A67CE]/40 bg-[#6A67CE]/20 px-4 py-3 text-[13.5px] font-semibold text-white">
-          <span className="inline-flex items-center gap-2">
-            <Globe className="h-4 w-4 text-[#B8B6F8]" />
-            {v.software.enquiry}
-          </span>
-          <span className="font-mono text-xs text-[#B8B6F8]">LIVE</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (service === "marketing") {
-    const m = t.whatWeFix.marketing;
-    return side === "before" ? (
-      <div className="space-y-3 rounded-2xl border border-dashed border-black/15 bg-white/80 p-4 dark:border-white/15 dark:bg-white/[0.04]" aria-hidden="true">
-        <div className="grid grid-cols-7 gap-1.5">
-          {m.days.map((d) => (
-            <div key={d} className="space-y-1.5 text-center">
-              <p className="font-mono text-[11px] text-[#575366] dark:text-white/50">{d}</p>
-              <span className="block h-11 rounded-lg border border-dashed border-black/15 dark:border-white/15" />
-            </div>
-          ))}
-        </div>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-[#FC636B]/16 px-3 py-1 font-mono text-xs font-bold text-[#B8323C] dark:text-[#FF949B]">
-          <AlertTriangle className="h-3.5 w-3.5" />
-          {v.marketing.lastPost}
-        </p>
-      </div>
-    ) : (
-      <div className="space-y-3 rounded-2xl border border-white/12 bg-white/[0.06] p-4" aria-hidden="true">
-        <div className="grid grid-cols-7 gap-1.5">
-          {m.days.map((d, i) => {
-            const post = SAMPLE_WEEK.find((p) => p.day === i);
-            const style = post ? POST_STYLE[post.type] : null;
-            return (
-              <div key={d} className="space-y-1.5 text-center">
-                <p className="font-mono text-[11px] text-white/60">{d}</p>
-                <span
-                  className={cn(
-                    "flex h-11 items-center justify-center rounded-lg",
-                    style ? style.cls : "bg-white/[0.06]"
-                  )}
-                >
-                  {style && <style.icon className="h-4 w-4" />}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-[#FC636B]/22 px-3 py-1 text-xs font-semibold text-[#FFB4B8]">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#FC636B]" />
-          {v.marketing.planned}
-        </p>
-      </div>
-    );
-  }
-
-  // branding
-  const initials = t.whatWeFix.brand.name.slice(0, 2).toUpperCase();
-  return side === "before" ? (
-    <div className="space-y-3 rounded-2xl border border-dashed border-black/15 bg-white/80 p-5 dark:border-white/15 dark:bg-white/[0.04]" aria-hidden="true">
-      <div className="flex items-center gap-3">
-        {["#9CA3AF", "#64748B", "#A1A1AA"].map((c, i) => (
-          <span
-            key={c}
-            className={cn(
-              "flex h-12 w-12 items-center justify-center text-xs font-bold text-white",
-              i === 0 ? "rounded-full" : i === 1 ? "-rotate-6 rounded-sm" : "rotate-12 rounded-xl"
-            )}
-            style={{ backgroundColor: c }}
-          >
-            {initials}
-          </span>
-        ))}
-      </div>
-      <p className="text-[13.5px] font-medium text-[#575366] dark:text-white/65">{v.branding.threeLogos}</p>
-    </div>
-  ) : (
-    <div className="space-y-3.5 rounded-2xl border border-white/12 bg-white/[0.06] p-5" aria-hidden="true">
+  return (
+    <div
+      className="space-y-3.5 rounded-2xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-md"
+      aria-hidden="true"
+    >
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="font-display flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8B67CE] text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(139,103,206,0.45)]">
-            {initials}
+        <div className="flex items-center gap-2">
+          <TriDots size="xs" animated={false} />
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#CBB6F8]">
+            GOGO COMMAND · {s.phoneTitle}
           </span>
-          <div>
-            <span className="block text-[15px] font-bold text-white">{v.branding.brandKit}</span>
-            <span className="font-mono text-[11px] text-white/55">GOGO Brand System</span>
-          </div>
         </div>
-        <TriDots size="md" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#8B67CE]/25 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#E2D6FC]">
+          <Zap className="h-3 w-3 text-[#FBBC05]" /> ALL SYNCED
+        </span>
       </div>
-      <div className="flex gap-2">
-        {["#8B67CE", "#6A67CE", "#FC636B", "#FBBC05", "#FFFFFF"].map((c) => (
-          <span key={c} className="h-7 w-7 rounded-full ring-1 ring-white/20" style={{ backgroundColor: c }} />
+
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="col-span-2 rounded-xl border border-white/10 bg-white/[0.06] p-3.5">
+          <p className="font-mono text-[10.5px] uppercase tracking-wider text-white/55">{s.todaysSales}</p>
+          <p className="font-display mt-0.5 text-2xl font-extrabold tabular-nums text-white">
+            {formatAmount(184500)}
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-[#8B67CE]/18 p-3">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[#CBB6F8]">{s.enquiries}</p>
+          <p className="font-display mt-0.5 text-xl font-extrabold tabular-nums text-white">{s.enquiriesValue}</p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-[#6A67CE]/20 p-3">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[#B8B6F8]">{s.automated}</p>
+          <p className="font-display mt-0.5 text-xl font-extrabold tabular-nums text-[#FBBC05]">{s.automatedValue}</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-4 gap-1.5 pt-0.5">
+        {[
+          { icon: Bot, label: "AI", c: "#8B67CE" },
+          { icon: CodeXml, label: "Web", c: "#6A67CE" },
+          { icon: Megaphone, label: "Social", c: "#FC636B" },
+          { icon: Palette, label: "Brand", c: "#FBBC05" },
+        ].map(({ icon: Icon, label, c }) => (
+          <span
+            key={label}
+            className="flex items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] py-1.5 font-mono text-[10.5px] font-bold text-white/90"
+          >
+            <Icon className="h-3 w-3" style={{ color: c }} />
+            {label}
+          </span>
         ))}
       </div>
     </div>
@@ -301,7 +206,7 @@ function StageVisual({ service, side }: { service: ServiceKey; side: Side }) {
 
 const SNAPS = [0, 50, 100];
 
-function CompareBeamStage({ service }: { service: ServiceKey }) {
+function CompareBeamStage() {
   const { t } = useLocaleCurrency();
   const stageRef = useRef<HTMLDivElement>(null);
   const interactedRef = useRef(false);
@@ -412,18 +317,18 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
         className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[32px] border border-line shadow-[0_28px_80px_rgba(20,17,31,0.16)]"
       >
         {/* Base Layer: WITH GOGO (Obsidian luxury studio surface) */}
-        <div className="relative z-0 grid min-h-[380px] grid-cols-2 overflow-hidden bg-[#13101F] text-white">
+        <div className="relative z-0 grid min-h-[520px] grid-cols-2 overflow-hidden bg-[#13101F] text-white xl:min-h-[560px]">
           <div
             className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-[#8B67CE] opacity-25 blur-[90px]"
             aria-hidden="true"
           />
-          <div className="relative z-10 flex items-center p-9 lg:p-11">
+          <div className="relative z-10 flex items-center p-11 lg:p-14">
             <div className="w-full">
-              <StageVisual service={service} side="after" />
+              <UnifiedVisual side="after" />
             </div>
           </div>
-          <div className="relative z-10 flex items-center p-9 lg:p-11">
-            <StageCopy service={service} side="after" />
+          <div className="relative z-10 flex items-center p-11 lg:p-14">
+            <UnifiedCopy side="after" />
           </div>
         </div>
 
@@ -432,12 +337,12 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
           style={{ clipPath: clip }}
           className="pointer-events-none absolute inset-0 z-10 grid grid-cols-2 bg-[#ECE9F5] dark:bg-[#191625]"
         >
-          <div className="flex items-center p-9 lg:p-11">
-            <StageCopy service={service} side="before" />
+          <div className="flex items-center p-11 lg:p-14">
+            <UnifiedCopy side="before" />
           </div>
-          <div className="flex items-center p-9 lg:p-11">
+          <div className="flex items-center p-11 lg:p-14">
             <div className="w-full">
-              <StageVisual service={service} side="before" />
+              <UnifiedVisual side="before" />
             </div>
           </div>
         </motion.div>
@@ -499,17 +404,7 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
 
 export function GogoSimulatorSection() {
   const { t } = useLocaleCurrency();
-  const { activeService, setActiveService } = useSimulator();
   const [mobileSide, setMobileSide] = useState<Side>("after");
-
-  const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, i: number) => {
-    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!dir) return;
-    e.preventDefault();
-    const next = serviceOrder[(i + dir + serviceOrder.length) % serviceOrder.length];
-    setActiveService(next);
-    document.getElementById(`ba-tab-${next}`)?.focus();
-  };
 
   return (
     <section
@@ -522,64 +417,19 @@ export function GogoSimulatorSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeader
-              eyebrow="THE GOGO SHIFT"
-              headingId="ba-title"
-              title={t.beforeAfter.title}
-              description={t.beforeAfter.subtitle}
-            />
-
-            {/* Morphing 4-Craft Pill Rail */}
-            <div
-              role="tablist"
-              aria-label={t.beforeAfter.tabsAria}
-              className="grid grid-cols-2 gap-1.5 rounded-2xl border border-line bg-surface-raised p-1.5 sm:flex sm:flex-wrap sm:rounded-full"
-            >
-              {serviceOrder.map((key, i) => {
-                const active = activeService === key;
-                const Icon = SERVICE_ICONS[key];
-                const dotColor = tones[serviceTone[key]].hex;
-                return (
-                  <button
-                    suppressHydrationWarning
-                    key={key}
-                    id={`ba-tab-${key}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-controls="ba-panel"
-                    tabIndex={active ? 0 : -1}
-                    onClick={() => setActiveService(key)}
-                    onKeyDown={(e) => onTabKeyDown(e, i)}
-                    className={cn(
-                      "relative z-0 inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[13.5px] font-bold transition-colors sm:rounded-full",
-                      focusRing,
-                      active ? "text-white dark:text-[#1B1B1B]" : "text-ink-muted hover:text-ink"
-                    )}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="ba-active-craft"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 -z-10 rounded-xl bg-[#1B1B1B] shadow-md sm:rounded-full dark:bg-white"
-                      />
-                    )}
-                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: dotColor }} aria-hidden="true" />
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{t.beforeAfter.services[key].tab}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <SectionHeader
+            eyebrow="THE GOGO SHIFT"
+            headingId="ba-title"
+            title={t.beforeAfter.title}
+            description={t.beforeAfter.subtitle}
+          />
         </Reveal>
 
         <Reveal delay={0.08} className="mt-8">
-          <div id="ba-panel" role="tabpanel" aria-labelledby={`ba-tab-${activeService}`}>
+          <div id="ba-panel">
             {/* Desktop Split-Beam Interactive Canvas */}
             <div className="hidden lg:block">
-              <CompareBeamStage service={activeService} />
+              <CompareBeamStage />
             </div>
 
             {/* Mobile / Tablet Tactile Flip Card */}
@@ -612,7 +462,7 @@ export function GogoSimulatorSection() {
               </div>
 
               <motion.div
-                key={`${activeService}-${mobileSide}`}
+                key={mobileSide}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.24 }}
@@ -623,8 +473,8 @@ export function GogoSimulatorSection() {
                     : "border-line bg-[#ECE9F5] dark:bg-[#191625]"
                 )}
               >
-                <StageCopy service={activeService} side={mobileSide} />
-                <StageVisual service={activeService} side={mobileSide} />
+                <UnifiedCopy side={mobileSide} />
+                <UnifiedVisual side={mobileSide} />
               </motion.div>
             </div>
           </div>

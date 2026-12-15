@@ -28,19 +28,17 @@ const STEP_META = [
   { icon: Rocket, color: "#FBBC05", glow: "rgba(139, 103, 206, 0.22)", num: "03" },
 ] as const;
 
-const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple";
-
 /* ============================================================================ */
-/* STAGE 01 VISUAL: LIVE RADAR SCANNER -> BLUEPRINT LOCK                        */
+/* STAGE 01: FULL-CARD EDGE-TO-EDGE RADAR SCANNER                               */
 /* ============================================================================ */
 
 const RADAR_BLIPS = [
-  { x: "26%", y: "30%", labelEn: "Manual Replies", labelSi: "අතින් පිළිතුරු", c: "#FC636B" },
-  { x: "72%", y: "36%", labelEn: "Excel Silos", labelSi: "Excel ගොනු", c: "#FBBC05" },
-  { x: "56%", y: "72%", labelEn: "Slow Web", labelSi: "මන්දගාමී වෙබ්", c: "#8B67CE" },
+  { x: "24%", y: "34%", labelEn: "Manual Replies", labelSi: "අතින් පිළිතුරු", c: "#FC636B" },
+  { x: "76%", y: "32%", labelEn: "Excel Silos", labelSi: "Excel ගොනු", c: "#FBBC05" },
+  { x: "66%", y: "74%", labelEn: "Slow Web", labelSi: "මන්දගාමී වෙබ්", c: "#8B67CE" },
 ] as const;
 
-function DiscoverRadarVisual({ inView }: { inView: boolean }) {
+function DiscoverRadarStage({ inView }: { inView: boolean }) {
   const { locale } = useLocaleCurrency();
   const reduce = useReducedMotion();
   const [playLock, setPlayLock] = useState(0);
@@ -55,182 +53,143 @@ function DiscoverRadarVisual({ inView }: { inView: boolean }) {
     return () => clearInterval(id);
   }, [inView, reduce, manual]);
 
-  const current = RADAR_BLIPS[lockedIdx];
-
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#120F1E] p-4 text-white">
-      {/* Radar Grid Stage */}
-      <div className="relative mx-auto flex h-44 w-full items-center justify-center overflow-hidden rounded-xl bg-[#0B0914]">
-        {/* Concentric radar rings */}
-        <span className="pointer-events-none absolute h-40 w-40 rounded-full border border-white/[0.08]" aria-hidden="true" />
-        <span className="pointer-events-none absolute h-26 w-26 rounded-full border border-white/[0.08]" aria-hidden="true" />
-        <span className="pointer-events-none absolute h-12 w-12 rounded-full border border-[#6A67CE]/35" aria-hidden="true" />
-        <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-white/[0.05]" aria-hidden="true" />
-        <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-white/[0.05]" aria-hidden="true" />
+    <div className="relative flex h-[300px] w-full items-center justify-center overflow-hidden sm:h-[320px]">
+      {/* Oversized Concentric Radar Rings filling the full card */}
+      <span className="pointer-events-none absolute h-[320px] w-[320px] rounded-full border border-ink/[0.08] dark:border-white/[0.08]" aria-hidden="true" />
+      <span className="pointer-events-none absolute h-[220px] w-[220px] rounded-full border border-ink/[0.09] dark:border-white/[0.09]" aria-hidden="true" />
+      <span className="pointer-events-none absolute h-[120px] w-[120px] rounded-full border border-[#8B67CE]/35" aria-hidden="true" />
+      <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-ink/[0.06] dark:bg-white/[0.06]" aria-hidden="true" />
+      <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-ink/[0.06] dark:bg-white/[0.06]" aria-hidden="true" />
 
-        {/* Rotating Conic Radar Beam */}
-        {!reduce && (
-          <motion.div
-            aria-hidden="true"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 4.2, repeat: Infinity, ease: "linear" }}
-            style={{
-              background:
-                "conic-gradient(from 0deg, rgba(106,103,206,0.48) 0deg, rgba(139,103,206,0.12) 55deg, transparent 85deg, transparent 360deg)",
+      {/* Large Rotating Conic Radar Beam */}
+      {!reduce && (
+        <motion.div
+          aria-hidden="true"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 4.4, repeat: Infinity, ease: "linear" }}
+          style={{
+            background:
+              "conic-gradient(from 0deg, rgba(139,103,206,0.42) 0deg, rgba(106,103,206,0.12) 60deg, transparent 92deg, transparent 360deg)",
+          }}
+          className="pointer-events-none absolute h-[320px] w-[320px] rounded-full"
+        />
+      )}
+
+      {/* Center GOGO Hub */}
+      <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#8B67CE] to-[#6A67CE] font-display text-xs font-extrabold text-white shadow-[0_0_32px_rgba(139,103,206,0.7)] ring-4 ring-surface-raised">
+        GO
+      </span>
+
+      {/* Interactive Bottleneck Blips with Floating Target Labels */}
+      {RADAR_BLIPS.map((blip, i) => {
+        const active = i === lockedIdx;
+        return (
+          <button
+            suppressHydrationWarning
+            key={blip.labelEn}
+            type="button"
+            onClick={() => {
+              setManual(true);
+              setPlayLock(i);
             }}
-            className="pointer-events-none absolute h-44 w-44 rounded-full"
-          />
-        )}
-
-        {/* Center GOGO Hub */}
-        <span className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#6A67CE] font-mono text-[9px] font-extrabold text-white shadow-[0_0_20px_rgba(106,103,206,0.8)]">
-          GO
-        </span>
-
-        {/* Interactive Bottleneck Blips */}
-        {RADAR_BLIPS.map((blip, i) => {
-          const active = i === lockedIdx;
-          return (
-            <button
-              suppressHydrationWarning
-              key={blip.labelEn}
-              type="button"
-              onClick={() => {
-                setManual(true);
-                setPlayLock(i);
-              }}
-              aria-label={locale === "si" ? blip.labelSi : blip.labelEn}
-              style={{ left: blip.x, top: blip.y }}
-              className="absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-none"
-            >
-              <span className="relative flex h-4 w-4 items-center justify-center">
-                {active && !reduce && (
-                  <motion.span
-                    animate={{ scale: [1, 2.2], opacity: [0.85, 0] }}
-                    transition={{ duration: 1.1, repeat: Infinity }}
-                    className="absolute inset-0 rounded-full"
-                    style={{ backgroundColor: blip.c }}
-                  />
-                )}
-                <span
-                  className={cn(
-                    "relative h-3 w-3 rounded-full ring-2 ring-[#0B0914] transition-transform",
-                    active ? "scale-125" : "opacity-65 hover:scale-110"
-                  )}
+            aria-label={locale === "si" ? blip.labelSi : blip.labelEn}
+            style={{ left: blip.x, top: blip.y }}
+            className="absolute z-20 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center gap-1.5 focus-visible:outline-none"
+          >
+            <span className="relative flex h-5 w-5 items-center justify-center">
+              {active && !reduce && (
+                <motion.span
+                  animate={{ scale: [1, 2.5], opacity: [0.85, 0] }}
+                  transition={{ duration: 1.15, repeat: Infinity }}
+                  className="absolute inset-0 rounded-full"
                   style={{ backgroundColor: blip.c }}
                 />
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Live Locked Target Readout */}
-      <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: current.c }} />
-          <motion.span
-            key={current.labelEn}
-            initial={reduce ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="truncate font-mono text-[11px] font-bold text-white"
-          >
-            {locale === "si" ? current.labelSi : current.labelEn}
-          </motion.span>
-        </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#6A67CE]/25 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B8B6F8]">
-          {locale === "si" ? "සැලැස්ම" : "BLUEPRINT"}
-          <Check className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
-        </span>
-      </div>
+              )}
+              <span
+                className={cn(
+                  "relative h-3.5 w-3.5 rounded-full ring-2 ring-surface-raised transition-transform",
+                  active ? "scale-125" : "opacity-70 hover:scale-110"
+                )}
+                style={{ backgroundColor: blip.c }}
+              />
+            </span>
+            <motion.span
+              animate={{ opacity: active ? 1 : 0.45, y: active ? 0 : 2 }}
+              className="whitespace-nowrap rounded-full bg-surface-raised/90 px-2.5 py-0.5 font-mono text-[10px] font-bold text-ink shadow-sm ring-1 ring-line backdrop-blur-sm"
+            >
+              {locale === "si" ? blip.labelSi : blip.labelEn}
+            </motion.span>
+          </button>
+        );
+      })}
     </div>
   );
 }
 
 /* ============================================================================ */
-/* STAGE 02 VISUAL: LIVE WEEKLY APP BUILDER (WIREFRAME -> DATA -> LIVE UI)      */
+/* STAGE 02: FULL-CARD EDGE-TO-EDGE LIVE APP BUILDER                            */
 /* ============================================================================ */
 
-function SprintBuildVisual({ inView }: { inView: boolean }) {
+function SprintBuildStage({ inView }: { inView: boolean }) {
   const { t, locale } = useLocaleCurrency();
   const w = t.howWeWork.weeks;
   const reduce = useReducedMotion();
 
   const [playWeek, setPlayWeek] = useState(0);
-  const [manual, setManual] = useState(false);
   const week = reduce ? 2 : playWeek;
 
   useEffect(() => {
-    if (!inView || reduce || manual) return;
+    if (!inView || reduce) return;
     const id = setInterval(() => {
       setPlayWeek((prev) => (prev + 1) % 3);
     }, 2400);
     return () => clearInterval(id);
-  }, [inView, reduce, manual]);
+  }, [inView, reduce]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#120F1E] p-4 text-white">
-      {/* Compact W1 / W2 / W3 Switcher */}
-      <div role="group" className="mb-3 grid grid-cols-3 gap-1 rounded-full bg-white/[0.06] p-1">
-        {w.labels.map((label, i) => (
-          <button
-            suppressHydrationWarning
-            key={label}
-            type="button"
-            aria-pressed={week === i}
-            onClick={() => {
-              setManual(true);
-              setPlayWeek(i);
-            }}
-            className={cn(
-              "relative z-0 min-h-7 cursor-pointer rounded-full font-mono text-[10.5px] font-bold transition-colors",
-              focusRing,
-              week === i ? "text-[#1B1B1B]" : "text-white/55 hover:text-white"
-            )}
-          >
-            {week === i && (
-              <motion.span
-                layoutId="runway-week-pill"
-                transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                className="absolute inset-0 -z-10 rounded-full bg-[#FC636B]"
-              />
-            )}
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {/* Live Morphing Device Screen */}
-      <div className="relative h-36 overflow-hidden rounded-xl border border-white/10 bg-[#0B0914] p-3">
-        <div className="mb-2.5 flex items-center justify-between" aria-hidden="true">
+    <div
+      onClick={() => setPlayWeek((prev) => (prev + 1) % 3)}
+      className="relative flex h-[300px] w-full cursor-pointer flex-col justify-center px-6 py-4 sm:h-[320px]"
+    >
+      {/* Floating minimal phase header */}
+      <div className="mb-4 flex items-center justify-between" aria-hidden="true">
+        <div className="flex items-center gap-2">
           <TriDots size="xs" animated={false} />
-          <span className="font-mono text-[9.5px] font-bold text-white/50">
-            {week === 0 ? "WIREFRAME" : week === 1 ? "API CONNECTED" : "READY TO SHIP"}
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-purple-text">
+            {w.labels[week]}
           </span>
         </div>
+        <span className="font-mono text-[10.5px] font-bold text-ink-muted">
+          {week === 0 ? "WIREFRAME" : week === 1 ? "LIVE DATA" : "READY TO SHIP"}
+        </span>
+      </div>
 
+      {/* Large Full-Width Animated App Canvas (no nested inner boxes!) */}
+      <div className="relative min-h-[205px] w-full">
         <AnimatePresence mode="wait" initial={false}>
           {week === 0 && (
             <motion.div
               key="w0"
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              className="relative grid grid-cols-3 gap-2"
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
+              className="relative grid grid-cols-3 gap-3"
               aria-hidden="true"
             >
-              <div className="col-span-2 h-14 rounded-lg border border-dashed border-white/25 bg-white/[0.03]" />
-              <div className="h-14 rounded-lg border border-dashed border-[#FC636B]/45 bg-[#FC636B]/10" />
-              <div className="col-span-3 h-7 rounded-lg border border-dashed border-white/20" />
-              {/* Animated Builder Cursor */}
+              <div className="col-span-2 h-28 rounded-2xl border-2 border-dashed border-ink/20 bg-surface-sunken/50 dark:border-white/20 dark:bg-white/[0.03]" />
+              <div className="h-28 rounded-2xl border-2 border-dashed border-[#FC636B]/55 bg-[#FC636B]/10" />
+              <div className="col-span-2 h-16 rounded-2xl border-2 border-dashed border-ink/15 dark:border-white/15" />
+              <div className="h-16 rounded-2xl border-2 border-dashed border-[#8B67CE]/45 bg-[#8B67CE]/10" />
+              {/* Large Gliding Builder Cursor */}
               {!reduce && (
                 <motion.span
-                  animate={{ x: [12, 110, 68], y: [8, 42, 18] }}
+                  animate={{ x: [20, 180, 105], y: [18, 92, 46] }}
                   transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
-                  className="pointer-events-none absolute left-0 top-0 text-[#FC636B]"
+                  className="pointer-events-none absolute left-0 top-0 text-[#FC636B] drop-shadow-md"
                 >
-                  <MousePointer2 className="h-4 w-4 fill-[#FC636B]" />
+                  <MousePointer2 className="h-6 w-6 fill-[#FC636B]" />
                 </motion.span>
               )}
             </motion.div>
@@ -241,25 +200,25 @@ function SprintBuildVisual({ inView }: { inView: boolean }) {
               key="w1"
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-2.5"
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
+              className="space-y-4"
               aria-hidden="true"
             >
-              <div className="flex h-14 items-end gap-1.5 rounded-lg bg-white/[0.04] p-2">
-                {[38, 62, 50, 84, 72, 95].map((h, idx) => (
+              <div className="flex h-32 items-end gap-2.5 pt-2">
+                {[42, 66, 54, 86, 74, 98, 82].map((h, idx) => (
                   <motion.span
                     key={idx}
                     initial={{ height: 0 }}
                     animate={{ height: `${h}%` }}
-                    transition={{ duration: 0.4, delay: idx * 0.05 }}
-                    className="flex-1 rounded-t-sm bg-gradient-to-t from-[#6A67CE] to-[#8B67CE]"
+                    transition={{ duration: 0.45, delay: idx * 0.04, ease: "easeOut" }}
+                    className="flex-1 rounded-t-xl bg-gradient-to-t from-[#6A67CE] via-[#8B67CE] to-[#CBB6F8] shadow-[0_6px_18px_rgba(139,103,206,0.3)]"
                   />
                 ))}
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-[#6A67CE]/20 px-2.5 py-1.5 font-mono text-[10px] font-bold text-[#CBB6F8]">
-                <span className="inline-flex items-center gap-1">
-                  <Zap className="h-3 w-3 text-[#FBBC05]" /> Live Data Stream
+              <div className="flex items-center justify-between rounded-2xl bg-[#8B67CE]/14 px-4 py-2.5 font-mono text-xs font-bold text-brand-purple-text">
+                <span className="inline-flex items-center gap-1.5">
+                  <Zap className="h-4 w-4 text-[#FBBC05]" /> Live Data Stream
                 </span>
                 <span>200 OK</span>
               </div>
@@ -271,20 +230,24 @@ function SprintBuildVisual({ inView }: { inView: boolean }) {
               key="w2"
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              className="flex h-24 flex-col justify-between rounded-xl bg-gradient-to-br from-[#8B67CE]/30 via-[#6A67CE]/20 to-[#FC636B]/25 p-3 ring-1 ring-white/15"
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
+              className="flex h-[196px] flex-col justify-between rounded-2xl bg-gradient-to-br from-[#8B67CE]/25 via-[#6A67CE]/18 to-[#FC636B]/20 p-5 ring-1 ring-[#8B67CE]/30"
               aria-hidden="true"
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-xs font-extrabold text-white">v1.0 Polished</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#FBBC05] px-2 py-0.5 font-mono text-[9.5px] font-extrabold text-[#1B1B1B]">
-                  <Check className="h-2.5 w-2.5" /> {w.done}
+                <span className="font-display text-lg font-extrabold text-ink">v1.0 Polished</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FBBC05] px-3 py-1 font-mono text-xs font-extrabold text-[#1B1B1B] shadow-sm">
+                  <Check className="h-3.5 w-3.5" /> {w.done}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="h-2 flex-1 rounded-full bg-white/25" />
-                <span className="h-6 rounded-full bg-white px-3 font-mono text-[9.5px] font-extrabold leading-6 text-[#1B1B1B]">
+              <div className="space-y-2.5">
+                <span className="block h-2.5 w-3/4 rounded-full bg-ink/15 dark:bg-white/20" />
+                <span className="block h-2.5 w-1/2 rounded-full bg-ink/10 dark:bg-white/15" />
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="h-2.5 flex-1 rounded-full bg-gogo-spectrum" />
+                <span className="rounded-full bg-[#1B1B1B] px-4 py-1.5 font-mono text-xs font-extrabold text-white dark:bg-white dark:text-[#1B1B1B]">
                   {locale === "si" ? "අනුමතයි" : "Approved"}
                 </span>
               </div>
@@ -292,128 +255,125 @@ function SprintBuildVisual({ inView }: { inView: boolean }) {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Subtle step progress dots */}
+      <div className="mt-4 flex items-center gap-1.5" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className={cn(
+              "h-1.5 rounded-full transition-all duration-300",
+              i === week ? "w-7 bg-[#FC636B]" : "w-2 bg-ink/15 dark:bg-white/15"
+            )}
+          />
+        ))}
+      </div>
     </div>
   );
 }
 
 /* ============================================================================ */
-/* STAGE 03 VISUAL: INTERACTIVE LIFTOFF CONSOLE & ROCKET TRAJECTORY             */
+/* STAGE 03: FULL-CARD EDGE-TO-EDGE ROCKET TRAJECTORY                           */
 /* ============================================================================ */
 
-function LaunchLiftoffVisual({ inView }: { inView: boolean }) {
+function LaunchLiftoffStage({ inView }: { inView: boolean }) {
   const { locale } = useLocaleCurrency();
   const reduce = useReducedMotion();
 
   const [armedCount, setArmedCount] = useState(3);
-  const [manual, setManual] = useState(false);
   const armed = reduce ? 3 : armedCount;
 
   useEffect(() => {
-    if (!inView || reduce || manual) return;
+    if (!inView || reduce) return;
     let step = 1;
     const id = setInterval(() => {
-      step = (step % 4) + 1; // 1 -> 2 -> 3 -> 4(liftoff hold)
+      step = (step % 4) + 1;
       setArmedCount(Math.min(3, step));
     }, 1150);
     return () => clearInterval(id);
-  }, [inView, reduce, manual]);
-
-  const systems = [
-    { icon: Users, labelEn: "Team", labelSi: "කණ්ඩායම", c: "#8B67CE" },
-    { icon: Database, labelEn: "Data", labelSi: "දත්ත", c: "#FC636B" },
-    { icon: Headphones, labelEn: "Care", labelSi: "සහාය", c: "#FBBC05" },
-  ];
+  }, [inView, reduce]);
 
   const launched = armed >= 3;
+  const milestones = [
+    { icon: Users, label: locale === "si" ? "කණ්ඩායම" : "Team", x: "18%", y: "74%", c: "#8B67CE" },
+    { icon: Database, label: locale === "si" ? "දත්ත" : "Data", x: "50%", y: "58%", c: "#FC636B" },
+    { icon: Headphones, label: locale === "si" ? "සහාය" : "Care", x: "80%", y: "34%", c: "#FBBC05" },
+  ];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#120F1E] p-4 text-white">
-      {/* Trajectory Sky Viewport */}
-      <div className="relative flex h-32 items-center justify-center overflow-hidden rounded-xl bg-[#0B0914]">
-        {/* Animated SVG Launch Curve */}
-        <svg viewBox="0 0 240 110" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <defs>
-            <linearGradient id="runway-arc" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6A67CE" />
-              <stop offset="50%" stopColor="#FC636B" />
-              <stop offset="100%" stopColor="#FBBC05" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 24 92 Q 110 88 212 20"
-            fill="none"
-            stroke="rgba(255,255,255,0.08)"
-            strokeWidth="2"
-            strokeDasharray="4 4"
-          />
-          <motion.path
-            d="M 24 92 Q 110 88 212 20"
-            fill="none"
-            stroke="url(#runway-arc)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            initial={false}
-            animate={{ pathLength: armed / 3 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </svg>
+    <div className="relative flex h-[300px] w-full items-center justify-center overflow-hidden sm:h-[320px]">
+      {/* Huge Sweeping SVG Trajectory Arc spanning the entire card */}
+      <svg viewBox="0 0 360 260" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <linearGradient id="runway-full-arc" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#6A67CE" />
+            <stop offset="50%" stopColor="#FC636B" />
+            <stop offset="100%" stopColor="#FBBC05" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 28 220 Q 175 205 322 44"
+          fill="none"
+          stroke="currentColor"
+          className="text-ink/10 dark:text-white/10"
+          strokeWidth="2.5"
+          strokeDasharray="6 6"
+        />
+        <motion.path
+          d="M 28 220 Q 175 205 322 44"
+          fill="none"
+          stroke="url(#runway-full-arc)"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          initial={false}
+          animate={{ pathLength: armed / 3 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </svg>
 
-        {/* Animated Rocket Badge gliding up the trajectory */}
-        <motion.div
-          animate={{
-            x: armed === 1 ? -54 : armed === 2 ? 0 : 62,
-            y: armed === 1 ? 24 : armed === 2 ? 4 : -24,
-            rotate: armed === 3 ? 12 : 24,
-          }}
-          transition={{ type: "spring", stiffness: 180, damping: 20 }}
-          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FBBC05] to-[#FC636B] text-[#1B1B1B] shadow-[0_0_28px_rgba(251,188,5,0.55)]"
-        >
-          <Rocket className="h-5 w-5" aria-hidden="true" />
-        </motion.div>
+      {/* Floating Milestone Ticks along the flight path */}
+      {milestones.map((m, idx) => {
+        const lit = idx < armed;
+        const Icon = m.icon;
+        return (
+          <motion.span
+            key={m.label}
+            animate={{ opacity: lit ? 1 : 0.35, scale: lit ? 1 : 0.92 }}
+            style={{ left: m.x, top: m.y }}
+            className="absolute z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-surface-raised/90 px-2.5 py-1 font-mono text-[10.5px] font-bold text-ink shadow-sm ring-1 ring-line backdrop-blur-sm"
+          >
+            <Icon className="h-3.5 w-3.5" style={{ color: m.c }} aria-hidden="true" />
+            {m.label}
+          </motion.span>
+        );
+      })}
 
-        {/* Live Status Beacon */}
-        <motion.span
-          animate={{ opacity: launched ? 1 : 0.35, scale: launched ? 1 : 0.94 }}
-          className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#FBBC05]/18 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FBBC05]"
-        >
-          <Sparkles className="h-3 w-3" />
-          {launched ? (locale === "si" ? "සජීවීයි · LIVE" : "LIVE · 99.9%") : "ARMING..."}
-        </motion.span>
-      </div>
+      {/* Large Animated Rocket gliding across the full card */}
+      <motion.div
+        animate={{
+          x: armed === 1 ? -96 : armed === 2 ? 0 : 96,
+          y: armed === 1 ? 66 : armed === 2 ? 12 : -62,
+          rotate: armed === 3 ? 10 : 24,
+        }}
+        transition={{ type: "spring", stiffness: 170, damping: 20 }}
+        className="relative z-20 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FBBC05] to-[#FC636B] text-[#1B1B1B] shadow-[0_0_40px_rgba(251,188,5,0.55)]"
+      >
+        <Rocket className="h-7 w-7" aria-hidden="true" />
+      </motion.div>
 
-      {/* 3 Interactive Pre-Flight System Switches */}
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {systems.map((sys, i) => {
-          const on = i < armed;
-          const Icon = sys.icon;
-          return (
-            <button
-              suppressHydrationWarning
-              key={sys.labelEn}
-              type="button"
-              onClick={() => {
-                setManual(true);
-                setArmedCount(i + 1);
-              }}
-              className={cn(
-                "flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 font-mono text-[10.5px] font-bold transition-all",
-                focusRing,
-                on
-                  ? "border-white/20 bg-white/10 text-white"
-                  : "border-white/[0.06] bg-white/[0.02] text-white/40 hover:text-white/75"
-              )}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0" style={on ? { color: sys.c } : undefined} />
-              <span>{locale === "si" ? sys.labelSi : sys.labelEn}</span>
-            </button>
-          );
-        })}
-      </div>
+      {/* Floating Live Status Beacon */}
+      <motion.span
+        animate={{ opacity: launched ? 1 : 0.4, scale: launched ? 1 : 0.95 }}
+        className="absolute left-6 top-6 inline-flex items-center gap-1.5 rounded-full bg-[#FBBC05]/18 px-3 py-1 font-mono text-[11px] font-bold text-brand-yellow-text"
+      >
+        <Sparkles className="h-3.5 w-3.5" />
+        {launched ? (locale === "si" ? "සජීවීයි · LIVE" : "LIVE · 99.9%") : "ARMING..."}
+      </motion.span>
     </div>
   );
 }
 
-const STAGE_VISUALS = [DiscoverRadarVisual, SprintBuildVisual, LaunchLiftoffVisual];
+const STAGE_VISUALS = [DiscoverRadarStage, SprintBuildStage, LaunchLiftoffStage];
 
 /* ============================================================================ */
 /* SECTION                                                                      */
@@ -453,7 +413,7 @@ export function ProcessSection() {
           />
         </div>
 
-        {/* 3 Visual Animated Runway Cards (Minimum Text, Maximum Visual Clarity) */}
+        {/* 3 Full-Card Edge-to-Edge Animated Runway Cards */}
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {h.steps.map((step, i) => {
             const meta = STEP_META[i];
@@ -471,38 +431,40 @@ export function ProcessSection() {
                   <SpotlightCard
                     accent={meta.glow}
                     className={cn(
-                      "flex h-full flex-col justify-between p-5 transition-all duration-300 sm:p-6",
+                      "h-full transition-all duration-300",
                       isSelected && "ring-2 ring-[#8B67CE]/40"
                     )}
                   >
-                    {/* Compact Minimal Header + Short Description */}
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm"
-                            style={{
-                              backgroundColor: meta.color,
-                              color: i === 0 ? "#FFFFFF" : "#1B1B1B",
-                            }}
-                            aria-hidden="true"
-                          >
-                            <Icon className="h-5 w-5" />
-                          </span>
-                          <h3 className="font-display text-xl font-extrabold tracking-[-0.025em] text-ink">
-                            {step.title}
-                          </h3>
-                        </div>
-                        <span className="shrink-0 rounded-full border border-line bg-surface-sunken px-2.5 py-1 font-mono text-[11px] font-bold text-ink-muted">
+                    <div className="flex h-full flex-col justify-between">
+                      {/* Top Floating Step Pill */}
+                      <div className="flex items-center justify-between px-6 pt-6">
+                        <span
+                          className="flex h-9 w-9 items-center justify-center rounded-xl shadow-sm"
+                          style={{
+                            backgroundColor: meta.color,
+                            color: i === 0 ? "#FFFFFF" : "#1B1B1B",
+                          }}
+                          aria-hidden="true"
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="rounded-full border border-line bg-surface-sunken/80 px-3 py-1 font-mono text-[11px] font-bold text-ink-muted">
                           {meta.num} · {step.when}
                         </span>
                       </div>
-                      <p className="mt-2.5 text-[13.5px] leading-snug text-ink-muted">{step.summary}</p>
-                    </div>
 
-                    {/* Visual Animated Stage */}
-                    <div className="mt-4 flex-1">
-                      <Visual inView={inView} />
+                      {/* Full-Card Unboxed Animated Centerpiece */}
+                      <div className="relative flex flex-1 items-center justify-center">
+                        <Visual inView={inView} />
+                      </div>
+
+                      {/* Clean Minimal Title + Short Description anchored at bottom */}
+                      <div className="px-6 pb-6 pt-2">
+                        <h3 className="font-display text-xl font-extrabold tracking-[-0.025em] text-ink">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1.5 text-[13.5px] leading-snug text-ink-muted">{step.summary}</p>
+                      </div>
                     </div>
                   </SpotlightCard>
                 </div>

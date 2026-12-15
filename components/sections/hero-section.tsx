@@ -236,8 +236,7 @@ export function HeroSection() {
                     >
                       <SpeechCapsule
                         color={activeWord.bg}
-                        textColor={activeWord.fg}
-                        className="shadow-[0_14px_36px_rgba(139,103,206,0.32)] transition-transform duration-200 group-hover/word:scale-[1.03]"
+                        className="text-white shadow-[0_14px_36px_rgba(139,103,206,0.32)] transition-transform duration-200 group-hover/word:scale-[1.03] dark:text-[#1B1B1B]"
                       >
                         {activeWord.word}
                       </SpeechCapsule>
@@ -263,43 +262,6 @@ export function HeroSection() {
           >
             {t.hero.subtitle}
           </motion.p>
-
-          {/* Interactive Craft Quick-Selector Pills */}
-          <motion.div
-            data-enter=""
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 flex flex-wrap gap-2"
-          >
-            {t.hero.chips.map((chip, i) => {
-              const item = CRAFT_DECK[i];
-              const Icon = item.icon;
-              const selected = activeCraft === i;
-              return (
-                <button
-                  suppressHydrationWarning
-                  key={chip}
-                  type="button"
-                  onClick={() => selectCraft(i)}
-                  className={cn(
-                    "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple",
-                    selected
-                      ? "border-transparent bg-[#1B1B1B] text-white shadow-[0_8px_22px_rgba(27,27,27,0.16)] dark:bg-white dark:text-[#1B1B1B]"
-                      : "border-line bg-surface-raised/85 text-ink-muted hover:border-[#8B67CE]/40 hover:text-ink"
-                  )}
-                >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: item.color }}
-                    aria-hidden="true"
-                  />
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  {chip}
-                </button>
-              );
-            })}
-          </motion.div>
 
           {/* Magnetic CTAs */}
           <motion.div
@@ -480,7 +442,7 @@ export function HeroSection() {
                       {/* Animated 7-bar sparkline */}
                       <div className="flex h-24 items-end gap-2 pt-2">
                         {[38, 52, 46, 70, 64, 92, 84].map((h, idx) => (
-                          <div key={idx} className="flex flex-1 flex-col items-center gap-1.5">
+                          <div key={idx} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
                             <motion.span
                               initial={{ height: 0 }}
                               animate={{ height: `${h}%` }}
