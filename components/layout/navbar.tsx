@@ -33,6 +33,7 @@ import {
   type NavGroupKey,
 } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import { features } from "@/lib/features";
 
 const icons = { SplitSquareHorizontal: Columns2, Wrench, Sunrise, Calculator, BadgeCheck };
 
@@ -312,6 +313,8 @@ export function Navbar() {
                 {currency === "LKR" ? "LKR" : "USD"}
               </button>
 
+              {/* Hidden while features.languageSwitch is false */}
+              {features.languageSwitch && (
               <div
                 role="group"
                 aria-label={t.nav.languageAria}
@@ -337,6 +340,7 @@ export function Navbar() {
                   </LocaleSwitchLink>
                 ))}
               </div>
+              )}
 
               <button
                 suppressHydrationWarning

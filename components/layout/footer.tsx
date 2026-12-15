@@ -11,6 +11,7 @@ import { useFreeCheck } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { LocaleSwitchLink } from "@/components/layout/locale-switch-link";
 import { companyConfig } from "@/lib/company";
+import { features } from "@/lib/features";
 import { homeHref, homeSectionHref, navGroups, pageHref, sectionIds } from "@/lib/navigation";
 
 const linkClass =
@@ -119,11 +120,14 @@ export function Footer() {
                     WhatsApp
                   </WhatsAppLink>
                 </li>
-                <li>
-                  <LocaleSwitchLink target={other} hrefLang={other} lang="en" className={linkClass}>
-                    {t.footer.otherLanguage}
-                  </LocaleSwitchLink>
-                </li>
+                {/* Hidden while features.languageSwitch is false */}
+                {features.languageSwitch && (
+                  <li>
+                    <LocaleSwitchLink target={other} hrefLang={other} lang="en" className={linkClass}>
+                      {t.footer.otherLanguage}
+                    </LocaleSwitchLink>
+                  </li>
+                )}
               </ul>
 
               <h2 className={`${headingClass} mt-8`}>{t.footer.legal}</h2>

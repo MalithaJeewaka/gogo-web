@@ -9,4 +9,9 @@
 export const features = {
   productPages: false,
   industryPages: false,
+  /**
+   * Hides the EN/සිං language toggle (navbar + footer link) while the Sinhala
+   * copy is being reworked (16 December 2026). The /si routes still exist.
+   */
+  languageSwitch: false,
 } as const;

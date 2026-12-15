@@ -40,6 +40,8 @@ const CRAFT_DECK = [
   {
     key: "ai",
     color: "#8B67CE",
+    /** Metric text: darker brand shade in light mode for contrast on white. */
+    metricClass: "text-brand-purple-text dark:text-[#8B67CE]",
     icon: Bot,
     tagEn: "AI AGENT · 0.4s REPLY",
     tagSi: "AI සහායක · තත් 0.4",
@@ -50,6 +52,7 @@ const CRAFT_DECK = [
   {
     key: "software",
     color: "#6A67CE",
+    metricClass: "text-brand-indigo-text dark:text-[#6A67CE]",
     icon: CodeXml,
     tagEn: "CLOUD OPS · LIVE SYNC",
     tagSi: "CLOUD පද්ධති · සජීවී",
@@ -60,6 +63,7 @@ const CRAFT_DECK = [
   {
     key: "marketing",
     color: "#FC636B",
+    metricClass: "text-brand-pink-text dark:text-[#FC636B]",
     icon: Megaphone,
     tagEn: "CONTENT ENGINE · ON AIR",
     tagSi: "අන්තර්ගත සැලැස්ම · සක්‍රීය",
@@ -70,6 +74,7 @@ const CRAFT_DECK = [
   {
     key: "branding",
     color: "#FBBC05",
+    metricClass: "text-brand-yellow-text dark:text-[#FBBC05]",
     icon: Palette,
     tagEn: "IDENTITY SYSTEM · UNIFIED",
     tagSi: "සන්නාම පද්ධතිය · ඒකාබද්ධ",
@@ -316,7 +321,7 @@ export function HeroSection() {
           className="relative lg:col-span-6 xl:col-span-5"
         >
           <TiltCard3D intensity={6} className="group">
-            <div className="relative overflow-hidden rounded-[32px] border border-white/12 bg-[#13101F] p-5 text-white shadow-[0_32px_90px_rgba(19,16,31,0.34)] sm:p-6 dark:border-white/14 dark:shadow-[0_32px_90px_rgba(0,0,0,0.75)]">
+            <div className="relative overflow-hidden rounded-[32px] border border-line bg-white dark:bg-[#13101F] p-5 text-ink dark:text-white shadow-[0_32px_90px_rgba(139,103,206,0.16)] sm:p-6 dark:border-white/14 dark:shadow-[0_32px_90px_rgba(0,0,0,0.75)]">
               {/* Dynamic ambient glow matching active craft colour */}
               <div
                 className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-35 blur-[70px] transition-colors duration-500"
@@ -325,14 +330,14 @@ export function HeroSection() {
               />
 
               {/* Studio Window Chrome */}
-              <div className="relative z-10 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="relative z-10 flex items-center justify-between gap-3 border-b border-line dark:border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
                   <TriDots size="sm" />
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/65">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-white/65">
                     {locale === "si" ? currentDeck.tagSi : currentDeck.tagEn}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-2.5 py-1 font-mono text-[11px] font-semibold text-white/90">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.05] dark:bg-white/[0.08] px-2.5 py-1 font-mono text-[11px] font-semibold text-ink/85 dark:text-white/90">
                   <span
                     className="h-1.5 w-1.5 animate-pulse rounded-full"
                     style={{ backgroundColor: currentDeck.color }}
@@ -345,7 +350,7 @@ export function HeroSection() {
               <div
                 role="tablist"
                 aria-label={t.nav.items.fourThings.label}
-                className="relative z-10 mt-4 grid grid-cols-4 gap-1.5 rounded-2xl bg-white/[0.05] p-1"
+                className="relative z-10 mt-4 grid grid-cols-4 gap-1.5 rounded-2xl bg-ink/[0.04] dark:bg-white/[0.05] p-1"
               >
                 {CRAFT_DECK.map((item, i) => {
                   const Icon = item.icon;
@@ -360,14 +365,14 @@ export function HeroSection() {
                       onClick={() => selectCraft(i)}
                       className={cn(
                         "relative flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B67CE]",
-                        on ? "text-white" : "text-white/55 hover:text-white/85"
+                        on ? "text-ink dark:text-white" : "text-ink-muted dark:text-white/55 hover:text-ink dark:hover:text-white/85"
                       )}
                     >
                       {on && (
                         <motion.span
                           layoutId="hero-deck-tab"
                           transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 -z-10 rounded-xl bg-white/14 ring-1 ring-white/15"
+                          className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_2px_8px_rgba(27,27,27,0.08)] dark:bg-white/14 dark:shadow-none ring-1 ring-ink/10 dark:ring-white/15"
                         />
                       )}
                       <Icon className="h-3.5 w-3.5 shrink-0" style={on ? { color: item.color } : undefined} />
@@ -378,7 +383,7 @@ export function HeroSection() {
               </div>
 
               {/* Animated Live Craft Stage */}
-              <div className="relative z-10 mt-4 min-h-[228px] rounded-2xl border border-white/[0.08] bg-[#0B0914]/85 p-4">
+              <div className="relative z-10 mt-4 min-h-[228px] rounded-2xl border border-line dark:border-white/[0.08] bg-surface-sunken dark:bg-[#0B0914]/85 p-4">
                 <AnimatePresence mode="wait" initial={false}>
                   {activeCraft === 0 && (
                     <motion.div
@@ -390,7 +395,7 @@ export function HeroSection() {
                       className="space-y-3"
                     >
                       <div className="flex justify-end">
-                        <div className="max-w-[82%] rounded-2xl rounded-tr-sm bg-white/10 px-3.5 py-2.5 text-[13.5px] text-white/90">
+                        <div className="max-w-[82%] rounded-2xl rounded-tr-sm bg-white shadow-[0_1px_3px_rgba(27,27,27,0.06)] dark:bg-white/10 dark:shadow-none px-3.5 py-2.5 text-[13.5px] text-ink/85 dark:text-white/90">
                           {t.whatWeFix.ai.chat.samples[0].q}
                         </div>
                       </div>
@@ -403,10 +408,10 @@ export function HeroSection() {
                             {t.whatWeFix.ai.chat.samples[0].a}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#FBBC05]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#FBBC05]">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#FBBC05]/18 dark:bg-[#FBBC05]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-brand-yellow-text dark:text-[#FBBC05]">
                               <Zap className="h-3 w-3" /> 0.4s auto-reply
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[11px] text-white/75">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-ink/[0.05] dark:bg-white/[0.07] px-2.5 py-0.5 text-[11px] text-ink-muted dark:text-white/75">
                               <CheckCircle2 className="h-3 w-3 text-[#8B67CE]" />
                               {t.whatWeFix.ai.chat.checkedByPerson}
                             </span>
@@ -427,14 +432,14 @@ export function HeroSection() {
                     >
                       <div className="flex items-baseline justify-between">
                         <div>
-                          <p className="font-mono text-[11px] uppercase tracking-wider text-white/55">
+                          <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-white/55">
                             {t.whatWeFix.software.dashboard.sales}
                           </p>
-                          <p className="font-display mt-0.5 text-2xl font-extrabold tabular-nums text-white">
+                          <p className="font-display mt-0.5 text-2xl font-extrabold tabular-nums text-ink dark:text-white">
                             {formatAmount(1284500)}
                           </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#6A67CE]/25 px-2.5 py-1 font-mono text-xs font-bold text-[#B8B6F8]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#6A67CE]/12 dark:bg-[#6A67CE]/25 px-2.5 py-1 font-mono text-xs font-bold text-brand-indigo-text dark:text-[#B8B6F8]">
                           <TrendingUp className="h-3.5 w-3.5" /> +38.4%
                         </span>
                       </div>
@@ -451,10 +456,10 @@ export function HeroSection() {
                                 "w-full rounded-t-md",
                                 idx === 5
                                   ? "bg-gradient-to-t from-[#6A67CE] to-[#8B67CE] shadow-[0_0_16px_rgba(106,103,206,0.55)]"
-                                  : "bg-white/14"
+                                  : "bg-ink/[0.07] dark:bg-white/14"
                               )}
                             />
-                            <span className="font-mono text-[10px] text-white/45">
+                            <span className="font-mono text-[10px] text-ink-muted dark:text-white/45">
                               {t.whatWeFix.software.dashboard.days[idx]}
                             </span>
                           </div>
@@ -480,19 +485,19 @@ export function HeroSection() {
                         ].map((card) => (
                           <div
                             key={card.label}
-                            className="group/reel relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-3"
+                            className="group/reel relative overflow-hidden rounded-xl border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-3"
                           >
                             <div className={cn("h-16 rounded-lg bg-gradient-to-br opacity-85", card.bg)} />
                             <div className="mt-2 flex items-center justify-between">
-                              <span className="text-[11px] font-semibold text-white/85">{card.label}</span>
+                              <span className="text-[11px] font-semibold text-ink/85 dark:text-white/85">{card.label}</span>
                               <Clapperboard className="h-3 w-3 text-[#FC636B]" />
                             </div>
-                            <p className="font-mono text-xs font-bold text-white">{card.views}</p>
+                            <p className="font-mono text-xs font-bold text-ink dark:text-white">{card.views}</p>
                           </div>
                         ))}
                       </div>
-                      <div className="flex items-center justify-between rounded-xl bg-white/[0.06] px-3 py-2 text-xs">
-                        <span className="text-white/75">{t.whatWeFix.marketing.planned}</span>
+                      <div className="flex items-center justify-between rounded-xl bg-white dark:bg-white/[0.06] px-3 py-2 text-xs">
+                        <span className="text-ink-muted dark:text-white/75">{t.whatWeFix.marketing.planned}</span>
                         <span className="font-mono font-bold text-[#FC636B]">30d locked</span>
                       </div>
                     </motion.div>
@@ -507,17 +512,17 @@ export function HeroSection() {
                       transition={{ duration: 0.24 }}
                       className="space-y-3.5"
                     >
-                      <div className="flex items-center justify-between rounded-xl bg-white/[0.05] p-3">
+                      <div className="flex items-center justify-between rounded-xl bg-ink/[0.04] dark:bg-white/[0.05] p-3">
                         <div className="flex items-center gap-3">
                           <span className="font-display flex h-11 w-11 items-center justify-center rounded-2xl bg-[#8B67CE] text-lg font-extrabold text-white shadow-[0_8px_20px_rgba(139,103,206,0.45)]">
                             Aa
                           </span>
                           <div>
-                            <p className="font-display text-sm font-bold text-white">GOGO Spectrum System</p>
-                            <p className="font-mono text-[11px] text-white/55">Logo · Type · Motion · Packaging</p>
+                            <p className="font-display text-sm font-bold text-ink dark:text-white">GOGO Spectrum System</p>
+                            <p className="font-mono text-[11px] text-ink-muted dark:text-white/55">Logo · Type · Motion · Packaging</p>
                           </div>
                         </div>
-                        <Sparkles className="h-4 w-4 text-[#FBBC05]" />
+                        <Sparkles className="h-4 w-4 text-brand-yellow-text dark:text-[#FBBC05]" />
                       </div>
                       <div className="grid grid-cols-4 gap-2">
                         {[
@@ -526,12 +531,12 @@ export function HeroSection() {
                           { hex: "#FC636B", name: "Coral" },
                           { hex: "#FBBC05", name: "Amber" },
                         ].map((sw) => (
-                          <div key={sw.hex} className="rounded-xl bg-white/[0.04] p-2 text-center">
+                          <div key={sw.hex} className="rounded-xl bg-white dark:bg-white/[0.04] p-2 text-center">
                             <span
-                              className="mx-auto block h-8 w-full rounded-lg ring-1 ring-white/15"
+                              className="mx-auto block h-8 w-full rounded-lg ring-1 ring-ink/10 dark:ring-white/15"
                               style={{ backgroundColor: sw.hex }}
                             />
-                            <span className="mt-1.5 block font-mono text-[10px] text-white/70">{sw.hex}</span>
+                            <span className="mt-1.5 block font-mono text-[10px] text-ink-muted dark:text-white/70">{sw.hex}</span>
                           </div>
                         ))}
                       </div>
@@ -545,12 +550,11 @@ export function HeroSection() {
                 <div>
                   <div className="flex items-baseline gap-2">
                     <span
-                      className="font-display text-2xl font-extrabold tabular-nums"
-                      style={{ color: currentDeck.color }}
+                      className={cn("font-display text-2xl font-extrabold tabular-nums", currentDeck.metricClass)}
                     >
                       {currentDeck.metric}
                     </span>
-                    <span className="text-xs text-white/65">
+                    <span className="text-xs text-ink-muted dark:text-white/65">
                       {locale === "si" ? currentDeck.metricLabelSi : currentDeck.metricLabelEn}
                     </span>
                   </div>

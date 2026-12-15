@@ -140,30 +140,30 @@ export function DailyBriefingSection() {
 
             {/* Right Big Interactive iPhone Mockup */}
             <div className="flex justify-center lg:col-span-6 lg:justify-end">
-              <div className="w-full max-w-[400px] rounded-[50px] border border-white/15 bg-[#09080F] p-3.5 shadow-[0_36px_100px_rgba(19,16,31,0.38)] sm:max-w-[430px]">
+              <div className="w-full max-w-[400px] rounded-[50px] border border-line dark:border-white/15 bg-white dark:bg-[#09080F] p-3.5 shadow-[0_36px_100px_rgba(139,103,206,0.2)] sm:max-w-[430px] dark:shadow-[0_36px_100px_rgba(19,16,31,0.38)]">
                 <div className="mx-auto mb-2.5 flex h-5 w-28 items-center justify-center rounded-full bg-black">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#8B67CE]" />
                 </div>
 
-                <div className="overflow-hidden rounded-[36px] bg-[#12161F]">
+                <div className="overflow-hidden rounded-[36px] bg-surface-sunken dark:bg-[#12161F]">
                   {/* Phone Status Bar */}
-                  <div className="flex items-center justify-between bg-[#1A162B] px-5 pt-2.5 font-mono text-[11px] font-semibold text-white/90">
+                  <div className="flex items-center justify-between bg-white dark:bg-[#1A162B] px-5 pt-2.5 font-mono text-[11px] font-semibold text-ink/85 dark:text-white/90">
                     <span>07:30</span>
                     <span className="flex items-center gap-1.5" aria-hidden="true">
                       <Signal className="h-3 w-3" />
                       <Wifi className="h-3 w-3" />
-                      <BatteryFull className="h-3.5 w-3.5 text-[#FBBC05]" />
+                      <BatteryFull className="h-3.5 w-3.5 text-brand-yellow-text dark:text-[#FBBC05]" />
                     </span>
                   </div>
 
                   {/* Chat Header */}
-                  <div className="flex items-center gap-3 border-b border-white/10 bg-[#1A162B] px-4 pb-3 pt-2 text-white">
+                  <div className="flex items-center gap-3 border-b border-line dark:border-white/10 bg-white dark:bg-[#1A162B] px-4 pb-3 pt-2 text-ink dark:text-white">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#8B67CE] to-[#6A67CE] text-xs font-extrabold shadow-[0_0_16px_rgba(139,103,206,0.5)]">
                       GO
                     </span>
                     <div>
                       <p className="text-[15px] font-bold leading-tight">{b.sender}</p>
-                      <p className="font-mono text-[11px] text-[#CBB6F8]">
+                      <p className="font-mono text-[11px] text-brand-purple-text dark:text-[#CBB6F8]">
                         {phase === "typing" ? b.typing : "WhatsApp · Autopilot"}
                       </p>
                     </div>
@@ -178,7 +178,7 @@ export function DailyBriefingSection() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                          className="w-fit rounded-2xl rounded-tl-sm bg-white/10 px-3.5 py-2 font-mono text-xs text-white/75"
+                          className="w-fit rounded-2xl rounded-tl-sm bg-white dark:bg-white/10 px-3.5 py-2 font-mono text-xs text-ink-muted dark:text-white/75"
                         >
                           {b.typing}
                         </motion.p>
@@ -186,7 +186,7 @@ export function DailyBriefingSection() {
                     </AnimatePresence>
 
                     {shown > 0 && (
-                      <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-white/10 bg-[#1D1A2E] px-4 py-3.5 text-[14px] leading-relaxed text-white shadow-md">
+                      <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-line dark:border-white/10 bg-white dark:bg-[#1D1A2E] px-4 py-3.5 text-[14px] leading-relaxed text-ink dark:text-white shadow-sm dark:shadow-md">
                         {lines.slice(0, shown).map((line, i) => (
                           <motion.p
                             key={line}
@@ -194,16 +194,16 @@ export function DailyBriefingSection() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.18 }}
                             className={cn(
-                              i === 0 && "font-bold text-[#FBBC05]",
-                              i > 0 && i < lines.length - 1 && "mt-2 pl-3 -indent-3 text-white/90",
-                              i === lines.length - 1 && "mt-2.5 text-xs text-white/60"
+                              i === 0 && "font-bold text-brand-yellow-text dark:text-[#FBBC05]",
+                              i > 0 && i < lines.length - 1 && "mt-2 pl-3 -indent-3 text-ink/85 dark:text-white/90",
+                              i === lines.length - 1 && "mt-2.5 text-xs text-ink-muted dark:text-white/60"
                             )}
                           >
                             {i > 0 && i < lines.length - 1 ? "• " : ""}
                             {line}
                           </motion.p>
                         ))}
-                        <p className="mt-1.5 flex items-center justify-end gap-1 font-mono text-[10px] text-white/45">
+                        <p className="mt-1.5 flex items-center justify-end gap-1 font-mono text-[10px] text-ink-muted dark:text-white/45">
                           07:30
                           <CheckCheck className="h-3.5 w-3.5 text-[#8B67CE]" aria-hidden="true" />
                         </p>
@@ -225,13 +225,13 @@ export function DailyBriefingSection() {
                           className={cn(
                             "flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B67CE]",
                             approved
-                              ? "bg-white/10 text-white/75"
+                              ? "bg-white dark:bg-white/10 text-ink-muted dark:text-white/75"
                               : "bg-gradient-to-r from-[#8B67CE] to-[#6A67CE] text-white shadow-[0_8px_20px_rgba(139,103,206,0.4)] hover:brightness-110"
                           )}
                         >
                           {approved ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-[#FBBC05]" />
+                              <Check className="h-3.5 w-3.5 text-brand-yellow-text dark:text-[#FBBC05]" />
                               {locale === "si" ? "වට්ටම අනුමත කළා" : "Discount Approved"}
                             </>
                           ) : (
@@ -246,7 +246,7 @@ export function DailyBriefingSection() {
                           <motion.div
                             initial={{ opacity: 0, scale: 0.96 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="rounded-xl bg-[#FBBC05]/16 px-3 py-2 font-mono text-[11px] font-semibold text-[#FBBC05]"
+                            className="rounded-xl bg-[#FFF9EB] dark:bg-[#FBBC05]/16 px-3 py-2 font-mono text-[11px] font-semibold text-brand-yellow-text dark:text-[#FBBC05]"
                           >
                             {locale === "si"
                               ? "✓ POS පද්ධතිය යාවත්කාලීනයි · 07:31"
@@ -257,7 +257,7 @@ export function DailyBriefingSection() {
                     )}
                   </div>
                 </div>
-                <p className="mt-2.5 text-center font-mono text-[11px] text-white/45">{b.exampleFigures}</p>
+                <p className="mt-2.5 text-center font-mono text-[11px] text-ink-muted dark:text-white/45">{b.exampleFigures}</p>
               </div>
             </div>
           </div>
