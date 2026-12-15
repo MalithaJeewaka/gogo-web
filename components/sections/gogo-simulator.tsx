@@ -539,7 +539,6 @@ export function GogoSimulatorSection() {
               {serviceOrder.map((key, i) => {
                 const active = activeService === key;
                 const Icon = SERVICE_ICONS[key];
-                const dotColor = tones[serviceTone[key]].hex;
                 return (
                   <button
                     suppressHydrationWarning
@@ -565,7 +564,6 @@ export function GogoSimulatorSection() {
                         className="absolute inset-0 -z-10 rounded-xl bg-[#1B1B1B] shadow-md sm:rounded-full dark:bg-white"
                       />
                     )}
-                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: dotColor }} aria-hidden="true" />
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{t.beforeAfter.services[key].tab}</span>
                   </button>

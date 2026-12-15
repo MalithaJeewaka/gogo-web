@@ -156,9 +156,8 @@ export function DailyBriefingSection() {
                   ].map((pill) => (
                     <span
                       key={pill.label}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/85"
+                      className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/85"
                     >
-                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: pill.c }} />
                       {pill.label}
                     </span>
                   ))}
