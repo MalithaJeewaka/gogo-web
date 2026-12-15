@@ -134,6 +134,15 @@ export function AssessmentSection() {
           />
         </div>
       )}
+      {/* Full-section frosted crystal / glass veil refracting WebThreads for crisp readability */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[2] border-y border-black/[0.06] bg-white/55 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#0B0914]/60"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(125deg,rgba(255,255,255,0.45)_0%,rgba(139,103,206,0.06)_45%,rgba(255,255,255,0.2)_100%)] dark:bg-[linear-gradient(125deg,rgba(255,255,255,0.06)_0%,rgba(139,103,206,0.08)_45%,rgba(255,255,255,0.02)_100%)]"
+        aria-hidden="true"
+      />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
