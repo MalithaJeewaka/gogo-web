@@ -2,7 +2,7 @@ export type Locale = "en" | "si";
 
 /** "What do you need help with?" choices in the free business check form (pick any). */
 export type NeedKey = "presence" | "ai" | "website" | "software" | "branding" | "unsure";
-export type WorkCaseId = "ceylon-mart" | "serendib-direct" | "kandy-craft";
+export type WorkCaseId = "gogo-studio" | "edu-stream" | "code-shield" | "jk-photography" | "aura-chain";
 /** The four service areas (docs/GOGO DIGITAL LABS Company Overview.pdf, section 4). */
 export type ServiceKey = "ai" | "software" | "marketing" | "branding";
 export type PortfolioCategory = ServiceKey;
@@ -16,16 +16,14 @@ type Seven = [string, string, string, string, string, string, string];
 
 export interface WorkCaseCopy {
   title: string;
+  /** Short label above the title, e.g. "B2B SaaS · Studio operations". */
   category: string;
-  problem: string;
-  did: string;
-  /** Plain sentence, no numbers: shown while the client hasn't confirmed figures. */
-  outcome: string;
-  /** Numeric outcome: shown only when the case is marked verified. */
-  outcomeVerified?: string;
-  metricsVerified?: [string, string];
-  /** Concept cards only. */
-  wouldDo?: string;
+  /** What it is and who it's for, in one or two sentences. */
+  summary: string;
+  /** The standout piece of engineering, shown in the "Key build" box. */
+  highlight: string;
+  /** Our role on the project. */
+  role: string;
 }
 
 interface NavItemCopy {
@@ -331,13 +329,9 @@ export interface Dictionary {
   work: {
     title: string;
     subtitle: string;
-    problem: string;
-    whatWeDid: string;
-    whatWeBuilt: string;
-    whatChanged: string;
-    whatItWouldDo: string;
-    clientTag: string;
-    conceptTag: string;
+    highlightLabel: string;
+    roleLabel: string;
+    stackLabel: string;
     seeAll: string;
     cases: Record<WorkCaseId, WorkCaseCopy>;
   };
@@ -912,47 +906,56 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     work: {
       title: "Built the GOGO way.",
-      subtitle: "Shipped client systems and studio concepts.",
-      problem: "The problem",
-      whatWeDid: "What we did",
-      whatWeBuilt: "What we built",
-      whatChanged: "What changed",
-      whatItWouldDo: "What it would do",
-      clientTag: "Client project",
-      conceptTag: "Concept",
+      subtitle: "Products and platforms we've designed, built and shipped.",
+      highlightLabel: "Key build",
+      roleLabel: "Our role",
+      stackLabel: "Built with",
       seeAll: "See all our work",
       cases: {
-        "ceylon-mart": {
-          title: "Ceylon Mart",
-          category: "Software: billing and stock",
-          problem:
-            "Three branches kept stock in separate Excel sheets, and the cash didn't add up at the end of the day.",
-          did: "One billing system for all three branches, which keeps working when the internet drops.",
-          outcome:
-            "Stock now matches across all three branches, and staff spend much less time on end-of-day paperwork.",
-          outcomeVerified:
-            "Stock is 99.4% accurate across the branches, and staff save 4.5 hours of paperwork every day.",
-          metricsVerified: ["99.4% stock accuracy", "4.5 hours saved a day"],
+        "gogo-studio": {
+          title: "GoGo Studio",
+          category: "B2B SaaS · Studio operations",
+          summary:
+            "One operating system for photography studios and creative teams: projects, shoot scheduling, equipment, invoicing and client CRM in one place.",
+          highlight:
+            "Multi-tenant from day one. Each studio's data is isolated at the database level, with role-based access for owners, staff and freelancers.",
+          role: "System design and full-stack development",
         },
-        "serendib-direct": {
-          title: "Serendib Direct",
-          category: "AI and e-commerce",
-          problem: "Customers who messaged on WhatsApp at night waited until morning for a price.",
-          did: "A fast online shop with an assistant that knows what's in stock.",
-          outcome: "",
-          wouldDo:
-            "Answer price and stock questions straight away, day or night, and pass anything unusual to a person.",
+        "edu-stream": {
+          title: "Edu Stream",
+          category: "E-learning platform",
+          summary:
+            "An online course platform where students browse, subscribe and learn, with secure Google sign-in and Stripe payments.",
+          highlight:
+            "Sign-in, courses and payments run as separate microservices in Docker behind Nginx, so each part deploys and scales on its own.",
+          role: "System architecture and full-stack engineering",
         },
-        "kandy-craft": {
-          title: "Kandy Craft Roasters",
-          category: "Branding and website",
-          problem:
-            "Old packaging and mixed social media posts meant shoppers didn't recognise the coffee on the shelf.",
-          did: "A new logo, colours and packaging, plus an online shop that matches.",
-          outcome:
-            "The brand now looks the same on the shelf, online and on social media, and more customers order again online.",
-          outcomeVerified: "Repeat online orders went up 62% within 60 days of the relaunch.",
-          metricsVerified: ["+62% repeat orders", "Full brand kit"],
+        "code-shield": {
+          title: "Code Shield",
+          category: "AI · Code security",
+          summary:
+            "An AI security agent that scans codebases for vulnerabilities, explains why each one matters and suggests a fix, for Python, JavaScript and Java.",
+          highlight:
+            "A multi-agent LangGraph workflow pairs Semgrep analysis with RAG over the whole repository, then re-checks every suggested fix before showing it.",
+          role: "AI engineering and full-stack development",
+        },
+        "jk-photography": {
+          title: "JK Photography",
+          category: "Portfolio and marketplace",
+          summary:
+            "A complete online home for award-winning Sri Lankan photographer Jagath Kalupahana: a striking gallery, a print marketplace and an easy admin dashboard.",
+          highlight:
+            "A built-in content manager lets the client update galleries, awards and products without needing a developer.",
+          role: "Full-stack development and UX/UI design",
+        },
+        "aura-chain": {
+          title: "Aura Chain",
+          category: "AI · Blockchain · Civic tech",
+          summary:
+            "A civic incident platform where citizens report problems safely and anonymously, and authorities act on a tamper-proof record.",
+          highlight:
+            "Zero-knowledge proofs hide who reported, smart contracts and IPFS keep the audit trail, and an AI oracle filters spam and lifts emergencies. Gasless, so nobody needs crypto.",
+          role: "System architecture and software engineering",
         },
       },
     },
@@ -1161,7 +1164,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       metaDescription:
         "Work by GOGO Digital Labs: AI and automation, software and websites, digital marketing and branding for growing businesses.",
       title: "Our work",
-      subtitle: "Real problems we've solved for real businesses. More projects are on their way.",
+      subtitle: "Platforms we've designed and built, from AI security to SaaS. More projects are on their way.",
       filterAll: "All",
       filtersAria: "Show work by type",
       categories: {
@@ -1173,7 +1176,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       comingSoonTitle: "New project coming soon",
       comingSoonText: "We're preparing this story. Check back soon.",
       emptyFilter: "No projects of this type yet.",
-      ctaTitle: "Want results like these?",
+      ctaTitle: "Want to build something like this?",
       ctaText: "Start with a free business check.",
       backHome: "Back to the home page",
     },
@@ -1654,50 +1657,56 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     work: {
       title: "GOGO සමඟ අප කළ දේ",
-      subtitle:
-        "සැබෑ ව්‍යාපාර සඳහා අප කළ දේ, සහ කළ හැකි දේ පෙන්වීමට අප හැදූ එක් අදහසක්.",
-      problem: "ගැටලුව",
-      whatWeDid: "අප කළ දේ",
-      whatWeBuilt: "අප හැදූ දේ",
-      whatChanged: "වෙනස් වූ දේ",
-      whatItWouldDo: "මෙයින් කළ හැකි දේ",
-      clientTag: "පාරිභෝගික ව්‍යාපෘතිය",
-      conceptTag: "අදහසක් (Concept)",
+      subtitle: "අප නිර්මාණය කර, ගොඩනඟා, දියත් කළ නිෂ්පාදන සහ වේදිකා.",
+      highlightLabel: "ප්‍රධාන තාක්ෂණය",
+      roleLabel: "අපේ කාර්යභාරය",
+      stackLabel: "භාවිත තාක්ෂණය",
       seeAll: "අපේ සියලු වැඩ බලන්න",
       cases: {
-        "ceylon-mart": {
-          title: "Ceylon Mart",
-          category: "මෘදුකාංග: බිල්පත් සහ තොග",
-          problem:
-            "ශාඛා තුනේම තොග වෙන වෙනම Excel ගොනුවල තිබුණා. දවස අවසානයේ මුදල් ගැළපුණේ නැහැ.",
-          did: "ශාඛා තුනටම එකම බිල්පත් පද්ධතියක්. අන්තර්ජාලය නැති වුණත් එය දිගටම වැඩ කරනවා.",
-          outcome:
-            "දැන් ශාඛා තුනේම තොග ගැළපෙනවා. දවස අවසානයේ ලියකියවිලි වැඩට කාර්ය මණ්ඩලය ගත කරන කාලය බොහෝ අඩු වෙලා.",
-          outcomeVerified:
-            "ශාඛා පුරා තොග 99.4% නිවැරදියි. කාර්ය මණ්ඩලයට දිනකට ලියකියවිලි වැඩ පැය 4.5ක් ඉතිරි වෙනවා.",
-          metricsVerified: ["තොග නිරවද්‍යතාව 99.4%", "දිනකට පැය 4.5ක් ඉතිරියි"],
+        "gogo-studio": {
+          title: "GoGo Studio",
+          category: "B2B SaaS · ස්ටුඩියෝ කළමනාකරණය",
+          summary:
+            "ඡායාරූප ස්ටුඩියෝ සහ නිර්මාණ කණ්ඩායම් සඳහා එකම පද්ධතියක්: ව්‍යාපෘති, රූගත කිරීම් කාලසටහන්, උපකරණ, ඉන්වොයිස් සහ පාරිභෝගික CRM එකම තැනක.",
+          highlight:
+            "මුල සිටම multi-tenant. එක් එක් ස්ටුඩියෝවේ දත්ත database මට්ටමින්ම වෙන් කර ඇති අතර, හිමිකරුවන්ට, කාර්ය මණ්ඩලයට සහ freelancers ලාට වෙන වෙනම අවසර ඇත.",
+          role: "පද්ධති නිර්මාණය සහ full-stack සංවර්ධනය",
         },
-        "serendib-direct": {
-          title: "Serendib Direct",
-          category: "AI සහ e-commerce",
-          problem:
-            "රාත්‍රියේ WhatsApp එකෙන් පණිවිඩ එවූ පාරිභෝගිකයන්ට මිල දැනගන්න උදේ වෙනකම් ඉන්න වුණා.",
-          did: "තොගයේ ඇති දේ දන්නා සහායකයෙක් සහිත වේගවත් online සාප්පුවක්.",
-          outcome: "",
-          wouldDo:
-            "දිවා රෑ නොබලා මිල සහ තොග ගැන ප්‍රශ්නවලට වහාම පිළිතුරු දීම, සහ අසාමාන්‍ය දේ මිනිසෙකුට යොමු කිරීම.",
+        "edu-stream": {
+          title: "Edu Stream",
+          category: "e-learning වේදිකාව",
+          summary:
+            "සිසුන්ට පාඨමාලා සොයා, දායක වී ඉගෙනීමට හැකි online පාඨමාලා වේදිකාවක්. ආරක්ෂිත Google පිවිසුම සහ Stripe ගෙවීම් සමඟ.",
+          highlight:
+            "පිවිසුම, පාඨමාලා සහ ගෙවීම් වෙන වෙනම microservices ලෙස Nginx පිටුපස Docker තුළ ධාවනය වේ. එබැවින් සෑම කොටසක්ම තනිවම deploy කර පරිමාණය කළ හැක.",
+          role: "පද්ධති ගෘහනිර්මාණය සහ full-stack ඉංජිනේරු කටයුතු",
         },
-        "kandy-craft": {
-          title: "Kandy Craft Roasters",
-          category: "සන්නාමය සහ වෙබ් අඩවිය",
-          problem:
-            "පරණ ඇසුරුම් සහ නොගැළපෙන සමාජ මාධ්‍ය පළකිරීම් නිසා රාක්කයේ තිබුණු කෝපි පාරිභෝගිකයන්ට හඳුනාගන්න බැරි වුණා.",
-          did: "නව ලාංඡනයක්, වර්ණ සහ ඇසුරුම්, ඒවාට ගැළපෙන online සාප්පුවක් සමඟ.",
-          outcome:
-            "දැන් රාක්කයේ, online සහ සමාජ මාධ්‍යවල සන්නාමය එකම විදිහට පෙනෙනවා. වැඩි පාරිභෝගිකයන් නැවත online ඇණවුම් කරනවා.",
-          outcomeVerified:
-            "නැවත දියත් කිරීමෙන් දින 60ක් ඇතුළත නැවත online ඇණවුම් 62%කින් වැඩි වුණා.",
-          metricsVerified: ["නැවත ඇණවුම් +62%", "සම්පූර්ණ සන්නාම කට්ටලය"],
+        "code-shield": {
+          title: "Code Shield",
+          category: "AI · කේත ආරක්ෂාව",
+          summary:
+            "කේතයේ ආරක්ෂක දුර්වලතා සොයා, ඒවා වැදගත් වන්නේ ඇයිදැයි පැහැදිලි කර, විසඳුම් යෝජනා කරන AI ආරක්ෂක agent කෙනෙක්. Python, JavaScript සහ Java සඳහා.",
+          highlight:
+            "LangGraph multi-agent workflow එකක් Semgrep විශ්ලේෂණය සමස්ත repository එක පිළිබඳ RAG සමඟ එකතු කර, සෑම විසඳුමක්ම පෙන්වීමට පෙර නැවත පරීක්ෂා කරයි.",
+          role: "AI ඉංජිනේරු කටයුතු සහ full-stack සංවර්ධනය",
+        },
+        "jk-photography": {
+          title: "JK Photography",
+          category: "Portfolio සහ marketplace",
+          summary:
+            "සම්මානලාභී ශ්‍රී ලාංකික ඡායාරූප ශිල්පී ජගත් කළුපහන සඳහා සම්පූර්ණ online නිවහනක්: ආකර්ෂණීය gallery එකක්, ඡායාරූප marketplace එකක් සහ පහසු admin dashboard එකක්.",
+          highlight:
+            "ගොඩනැගූ content manager එක නිසා developer කෙනෙකු නැතිවම gallery, සම්මාන සහ නිෂ්පාදන යාවත්කාලීන කිරීමට පාරිභෝගිකයාට හැකියි.",
+          role: "Full-stack සංවර්ධනය සහ UX/UI නිර්මාණය",
+        },
+        "aura-chain": {
+          title: "Aura Chain",
+          category: "AI · Blockchain · පුරවැසි තාක්ෂණය",
+          summary:
+            "පුරවැසියන්ට ගැටලු ආරක්ෂිතව සහ නිර්නාමිකව වාර්තා කිරීමටත්, බලධාරීන්ට වෙනස් කළ නොහැකි වාර්තාවක් මත ක්‍රියා කිරීමටත් හැකි වේදිකාවක්.",
+          highlight:
+            "Zero-knowledge proofs මගින් වාර්තා කළ අය සඟවයි, smart contracts සහ IPFS විගණන සටහන ආරක්ෂා කරයි, AI oracle එකක් spam ඉවත් කර හදිසි අවස්ථා ඉහළට ගෙනෙයි. Gasless නිසා කිසිවෙකුට crypto අවශ්‍ය නැහැ.",
+          role: "පද්ධති ගෘහනිර්මාණය සහ මෘදුකාංග ඉංජිනේරු කටයුතු",
         },
       },
     },
@@ -1917,7 +1926,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       metaDescription:
         "GOGO Digital Labs කළ වැඩ: වර්ධනය වන ව්‍යාපාර සඳහා AI සහ ස්වයංක්‍රීයකරණය, මෘදුකාංග සහ වෙබ් අඩවි, ඩිජිටල් අලෙවිකරණය සහ සන්නාමකරණය.",
       title: "අපේ වැඩ",
-      subtitle: "සැබෑ ව්‍යාපාර සඳහා අප විසඳූ සැබෑ ගැටලු. තවත් ව්‍යාපෘති ළඟදීම.",
+      subtitle: "AI ආරක්ෂාවේ සිට SaaS දක්වා, අප නිර්මාණය කර ගොඩනැගූ වේදිකා. තවත් ව්‍යාපෘති ළඟදීම.",
       filterAll: "සියල්ල",
       filtersAria: "වැඩ වර්ගය අනුව පෙන්වන්න",
       categories: {
@@ -1929,7 +1938,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       comingSoonTitle: "නව ව්‍යාපෘතියක් ළඟදීම",
       comingSoonText: "මෙම කතාව අපි සූදානම් කරමින් සිටිනවා. ළඟදීම නැවත බලන්න.",
       emptyFilter: "මෙම වර්ගයේ ව්‍යාපෘති තවම නැහැ.",
-      ctaTitle: "මෙවැනි ප්‍රතිඵල ඔබටත් ඕනෙද?",
+      ctaTitle: "මෙවැනි දෙයක් ඔබටත් ගොඩනඟමුද?",
       ctaText: "නොමිලේ ව්‍යාපාර පරීක්ෂාවකින් අරඹන්න.",
       backHome: "මුල් පිටුවට ආපසු",
     },

@@ -24,11 +24,14 @@ import {
   ArrowUpRightIcon,
   ArrowsClockwiseIcon,
   BatteryFullIcon,
+  BellIcon,
   BrainIcon,
   BriefcaseIcon,
   BroadcastIcon,
   BuildingsIcon,
   CalculatorIcon,
+  CalendarBlankIcon,
+  CameraIcon,
   CaretDownIcon,
   CellSignalFullIcon,
   ChartLineUpIcon,
@@ -47,6 +50,7 @@ import {
   CopyIcon,
   CpuIcon,
   CreditCardIcon,
+  CubeIcon,
   CursorIcon,
   DatabaseIcon,
   DeviceMobileIcon,
@@ -104,6 +108,7 @@ import {
   SquaresFourIcon,
   StackIcon,
   StarFourIcon,
+  StarIcon,
   StorefrontIcon,
   SunHorizonIcon,
   SunIcon,
@@ -180,10 +185,13 @@ export const LayoutGrid = content(GridFourIcon, "LayoutGrid");
 export const MousePointer2 = content(CursorIcon, "MousePointer2");
 export const Smartphone = content(DeviceMobileIcon, "Smartphone");
 export const Unplug = content(PlugsIcon, "Unplug");
+export const Box = content(CubeIcon, "Box");
 export const WifiOff = content(WifiSlashIcon, "WifiOff");
 
 /* Marketing, brand and media -------------------------------------------- */
+export const Camera = content(CameraIcon, "Camera");
 export const Clapperboard = content(FilmSlateIcon, "Clapperboard");
+export const Star = content(StarIcon, "Star");
 export const GalleryHorizontal = content(SlideshowIcon, "GalleryHorizontal");
 export const Image = content(ImageIcon, "Image");
 export const Megaphone = content(MegaphoneIcon, "Megaphone");
@@ -197,7 +205,9 @@ export const AlertCircle = content(WarningCircleIcon, "AlertCircle");
 export const AlertOctagon = content(WarningOctagonIcon, "AlertOctagon");
 export const AlertTriangle = content(WarningIcon, "AlertTriangle");
 export const BadgeCheck = content(SealCheckIcon, "BadgeCheck");
+export const Bell = content(BellIcon, "Bell");
 export const Calculator = content(CalculatorIcon, "Calculator");
+export const Calendar = content(CalendarBlankIcon, "Calendar");
 export const CheckCircle2 = content(CheckCircleIcon, "CheckCircle2");
 export const Clock = content(ClockIcon, "Clock");
 export const Clock3 = content(ClockIcon, "Clock3");
