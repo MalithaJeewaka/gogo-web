@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
 import { SiteShell } from "@/components/layout/site-shell";
 import { ThemeScript } from "@/components/layout/theme-script";
@@ -24,6 +26,8 @@ export default function SinhalaRootLayout({ children }: { children: React.ReactN
       {/* Browser extensions (e.g. Grammarly) add attributes to <body> before React loads */}
       <body className={bodyClassName} suppressHydrationWarning>
         <SiteShell locale="si">{children}</SiteShell>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
