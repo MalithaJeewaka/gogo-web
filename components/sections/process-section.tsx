@@ -23,9 +23,9 @@ import { sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const STEP_META = [
-  { icon: Search, color: "#6A67CE", glow: "rgba(106, 103, 206, 0.24)", num: "01" },
-  { icon: Hammer, color: "#FC636B", glow: "rgba(252, 99, 107, 0.24)", num: "02" },
-  { icon: Rocket, color: "#FBBC05", glow: "rgba(251, 188, 5, 0.26)", num: "03" },
+  { icon: Search, color: "#6A67CE", glow: "rgba(139, 103, 206, 0.22)", num: "01" },
+  { icon: Hammer, color: "#FC636B", glow: "rgba(139, 103, 206, 0.22)", num: "02" },
+  { icon: Rocket, color: "#FBBC05", glow: "rgba(139, 103, 206, 0.22)", num: "03" },
 ] as const;
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple";

@@ -57,7 +57,6 @@ function StageCopy({ service, side }: { service: ServiceKey; side: Side }) {
   const c = t.beforeAfter.services[service];
   const before = side === "before";
   const accentHex = tones[serviceTone[service]].hex;
-
   return (
     <div className="space-y-4">
       <span
@@ -401,8 +400,6 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
     { label: t.beforeAfter.withGogo, v: 0 },
   ];
 
-  const accentHex = tones[serviceTone[service]].hex;
-
   return (
     <div>
       <div
@@ -417,8 +414,7 @@ function CompareBeamStage({ service }: { service: ServiceKey }) {
         {/* Base Layer: WITH GOGO (Obsidian luxury studio surface) */}
         <div className="relative z-0 grid min-h-[380px] grid-cols-2 overflow-hidden bg-[#13101F] text-white">
           <div
-            className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full opacity-25 blur-[90px] transition-colors duration-500"
-            style={{ backgroundColor: accentHex }}
+            className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-[#8B67CE] opacity-25 blur-[90px]"
             aria-hidden="true"
           />
           <div className="relative z-10 flex items-center p-9 lg:p-11">

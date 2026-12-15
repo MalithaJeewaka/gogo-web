@@ -49,7 +49,7 @@ export const tones: Record<
     text: "text-brand-indigo-text",
     ring: "ring-[#6A67CE]/22 dark:ring-[#6A67CE]/30",
     hex: "#6A67CE",
-    glow: "rgba(106, 103, 206, 0.22)",
+    glow: "rgba(139, 103, 206, 0.22)",
   },
   pink: {
     card: "bg-surface-raised",
@@ -57,7 +57,7 @@ export const tones: Record<
     text: "text-brand-pink-text",
     ring: "ring-[#FC636B]/24 dark:ring-[#FC636B]/30",
     hex: "#FC636B",
-    glow: "rgba(252, 99, 107, 0.22)",
+    glow: "rgba(139, 103, 206, 0.22)",
   },
   yellow: {
     card: "bg-surface-raised",
@@ -65,6 +65,6 @@ export const tones: Record<
     text: "text-brand-yellow-text",
     ring: "ring-[#FBBC05]/28 dark:ring-[#FBBC05]/30",
     hex: "#FBBC05",
-    glow: "rgba(251, 188, 5, 0.22)",
+    glow: "rgba(139, 103, 206, 0.22)",
   },
 };

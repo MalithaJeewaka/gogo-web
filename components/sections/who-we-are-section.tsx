@@ -665,7 +665,7 @@ export function WhoWeAreSection() {
 
           {/* Tile 02: Direct to Builders (4 cols) */}
           <Reveal delay={0.05} className="lg:col-span-4">
-            <SpotlightCard accent="rgba(106, 103, 206, 0.24)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
+            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-indigo-text">
@@ -703,7 +703,7 @@ export function WhoWeAreSection() {
 
           {/* Tile 04: Interactive Modular Scope Dock (7 cols) */}
           <Reveal delay={0.12} className="lg:col-span-7">
-            <SpotlightCard accent="rgba(252, 99, 107, 0.22)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
+            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-pink-text">
@@ -722,7 +722,7 @@ export function WhoWeAreSection() {
 
           {/* Tile 05: Milestone Unlock Conveyor + Mascot (5 cols) */}
           <Reveal delay={0.16} className="lg:col-span-5">
-            <SpotlightCard accent="rgba(251, 188, 5, 0.24)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
+            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-yellow-text">

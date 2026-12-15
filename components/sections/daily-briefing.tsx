@@ -126,7 +126,7 @@ export function DailyBriefingSection() {
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-[#FBBC05]/18 blur-[120px]"
+              className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-[#8B67CE]/20 blur-[120px]"
               aria-hidden="true"
             />
 
