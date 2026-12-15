@@ -175,7 +175,7 @@ export function SpotlightCard({
       className={cn(
         "group/spot relative overflow-hidden rounded-[28px] border transition-all duration-300",
         dark
-          ? "border-white/10 bg-[#13101F] text-white shadow-[0_24px_70px_rgba(6,4,14,0.45)] hover:border-[#8B67CE]/45"
+          ? "border-[#8B67CE]/22 bg-[#F5F1FD] text-ink shadow-[0_18px_50px_rgba(139,103,206,0.14)] hover:border-[#8B67CE]/45 dark:border-white/10 dark:bg-[#13101F] dark:text-white dark:shadow-[0_24px_70px_rgba(6,4,14,0.45)]"
           : "border-line bg-surface-raised text-ink shadow-[0_12px_40px_rgba(27,27,27,0.045)] hover:border-[#8B67CE]/38 hover:shadow-[0_20px_54px_rgba(139,103,206,0.12)]",
         className
       )}

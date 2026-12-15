@@ -53,7 +53,7 @@ function SpectrumHoursRing({ hours, label }: { hours: number; label: string }) {
             <stop offset="100%" stopColor="#FBBC05" />
           </linearGradient>
         </defs>
-        <circle cx="64" cy="64" r="54" fill="none" strokeWidth="11" stroke="rgba(255,255,255,0.08)" />
+        <circle cx="64" cy="64" r="54" fill="none" strokeWidth="11" className="stroke-[#8B67CE]/15 dark:stroke-white/[0.08]" />
         <motion.circle
           cx="64"
           cy="64"
@@ -68,10 +68,10 @@ function SpectrumHoursRing({ hours, label }: { hours: number; label: string }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-display text-4xl font-extrabold tabular-nums text-white">
+        <span className="font-display text-4xl font-extrabold tabular-nums text-ink dark:text-white">
           +<CountUp value={hours} format={(v) => String(Math.round(v))} />h
         </span>
-        <span className="mt-1 max-w-[7.5rem] font-mono text-[11px] font-semibold uppercase tracking-wider text-white/60">
+        <span className="mt-1 max-w-[7.5rem] font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted dark:text-white/60">
           {label}
         </span>
       </div>
@@ -350,8 +350,8 @@ export function RoiCalculatorSection() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <SpotlightCard dark className="flex h-full flex-col justify-between p-6 sm:p-8">
               <div className="flex items-start justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#CBB6F8]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#FBBC05]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B67CE]/12 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-brand-purple-text dark:bg-white/10">
+                  <Sparkles className="h-3.5 w-3.5 text-[#C98F00] dark:text-[#FBBC05]" />
                   {s.stickyLabel}
                 </span>
                 <Mascot
@@ -367,23 +367,23 @@ export function RoiCalculatorSection() {
                 <SpectrumHoursRing hours={m.hoursBackWeek} label={s.hoursBack} />
 
                 <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">{s.moneySaved}</dt>
-                    <dd className="font-display mt-1 text-3xl font-extrabold tabular-nums text-white">
+                  <div className="rounded-2xl border border-[#8B67CE]/15 bg-white/80 p-4 dark:border-white/10 dark:bg-white/[0.06]">
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-white/60">{s.moneySaved}</dt>
+                    <dd className="font-display mt-1 text-3xl font-extrabold tabular-nums text-ink dark:text-white">
                       <CountUp value={Math.max(0, m.net)} format={(v) => formatAmount(v)} />
                     </dd>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-2xl border border-[#FBBC05]/30 bg-[#FBBC05]/12 px-4 py-3.5">
-                    <dt className="text-xs font-semibold text-white/80">{s.paysForItself}</dt>
-                    <dd className="font-display text-lg font-extrabold text-[#FBBC05]">
+                  <div className="flex items-center justify-between rounded-2xl border border-[#FBBC05]/40 bg-[#FFF9EB] px-4 py-3.5 dark:border-[#FBBC05]/30 dark:bg-[#FBBC05]/12">
+                    <dt className="text-xs font-semibold text-ink dark:text-white/80">{s.paysForItself}</dt>
+                    <dd className="font-display text-lg font-extrabold text-brand-yellow-text">
                       {m.payback !== null ? s.monthsValue.replace("{n}", m.payback.toFixed(1)) : s.notYet}
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <FreeCheckButton variant="lightOnDark" className="min-h-12 w-full" />
+              <FreeCheckButton className="min-h-12 w-full" />
             </SpotlightCard>
           </Reveal>
         </div>

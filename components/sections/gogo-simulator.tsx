@@ -67,7 +67,7 @@ function UnifiedCopy({ side }: { side: Side }) {
           "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider",
           before
             ? "bg-[#FC636B]/18 text-[#B8323C] dark:bg-[#FC636B]/20 dark:text-[#FF949B]"
-            : "bg-white/10 text-white"
+            : "bg-[#8B67CE]/12 text-brand-purple-text dark:bg-white/10 dark:text-white"
         )}
       >
         {before ? (
@@ -81,7 +81,7 @@ function UnifiedCopy({ side }: { side: Side }) {
       <h3
         className={cn(
           "font-display text-2xl font-extrabold leading-[1.12] tracking-[-0.03em] sm:text-3xl lg:text-[34px]",
-          before ? "text-[#1B1B1B] dark:text-white" : "text-white"
+          before ? "text-[#1B1B1B] dark:text-white" : "text-ink dark:text-white"
         )}
       >
         {before ? s.captionBefore : s.caption}
@@ -95,7 +95,7 @@ function UnifiedCopy({ side }: { side: Side }) {
               "inline-flex items-center gap-2.5 rounded-2xl px-4 py-3 text-[14px] font-medium leading-snug",
               before
                 ? "border border-black/10 bg-white/75 text-[#3F3B4D] dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75"
-                : "border border-white/10 bg-white/[0.07] text-white/92 backdrop-blur-sm"
+                : "border border-line dark:border-white/10 bg-surface dark:bg-white/[0.07] text-ink/85 dark:text-white/92 backdrop-blur-sm"
             )}
           >
             {before ? (
@@ -148,35 +148,35 @@ function UnifiedVisual({ side }: { side: Side }) {
 
   return (
     <div
-      className="space-y-3.5 rounded-2xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-md"
+      className="space-y-3.5 rounded-2xl border border-line dark:border-white/12 bg-surface dark:bg-white/[0.05] p-5 backdrop-blur-md"
       aria-hidden="true"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <TriDots size="xs" animated={false} />
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#CBB6F8]">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-purple-text dark:text-[#CBB6F8]">
             GOGO COMMAND · {s.phoneTitle}
           </span>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#8B67CE]/25 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#E2D6FC]">
-          <Zap className="h-3 w-3 text-[#FBBC05]" /> ALL SYNCED
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#8B67CE]/12 dark:bg-[#8B67CE]/25 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-brand-purple-text dark:text-[#E2D6FC]">
+          <Zap className="h-3 w-3 text-brand-yellow-text dark:text-[#FBBC05]" /> ALL SYNCED
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="col-span-2 rounded-xl border border-white/10 bg-white/[0.06] p-3.5">
-          <p className="font-mono text-[10.5px] uppercase tracking-wider text-white/55">{s.todaysSales}</p>
-          <p className="font-display mt-0.5 text-2xl font-extrabold tabular-nums text-white">
+        <div className="col-span-2 rounded-xl border border-line dark:border-white/10 bg-white dark:bg-white/[0.06] p-3.5">
+          <p className="font-mono text-[10.5px] uppercase tracking-wider text-ink-muted dark:text-white/55">{s.todaysSales}</p>
+          <p className="font-display mt-0.5 text-2xl font-extrabold tabular-nums text-ink dark:text-white">
             {formatAmount(184500)}
           </p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#8B67CE]/18 p-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#CBB6F8]">{s.enquiries}</p>
-          <p className="font-display mt-0.5 text-xl font-extrabold tabular-nums text-white">{s.enquiriesValue}</p>
+        <div className="rounded-xl border border-line dark:border-white/10 bg-[#8B67CE]/10 dark:bg-[#8B67CE]/18 p-3">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-brand-purple-text dark:text-[#CBB6F8]">{s.enquiries}</p>
+          <p className="font-display mt-0.5 text-xl font-extrabold tabular-nums text-ink dark:text-white">{s.enquiriesValue}</p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#6A67CE]/20 p-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#B8B6F8]">{s.automated}</p>
-          <p className="font-display mt-0.5 text-xl font-extrabold tabular-nums text-[#FBBC05]">{s.automatedValue}</p>
+        <div className="rounded-xl border border-line dark:border-white/10 bg-[#6A67CE]/10 dark:bg-[#6A67CE]/20 p-3">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-brand-indigo-text dark:text-[#B8B6F8]">{s.automated}</p>
+          <p className="font-display mt-0.5 text-xl font-extrabold tabular-nums text-brand-yellow-text dark:text-[#FBBC05]">{s.automatedValue}</p>
         </div>
       </div>
 
@@ -189,7 +189,7 @@ function UnifiedVisual({ side }: { side: Side }) {
         ].map(({ icon: Icon, label, c }) => (
           <span
             key={label}
-            className="flex items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] py-1.5 font-mono text-[10.5px] font-bold text-white/90"
+            className="flex items-center justify-center gap-1 rounded-lg border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] py-1.5 font-mono text-[10.5px] font-bold text-ink/85 dark:text-white/90"
           >
             <Icon className="h-3 w-3" style={{ color: c }} />
             {label}
@@ -316,8 +316,8 @@ function CompareBeamStage() {
         onPointerLeave={onPointerLeave}
         className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[32px] border border-line shadow-[0_28px_80px_rgba(20,17,31,0.16)]"
       >
-        {/* Base Layer: WITH GOGO (Obsidian luxury studio surface) */}
-        <div className="relative z-0 grid min-h-[520px] grid-cols-2 overflow-hidden bg-[#13101F] text-white xl:min-h-[560px]">
+        {/* Base Layer: WITH GOGO (clean studio surface in light mode, obsidian in dark) */}
+        <div className="relative z-0 grid min-h-[520px] grid-cols-2 overflow-hidden bg-white dark:bg-[#13101F] text-ink dark:text-white xl:min-h-[560px]">
           <div
             className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-[#8B67CE] opacity-25 blur-[90px]"
             aria-hidden="true"
@@ -469,7 +469,7 @@ export function GogoSimulatorSection() {
                 className={cn(
                   "space-y-6 rounded-[28px] border p-6",
                   mobileSide === "after"
-                    ? "border-white/12 bg-[#13101F] text-white shadow-[0_24px_60px_rgba(19,16,31,0.3)]"
+                    ? "border-line dark:border-white/12 bg-white dark:bg-[#13101F] text-ink dark:text-white shadow-[0_24px_60px_rgba(139,103,206,0.14)] dark:shadow-[0_24px_60px_rgba(19,16,31,0.3)]"
                     : "border-line bg-[#ECE9F5] dark:bg-[#191625]"
                 )}
               >
