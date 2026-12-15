@@ -67,7 +67,7 @@ function BentoTabs<K extends string>({
             aria-selected={on}
             onClick={() => onChange(key)}
             className={cn(
-              "relative inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors",
+              "relative z-0 inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors",
               focusRing,
               on ? "text-white dark:text-[#1B1B1B]" : "text-ink-muted hover:text-ink"
             )}

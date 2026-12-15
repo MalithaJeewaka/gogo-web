@@ -192,7 +192,7 @@ export function RoiCalculatorSection() {
                     type="button"
                     onClick={() => applyPreset(p)}
                     className={cn(
-                      "relative min-h-9 cursor-pointer rounded-full px-4 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple",
+                      "relative z-0 min-h-9 cursor-pointer rounded-full px-4 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple",
                       active ? "text-white dark:text-[#1B1B1B]" : "text-ink-muted hover:text-ink"
                     )}
                   >

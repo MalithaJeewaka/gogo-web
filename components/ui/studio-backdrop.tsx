@@ -64,45 +64,47 @@ export type AtmosphereVariant =
   | "dna"
   | "launchpad";
 
+const PURPLE_GLOW = "bg-[#8B67CE]/16 dark:bg-[#8B67CE]/22";
+
 const GLOW_LAYOUTS: Record<
   AtmosphereVariant,
   { pos: string; color: string }[]
 > = {
   runway: [
-    { pos: "left-10 top-1/4 h-80 w-80", color: "bg-[#6A67CE]/16 dark:bg-[#6A67CE]/22" },
-    { pos: "right-10 bottom-1/5 h-80 w-80", color: "bg-[#FBBC05]/15 dark:bg-[#FBBC05]/16" },
+    { pos: "left-10 top-1/4 h-80 w-80", color: PURPLE_GLOW },
+    { pos: "right-10 bottom-1/5 h-80 w-80", color: PURPLE_GLOW },
   ],
   shift: [
-    { pos: "-left-16 top-1/2 -translate-y-1/2 h-96 w-96", color: "bg-[#FC636B]/14 dark:bg-[#FC636B]/18" },
-    { pos: "-right-16 top-1/3 h-96 w-96", color: "bg-[#8B67CE]/18 dark:bg-[#8B67CE]/24" },
+    { pos: "-left-16 top-1/2 -translate-y-1/2 h-96 w-96", color: PURPLE_GLOW },
+    { pos: "-right-16 top-1/3 h-96 w-96", color: PURPLE_GLOW },
   ],
   lab: [
-    { pos: "left-1/4 -top-16 h-80 w-[440px]", color: "bg-[#8B67CE]/16 dark:bg-[#8B67CE]/22" },
-    { pos: "right-12 bottom-10 h-80 w-80", color: "bg-[#6A67CE]/16 dark:bg-[#6A67CE]/22" },
-    { pos: "-left-12 bottom-1/4 h-64 w-64", color: "bg-[#FC636B]/12 dark:bg-[#FC636B]/14" },
+    { pos: "left-1/4 -top-16 h-80 w-[440px]", color: PURPLE_GLOW },
+    { pos: "right-12 bottom-10 h-80 w-80", color: PURPLE_GLOW },
+    { pos: "-left-12 bottom-1/4 h-64 w-64", color: PURPLE_GLOW },
   ],
   dawn: [
-    { pos: "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-[680px]", color: "bg-[#FBBC05]/15 dark:bg-[#FBBC05]/16" },
-    { pos: "left-12 bottom-6 h-72 w-72", color: "bg-[#8B67CE]/16 dark:bg-[#8B67CE]/22" },
+    { pos: "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-[680px]", color: PURPLE_GLOW },
+    { pos: "left-12 bottom-6 h-72 w-72", color: PURPLE_GLOW },
   ],
   orbital: [
-    { pos: "right-8 top-12 h-88 w-88", color: "bg-[#8B67CE]/17 dark:bg-[#8B67CE]/22" },
-    { pos: "left-8 bottom-12 h-80 w-80", color: "bg-[#FC636B]/13 dark:bg-[#FC636B]/16" },
-    { pos: "left-1/2 top-1/3 -translate-x-1/2 h-64 w-64", color: "bg-[#FBBC05]/12 dark:bg-[#FBBC05]/14" },
+    { pos: "right-8 top-12 h-88 w-88", color: PURPLE_GLOW },
+    { pos: "left-8 bottom-12 h-80 w-80", color: PURPLE_GLOW },
+    { pos: "left-1/2 top-1/3 -translate-x-1/2 h-64 w-64", color: PURPLE_GLOW },
   ],
   gallery: [
-    { pos: "left-1/2 -top-12 -translate-x-1/2 h-72 w-[520px]", color: "bg-[#6A67CE]/16 dark:bg-[#6A67CE]/22" },
-    { pos: "right-10 bottom-12 h-72 w-72", color: "bg-[#FC636B]/13 dark:bg-[#FC636B]/16" },
-    { pos: "left-10 bottom-16 h-72 w-72", color: "bg-[#8B67CE]/14 dark:bg-[#8B67CE]/18" },
+    { pos: "left-1/2 -top-12 -translate-x-1/2 h-72 w-[520px]", color: PURPLE_GLOW },
+    { pos: "right-10 bottom-12 h-72 w-72", color: PURPLE_GLOW },
+    { pos: "left-10 bottom-16 h-72 w-72", color: PURPLE_GLOW },
   ],
   dna: [
-    { pos: "left-12 top-16 h-80 w-80", color: "bg-[#FC636B]/13 dark:bg-[#FC636B]/16" },
-    { pos: "right-16 top-1/2 -translate-y-1/2 h-80 w-80", color: "bg-[#FBBC05]/14 dark:bg-[#FBBC05]/15" },
-    { pos: "left-1/3 bottom-8 h-80 w-96", color: "bg-[#8B67CE]/16 dark:bg-[#8B67CE]/22" },
+    { pos: "left-12 top-16 h-80 w-80", color: PURPLE_GLOW },
+    { pos: "right-16 top-1/2 -translate-y-1/2 h-80 w-80", color: PURPLE_GLOW },
+    { pos: "left-1/3 bottom-8 h-80 w-96", color: PURPLE_GLOW },
   ],
   launchpad: [
-    { pos: "left-1/4 top-1/3 h-80 w-96", color: "bg-[#8B67CE]/18 dark:bg-[#8B67CE]/24" },
-    { pos: "right-16 bottom-12 h-72 w-72", color: "bg-[#6A67CE]/16 dark:bg-[#6A67CE]/22" },
+    { pos: "left-1/4 top-1/3 h-80 w-96", color: PURPLE_GLOW },
+    { pos: "right-16 bottom-12 h-72 w-72", color: PURPLE_GLOW },
   ],
 };
 

@@ -182,7 +182,7 @@ function SprintBuildVisual({ inView }: { inView: boolean }) {
               setPlayWeek(i);
             }}
             className={cn(
-              "relative min-h-7 cursor-pointer rounded-full font-mono text-[10.5px] font-bold transition-colors",
+              "relative z-0 min-h-7 cursor-pointer rounded-full font-mono text-[10.5px] font-bold transition-colors",
               focusRing,
               week === i ? "text-[#1B1B1B]" : "text-white/55 hover:text-white"
             )}

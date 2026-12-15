@@ -557,7 +557,7 @@ export function GogoSimulatorSection() {
                     onClick={() => setActiveService(key)}
                     onKeyDown={(e) => onTabKeyDown(e, i)}
                     className={cn(
-                      "relative inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[13.5px] font-bold transition-colors sm:rounded-full",
+                      "relative z-0 inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[13.5px] font-bold transition-colors sm:rounded-full",
                       focusRing,
                       active ? "text-white dark:text-[#1B1B1B]" : "text-ink-muted hover:text-ink"
                     )}
