@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/icons";
 import ElectricLogo from "@/components/ui/ElectricLogo";
 import { WhatsAppLink } from "@/components/ui/contact-links";
 import { Magnetic, StudioPill } from "@/components/ui/brand-primitives";

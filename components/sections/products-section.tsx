@@ -16,7 +16,7 @@ import {
   Store,
   Truck,
   Workflow,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

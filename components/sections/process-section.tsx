@@ -13,7 +13,7 @@ import {
   Sparkles,
   Users,
   Zap,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
@@ -138,8 +138,9 @@ function DiscoverRadarVisual({ inView }: { inView: boolean }) {
             {locale === "si" ? current.labelSi : current.labelEn}
           </motion.span>
         </div>
-        <span className="shrink-0 rounded-full bg-[#6A67CE]/25 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B8B6F8]">
-          {locale === "si" ? "සැලැස්ම ✓" : "BLUEPRINT ✓"}
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#6A67CE]/25 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B8B6F8]">
+          {locale === "si" ? "සැලැස්ම" : "BLUEPRINT"}
+          <Check className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
         </span>
       </div>
     </div>

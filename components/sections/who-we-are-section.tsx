@@ -18,7 +18,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Zap,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Mascot } from "@/components/ui/mascot";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
@@ -158,7 +158,7 @@ function OneTeamConstellation({ inView }: { inView: boolean }) {
       </div>
 
       {/* Live Synced Craft Label */}
-      <div className="mt-2.5 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
         <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-white">
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: currentNode.color }} />
           {t.hero.chips[active]}
@@ -193,7 +193,7 @@ function DirectBuilderVisual({ inView }: { inView: boolean }) {
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#120F1E] p-3.5 text-white">
-      <div className="grid h-44 grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl bg-[#0B0914] p-3">
+      <div className="grid min-h-44 grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl bg-[#0B0914] p-3">
         {/* Left: Client Ping */}
         <div className="space-y-2">
           <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-white/45">{d.you}</span>
@@ -241,16 +241,23 @@ function DirectBuilderVisual({ inView }: { inView: boolean }) {
                 color: stage >= 2 ? "#1B1B1B" : "#FFFFFF",
               }}
               transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              className="mt-2.5 flex h-7 items-center justify-center rounded-full font-mono text-[10px] font-extrabold shadow-md"
+              className="mt-2.5 flex h-7 items-center justify-center gap-1 rounded-full font-mono text-[10px] font-extrabold shadow-md"
             >
-              {stage >= 2 ? (locale === "si" ? "යාවත්කාලීනයි ✓" : "Updated ✓") : "Sign Up"}
+              {stage >= 2 ? (
+                <>
+                  {locale === "si" ? "යාවත්කාලීනයි" : "Updated"}
+                  <Check className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                </>
+              ) : (
+                "Sign Up"
+              )}
             </motion.div>
           </div>
         </div>
       </div>
 
       {/* Live latency strip */}
-      <div className="mt-2.5 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
         <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold text-[#B8B6F8]">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#6A67CE]" />
           {stage >= 2 ? (locale === "si" ? "පෙරදසුන සූදානම්" : "Live preview pushed") : "Syncing direct..."}
@@ -286,9 +293,9 @@ function WorldwideArcsVisual({ inView }: { inView: boolean }) {
   ];
 
   return (
-    <div className="space-y-3">
-      {/* Animated Global Signal Arc Map */}
-      <div className="relative h-24 overflow-hidden rounded-xl border border-white/10 bg-[#0B0914]" aria-hidden="true">
+    <div className="flex flex-1 flex-col gap-3">
+      {/* Animated Global Signal Arc Map (grows to fill a taller row) */}
+      <div className="relative min-h-24 flex-1 overflow-hidden rounded-xl border border-white/10 bg-[#0B0914]" aria-hidden="true">
         {/* Subtle dot grid */}
         <div
           className="absolute inset-0 opacity-25"
@@ -407,9 +414,11 @@ function ModularStackVisual({ inView }: { inView: boolean }) {
   const activeIndices = modulesOn.map((on, i) => (on ? i : -1)).filter((i) => i >= 0);
 
   return (
-    <div className="space-y-3.5">
+    // flex-1 chain: when the row is taller than this tile, the dock grows instead of
+    // leaving a hole between the heading and the module switches.
+    <div className="flex flex-1 flex-col gap-4">
       {/* Clickable Module Switches */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {f.modules.map((mod, i) => {
           const on = modulesOn[i];
           const meta = MODULE_META[i];
@@ -425,7 +434,7 @@ function ModularStackVisual({ inView }: { inView: boolean }) {
                 setModulesOn((prev) => prev.map((v, j) => (j === i ? !v : v)));
               }}
               className={cn(
-                "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-bold transition-all active:scale-95",
+                "inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full px-3 text-xs font-bold transition-all active:scale-95",
                 focusRing,
                 on ? "shadow-sm" : "border border-line bg-surface-raised text-ink-muted hover:text-ink"
               )}
@@ -439,7 +448,7 @@ function ModularStackVisual({ inView }: { inView: boolean }) {
       </div>
 
       {/* Animated Obsidian Live Architecture Dock */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#120F1E] p-4 text-white">
+      <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#120F1E] p-4 text-white">
         <div className="mb-3 flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-white/65">
             <Sparkles className="h-3.5 w-3.5 text-[#FC636B]" />
@@ -451,7 +460,7 @@ function ModularStackVisual({ inView }: { inView: boolean }) {
         </div>
 
         {/* Snapping Animated Architecture Blocks */}
-        <div className="flex min-h-[76px] flex-wrap items-center gap-2 rounded-xl bg-[#0B0914] p-3">
+        <div className="flex min-h-[76px] flex-1 flex-wrap content-center items-center gap-2 rounded-xl bg-[#0B0914] p-3">
           <AnimatePresence mode="popLayout">
             {activeIndices.length > 0 ? (
               activeIndices.map((idx) => {
@@ -536,7 +545,7 @@ function MilestoneConveyorVisual({ inView }: { inView: boolean }) {
   const gateColors = ["#6A67CE", "#FC636B", "#FBBC05"];
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-4">
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#120F1E] p-4 text-white">
         <div className="mb-3 flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#FBBC05]">
@@ -597,7 +606,7 @@ function MilestoneConveyorVisual({ inView }: { inView: boolean }) {
       </div>
 
       {/* Mascot Companion Strip */}
-      <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface-sunken/60 px-3.5 py-2.5 dark:bg-white/[0.03]">
+      <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface-sunken/60 px-4 py-3 dark:bg-white/[0.03]">
         <Mascot
           size="sm"
           alt={t.mascot.alt}
@@ -607,9 +616,62 @@ function MilestoneConveyorVisual({ inView }: { inView: boolean }) {
         />
         <div className="min-w-0">
           <p className="font-display text-sm font-extrabold text-ink">{t.whyUs.mascotTitle}</p>
-          <p className="text-xs text-ink-muted">{t.whyUs.mascotLine}</p>
+          <p className="mt-0.5 text-xs text-ink-muted">{t.whyUs.mascotLine}</p>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ============================================================================ */
+/* TILE HEADER: one shared rhythm for every bento card                          */
+/*   eyebrow (Caption 3) -12px- heading (Heading 6 / 5) -8px- body (Body 6)     */
+/*   card padding 24px, 24px between the text block and the visual              */
+/* ============================================================================ */
+
+// Shell gets padding; the inner wrapper gets layout (see SpotlightCard contentClassName).
+const tileShell = "h-full p-6";
+const tileBody = "flex flex-col justify-between gap-6";
+
+function TileHeader({
+  num,
+  tab,
+  title,
+  body,
+  icon,
+  eyebrowClass,
+  dark = false,
+  large = false,
+}: {
+  num: string;
+  tab: string;
+  title: string;
+  body: string;
+  icon: React.ReactNode;
+  eyebrowClass: string;
+  dark?: boolean;
+  large?: boolean;
+}) {
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <span className={cn("min-w-0 font-mono text-xs font-semibold uppercase tracking-[0.12em]", eyebrowClass)}>
+          {num} · {tab}
+        </span>
+        <span className="flex shrink-0 items-center" aria-hidden="true">
+          {icon}
+        </span>
+      </div>
+      <h3
+        className={cn(
+          "font-display mt-3 text-xl font-bold tracking-[-0.01em] text-balance",
+          large && "sm:text-2xl",
+          dark ? "text-white" : "text-ink"
+        )}
+      >
+        {title}
+      </h3>
+      <p className={cn("mt-2 text-sm text-pretty", dark ? "text-white/65" : "text-ink-muted")}>{body}</p>
     </div>
   );
 }
@@ -643,98 +705,81 @@ export function WhoWeAreSection() {
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
           {/* Tile 01: One Team, Four Crafts (4 cols) */}
           <Reveal className="lg:col-span-4">
-            <SpotlightCard accent="rgba(139, 103, 206, 0.24)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-purple-text">
-                    01 · {r[0].tab}
-                  </span>
-                  <TriDots size="xs" />
-                </div>
-                <h3 className="font-display mt-2 text-xl font-extrabold leading-tight tracking-[-0.025em] text-ink">
-                  {r[0].title}
-                </h3>
-                <p className="mt-1.5 text-[13px] leading-snug text-ink-muted">{r[0].forYou}</p>
-              </div>
+            <SpotlightCard accent="rgba(139, 103, 206, 0.24)" className={tileShell} contentClassName={tileBody}>
+              <TileHeader
+                num="01"
+                tab={r[0].tab}
+                title={r[0].title}
+                body={r[0].forYou}
+                eyebrowClass="text-brand-purple-text"
+                icon={<TriDots size="xs" />}
+              />
               <OneTeamConstellation inView={inView} />
             </SpotlightCard>
           </Reveal>
 
           {/* Tile 02: Direct to Builders (4 cols) */}
           <Reveal delay={0.05} className="lg:col-span-4">
-            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-indigo-text">
-                    02 · {r[1].tab}
-                  </span>
-                  <MessagesSquare className="h-4 w-4 text-[#6A67CE]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mt-2 text-xl font-extrabold leading-tight tracking-[-0.025em] text-ink">
-                  {r[1].title}
-                </h3>
-                <p className="mt-1.5 text-[13px] leading-snug text-ink-muted">{r[1].forYou}</p>
-              </div>
+            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className={tileShell} contentClassName={tileBody}>
+              <TileHeader
+                num="02"
+                tab={r[1].tab}
+                title={r[1].title}
+                body={r[1].forYou}
+                eyebrowClass="text-brand-indigo-text"
+                icon={<MessagesSquare className="h-5 w-5 text-[#6A67CE]" />}
+              />
               <DirectBuilderVisual inView={inView} />
             </SpotlightCard>
           </Reveal>
 
           {/* Tile 03: Colombo -> Worldwide Live Arcs & Clocks (4 cols) */}
           <Reveal delay={0.1} className="lg:col-span-4">
-            <SpotlightCard dark className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#CBB6F8]">
-                    03 · {r[4].tab}
-                  </span>
-                  <Earth className="h-4 w-4 text-[#FBBC05]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mt-2 text-xl font-extrabold leading-tight tracking-[-0.025em] text-white">
-                  {r[4].title}
-                </h3>
-                <p className="mt-1.5 text-[13px] leading-snug text-white/65">{r[4].forYou}</p>
-              </div>
+            <SpotlightCard dark className={tileShell} contentClassName={tileBody}>
+              <TileHeader
+                dark
+                num="03"
+                tab={r[4].tab}
+                title={r[4].title}
+                body={r[4].forYou}
+                eyebrowClass="text-[#CBB6F8]"
+                icon={<Earth className="h-5 w-5 text-[#FBBC05]" />}
+              />
               <WorldwideArcsVisual inView={inView} />
             </SpotlightCard>
           </Reveal>
 
           {/* Tile 04: Interactive Modular Scope Dock (7 cols) */}
           <Reveal delay={0.12} className="lg:col-span-7">
-            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-pink-text">
-                    04 · {r[2].tab}
-                  </span>
-                  <h3 className="font-display mt-1.5 text-xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-2xl">
-                    {r[2].title}
-                  </h3>
-                  <p className="mt-1.5 text-[13.5px] leading-snug text-ink-muted">{r[2].forYou}</p>
-                </div>
-                <SlidersHorizontal className="h-5 w-5 shrink-0 text-[#FC636B]" aria-hidden="true" />
-              </div>
+            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className={tileShell} contentClassName={tileBody}>
+              <TileHeader
+                large
+                num="04"
+                tab={r[2].tab}
+                title={r[2].title}
+                body={r[2].forYou}
+                eyebrowClass="text-brand-pink-text"
+                icon={<SlidersHorizontal className="h-5 w-5 text-[#FC636B]" />}
+              />
               <ModularStackVisual inView={inView} />
             </SpotlightCard>
           </Reveal>
 
           {/* Tile 05: Milestone Unlock Conveyor + Mascot (5 cols) */}
           <Reveal delay={0.16} className="lg:col-span-5">
-            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className="flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-yellow-text">
-                    05 · {r[3].tab}
-                  </span>
-                  <h3 className="font-display mt-1.5 text-xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-2xl">
-                    {r[3].title}
-                  </h3>
-                  <p className="mt-1.5 text-[13.5px] leading-snug text-ink-muted">{r[3].forYou}</p>
-                </div>
-                <Receipt className="h-5 w-5 shrink-0 text-[#FBBC05]" aria-hidden="true" />
-              </div>
+            <SpotlightCard accent="rgba(139, 103, 206, 0.22)" className={tileShell} contentClassName={tileBody}>
+              <TileHeader
+                large
+                num="05"
+                tab={r[3].tab}
+                title={r[3].title}
+                body={r[3].forYou}
+                eyebrowClass="text-brand-yellow-text"
+                icon={<Receipt className="h-5 w-5 text-[#FBBC05]" />}
+              />
               <MilestoneConveyorVisual inView={inView} />
             </SpotlightCard>
           </Reveal>

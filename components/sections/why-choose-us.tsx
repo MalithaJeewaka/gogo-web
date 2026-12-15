@@ -13,7 +13,7 @@ import {
   RefreshCw,
   Sparkles,
   Workflow,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 
 const differentiators = [

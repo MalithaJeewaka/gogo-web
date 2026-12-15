@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Globe2 } from "lucide-react";
+import { Globe2 } from "@/components/ui/icons";
 import { GogoLogo } from "@/components/ui/gogo-logo";
 import { TriDots } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";

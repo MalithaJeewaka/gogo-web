@@ -1,4 +1,4 @@
-import { Clapperboard, GalleryHorizontal, Image as ImageIcon, Smartphone } from "lucide-react";
+import { Clapperboard, GalleryHorizontal, Image as ImageIcon, Smartphone } from "@/components/ui/icons";
 import type { PostType } from "@/lib/i18n";
 
 /** Social post styles strictly using the 4 GOGO logo colours (#8B67CE, #FC636B, #FBBC05, #6A67CE). */

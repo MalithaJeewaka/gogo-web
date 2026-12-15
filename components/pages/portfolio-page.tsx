@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/ui/icons";
 import { ComingSoonCard, WorkCaseCard } from "@/components/ui/work-case-card";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";

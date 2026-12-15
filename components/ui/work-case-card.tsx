@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Clock3, MessageCircle, Palette, Store, WifiOff, Zap } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Clock3, MessageCircle, Palette, Store, WifiOff, Zap } from "@/components/ui/icons";
 import { SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import type { WorkCase } from "@/lib/site-content";
@@ -82,8 +82,9 @@ export function CaseIllustration({
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#8B67CE] text-[9px] font-extrabold">
               GO
             </span>
-            <div className="rounded-2xl rounded-tl-xs bg-gradient-to-r from-[#8B67CE] to-[#6A67CE] px-3 py-1.5 text-[11px] font-medium text-white shadow-md">
-              In stock! Link ready to checkout ✓
+            <div className="flex items-center gap-1 rounded-2xl rounded-tl-xs bg-gradient-to-r from-[#8B67CE] to-[#6A67CE] px-3 py-1.5 text-[11px] font-medium text-white shadow-md">
+              <span>In stock! Link ready to checkout</span>
+              <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
             </div>
           </div>
         </div>

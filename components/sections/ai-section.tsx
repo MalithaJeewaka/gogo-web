@@ -14,7 +14,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Workflow,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
 import { Ai3dCore } from "@/components/ui/ai-3d-core";

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "@/components/ui/icons";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { companyConfig, getMailtoUrl, getWhatsAppUrl } from "@/lib/company";

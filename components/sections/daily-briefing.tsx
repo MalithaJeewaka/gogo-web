@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { BatteryFull, Check, CheckCheck, RotateCcw, Signal, Sparkles, Wifi } from "lucide-react";
+import { BatteryFull, Check, CheckCheck, RotateCcw, Signal, Sparkles, Wifi } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { Reveal, StudioPill } from "@/components/ui/brand-primitives";
@@ -285,11 +285,14 @@ export function DailyBriefingSection() {
                             <motion.div
                               initial={{ opacity: 0, scale: 0.96 }}
                               animate={{ opacity: 1, scale: 1 }}
-                              className="rounded-xl bg-[#FBBC05]/16 px-3 py-2 font-mono text-[11px] font-semibold text-[#FBBC05]"
+                              className="flex items-start gap-1 rounded-xl bg-[#FBBC05]/16 px-3 py-2 font-mono text-[11px] font-semibold text-[#FBBC05]"
                             >
-                              {locale === "si"
-                                ? "✓ POS පද්ධතිය යාවත්කාලීනයි · 07:31"
-                                : "✓ Synced to POS & customer notified · 07:31"}
+                              <Check className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                              <span>
+                                {locale === "si"
+                                  ? "POS පද්ධතිය යාවත්කාලීනයි · 07:31"
+                                  : "Synced to POS & customer notified · 07:31"}
+                              </span>
                             </motion.div>
                           )}
                         </motion.div>

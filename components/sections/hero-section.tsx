@@ -15,7 +15,7 @@ import {
   Sparkles,
   TrendingUp,
   Zap,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import WebThreads from "@/components/ui/WebThreads";
 import { Mascot } from "@/components/ui/mascot";
 import { TiltCard3D } from "@/components/ui/tilt-card-3d";

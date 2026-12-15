@@ -19,7 +19,7 @@ import {
   Truck,
   UtensilsCrossed,
   Wrench,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { getIndustryBySlug, industriesData } from "@/lib/industries-data";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
 import { features } from "@/lib/features";

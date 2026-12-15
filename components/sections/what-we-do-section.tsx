@@ -21,7 +21,7 @@ import {
   UserCheck,
   Workflow,
   Zap,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { POST_STYLE, SAMPLE_WEEK } from "@/components/ui/post-type";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";

@@ -13,7 +13,7 @@ import {
   MessagesSquare,
   Palette,
   SlidersHorizontal,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Mascot } from "@/components/ui/mascot";
 import { WhatsAppLink } from "@/components/ui/contact-links";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";

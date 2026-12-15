@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
-import { SlidersHorizontal, Sparkles } from "lucide-react";
+import { SlidersHorizontal, Sparkles } from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Mascot } from "@/components/ui/mascot";
 import { Reveal, SpotlightCard } from "@/components/ui/brand-primitives";
