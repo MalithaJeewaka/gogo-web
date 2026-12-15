@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { TiltCard3D } from "@/components/ui/tilt-card-3d";
 import { cn } from "@/lib/utils";

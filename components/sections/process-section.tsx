@@ -13,7 +13,7 @@ import {
   Sparkles,
   Users,
   Zap,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
@@ -23,9 +23,9 @@ import { sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const STEP_META = [
-  { icon: Search, color: "#6A67CE", glow: "rgba(106, 103, 206, 0.24)", num: "01" },
-  { icon: Hammer, color: "#FC636B", glow: "rgba(252, 99, 107, 0.24)", num: "02" },
-  { icon: Rocket, color: "#FBBC05", glow: "rgba(251, 188, 5, 0.26)", num: "03" },
+  { icon: Search, color: "#6A67CE", glow: "rgba(139, 103, 206, 0.22)", num: "01" },
+  { icon: Hammer, color: "#FC636B", glow: "rgba(139, 103, 206, 0.22)", num: "02" },
+  { icon: Rocket, color: "#FBBC05", glow: "rgba(139, 103, 206, 0.22)", num: "03" },
 ] as const;
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple";
@@ -138,8 +138,9 @@ function DiscoverRadarVisual({ inView }: { inView: boolean }) {
             {locale === "si" ? current.labelSi : current.labelEn}
           </motion.span>
         </div>
-        <span className="shrink-0 rounded-full bg-[#6A67CE]/25 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B8B6F8]">
-          {locale === "si" ? "සැලැස්ම ✓" : "BLUEPRINT ✓"}
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#6A67CE]/25 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B8B6F8]">
+          {locale === "si" ? "සැලැස්ම" : "BLUEPRINT"}
+          <Check className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
         </span>
       </div>
     </div>
@@ -182,7 +183,7 @@ function SprintBuildVisual({ inView }: { inView: boolean }) {
               setPlayWeek(i);
             }}
             className={cn(
-              "relative min-h-7 cursor-pointer rounded-full font-mono text-[10.5px] font-bold transition-colors",
+              "relative z-0 min-h-7 cursor-pointer rounded-full font-mono text-[10.5px] font-bold transition-colors",
               focusRing,
               week === i ? "text-[#1B1B1B]" : "text-white/55 hover:text-white"
             )}

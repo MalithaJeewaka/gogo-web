@@ -14,7 +14,7 @@ import {
   SlidersHorizontal,
   TrendingUp,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Slider } from "@/components/ui/slider";
 import { TiltCard3D } from "@/components/ui/tilt-card-3d";

@@ -21,7 +21,7 @@ import {
   UserCheck,
   Workflow,
   Zap,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { POST_STYLE, SAMPLE_WEEK } from "@/components/ui/post-type";
 import { Reveal, SpotlightCard, TriDots } from "@/components/ui/brand-primitives";
@@ -67,7 +67,7 @@ function BentoTabs<K extends string>({
             aria-selected={on}
             onClick={() => onChange(key)}
             className={cn(
-              "relative inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors",
+              "relative z-0 inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors",
               focusRing,
               on ? "text-white dark:text-[#1B1B1B]" : "text-ink-muted hover:text-ink"
             )}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Mascot } from "@/components/ui/mascot";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
@@ -120,7 +120,7 @@ export function AssessmentSection() {
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#FC636B]/20 blur-[95px]"
+                className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#8B67CE]/22 blur-[95px]"
                 aria-hidden="true"
               />
 

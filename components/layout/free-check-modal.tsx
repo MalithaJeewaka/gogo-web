@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Check, CheckCircle2, ChevronDown, Plus } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, Plus } from "@/components/ui/icons";
 import {
   Dialog,
   DialogContent,

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { useFreeCheck } from "@/components/layout/free-check-modal";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";

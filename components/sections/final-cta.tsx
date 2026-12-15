@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/icons";
 import ElectricLogo from "@/components/ui/ElectricLogo";
 import { WhatsAppLink } from "@/components/ui/contact-links";
 import { Magnetic, StudioPill } from "@/components/ui/brand-primitives";
@@ -23,7 +23,7 @@ export function FinalCtaSection() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-36 right-1/4 h-72 w-80 rounded-full bg-[#FC636B]/20 blur-[130px]"
+        className="pointer-events-none absolute -bottom-36 right-1/4 h-72 w-80 rounded-full bg-[#8B67CE]/22 blur-[130px]"
         aria-hidden="true"
       />
 

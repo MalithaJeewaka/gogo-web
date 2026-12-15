@@ -16,12 +16,13 @@ import {
   AlertOctagon,
   AlertTriangle,
   ArrowUpRight,
+  Check,
   CheckCircle2,
   Clock,
   ShieldAlert,
   TrendingUp,
   Wallet,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
@@ -344,11 +345,16 @@ export function BiCommandCenter() {
                         type="button"
                         onClick={() => handleResolveAction(selectedAction.id)}
                         disabled={resolvedIds[`${activeMode}:${selectedAction.id}`]}
-                        className="rounded-full bg-[#18181B] px-3.5 py-1.5 text-[11px] font-semibold text-white transition-opacity hover:opacity-90 disabled:bg-[#15AD41]/20 disabled:text-[#15AD41] cursor-pointer"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#18181B] px-3.5 py-1.5 text-[11px] font-semibold text-white transition-opacity hover:opacity-90 disabled:bg-[#15AD41]/20 disabled:text-[#15AD41] cursor-pointer"
                       >
-                        {resolvedIds[`${activeMode}:${selectedAction.id}`]
-                          ? "Queued ✓"
-                          : "Execute"}
+                        {resolvedIds[`${activeMode}:${selectedAction.id}`] ? (
+                          <>
+                            Queued
+                            <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          </>
+                        ) : (
+                          "Execute"
+                        )}
                       </button>
                     </div>
                   </motion.div>

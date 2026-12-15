@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { WorkCaseCard } from "@/components/ui/work-case-card";
 import { Reveal } from "@/components/ui/brand-primitives";

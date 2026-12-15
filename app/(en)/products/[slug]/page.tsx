@@ -12,7 +12,7 @@ import {
   Store,
   Truck,
   Workflow,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { getProductBySlug, productsData } from "@/lib/products-data";
 import { Badge } from "@/components/ui/badge";
 import { FreeCheckButton } from "@/components/pages/free-check-button";

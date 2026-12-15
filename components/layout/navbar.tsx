@@ -16,7 +16,7 @@ import {
   Sunrise,
   Wrench,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { GogoLogo } from "@/components/ui/gogo-logo";
 import { TriDots } from "@/components/ui/brand-primitives";
 import { useFreeCheck } from "@/components/layout/free-check-modal";

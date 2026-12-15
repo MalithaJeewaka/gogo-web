@@ -19,7 +19,7 @@ import {
   Truck,
   UtensilsCrossed,
   Wrench,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Button } from "@/components/ui/button";
 import { TiltCard3D } from "@/components/ui/tilt-card-3d";

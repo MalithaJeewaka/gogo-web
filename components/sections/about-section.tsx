@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Compass, Layers, Sparkles } from "lucide-react";
+import { Compass, Layers, Sparkles } from "@/components/ui/icons";
 
 export function AboutSection() {
   return (

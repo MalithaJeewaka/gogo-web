@@ -135,12 +135,19 @@ export function SpotlightCard({
   accent = "rgba(139, 103, 206, 0.18)",
   dark = false,
   className,
+  contentClassName,
   id,
 }: {
   children: React.ReactNode;
   accent?: string;
   dark?: boolean;
+  /** Classes for the card shell: padding, border, sizing. */
   className?: string;
+  /**
+   * Classes for the inner content wrapper. Layout (flex, gap, justify) must go
+   * here: children render inside this wrapper, not directly in the shell.
+   */
+  contentClassName?: string;
   id?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -179,7 +186,7 @@ export function SpotlightCard({
           className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
         />
       )}
-      <div className="relative z-10 h-full">{children}</div>
+      <div className={cn("relative z-10 h-full", contentClassName)}>{children}</div>
     </div>
   );
 }
