@@ -1134,55 +1134,60 @@ export function GogoLogoMotion({ className }: GogoLogoMotionProps) {
                   </g>
                 )}
 
-                {/* Dot 3 (Rightmost / Back Layer): Solar Gold #FBBC05 */}
-                <motion.g
-                  style={{ originX: "812px", originY: "269px", transformBox: "view-box" }}
-                  initial={reduce ? false : { x: -31, scale: 0, opacity: 0 }}
-                  animate={{ x: 0, scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 16, delay: 0.96 }}
-                >
-                  <g
-                    data-actor="dot-gold"
-                    style={{ transformOrigin: "812px 269px", transformBox: "view-box" }}
+                {/* Exact Tri-Dots anchor group for scroll-linked journey handoff */}
+                <g data-tridot-anchor="hero">
+                  {/* Static exact bounds of the 3 circles (766.5..826.5 × 254.5..283.5) so measurements are exact from t=0 */}
+                  <rect x="766.5" y="254.5" width="60" height="29" fill="transparent" />
+                  {/* Dot 3 (Rightmost / Back Layer): Solar Gold #FBBC05 */}
+                  <motion.g
+                    style={{ originX: "812px", originY: "269px", transformBox: "view-box" }}
+                    initial={reduce ? false : { x: -31, scale: 0, opacity: 0 }}
+                    animate={{ x: 0, scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 16, delay: 0.96 }}
                   >
-                    <circle cx="812" cy="269" r="14.5" fill="#FBBC05" />
-                  </g>
-                </motion.g>
+                    <g
+                      data-actor="dot-gold"
+                      style={{ transformOrigin: "812px 269px", transformBox: "view-box" }}
+                    >
+                      <circle cx="812" cy="269" r="14.5" fill="#FBBC05" />
+                    </g>
+                  </motion.g>
 
-                {/* Dot 2 (Middle Layer): Electric Coral #FC636B */}
-                <motion.g
-                  style={{ originX: "796.5px", originY: "269px", transformBox: "view-box" }}
-                  initial={reduce ? false : { x: -15.5, scale: 0, opacity: 0 }}
-                  animate={{ x: 0, scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 290, damping: 16, delay: 0.88 }}
-                >
-                  <g
-                    data-actor="dot-coral"
-                    style={{ transformOrigin: "796.5px 269px", transformBox: "view-box" }}
+                  {/* Dot 2 (Middle Layer): Electric Coral #FC636B */}
+                  <motion.g
+                    style={{ originX: "796.5px", originY: "269px", transformBox: "view-box" }}
+                    initial={reduce ? false : { x: -15.5, scale: 0, opacity: 0 }}
+                    animate={{ x: 0, scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 290, damping: 16, delay: 0.88 }}
                   >
-                    <circle cx="796.5" cy="269" r="14.5" fill="#FC636B" />
-                  </g>
-                </motion.g>
+                    <g
+                      data-actor="dot-coral"
+                      style={{ transformOrigin: "796.5px 269px", transformBox: "view-box" }}
+                    >
+                      <circle cx="796.5" cy="269" r="14.5" fill="#FC636B" />
+                    </g>
+                  </motion.g>
 
-                {/* Dot 1 (Leftmost / Front Layer): Brand Purple #8B67CE */}
-                <motion.g
-                  style={{ originX: "781px", originY: "269px", transformBox: "view-box" }}
-                  initial={reduce ? false : { x: 0, scale: 0, opacity: 0 }}
-                  animate={{ x: 0, scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.8 }}
-                >
-                  <g
-                    data-actor="dot-purple"
-                    style={{ transformOrigin: "781px 269px", transformBox: "view-box" }}
+                  {/* Dot 1 (Leftmost / Front Layer): Brand Purple #8B67CE */}
+                  <motion.g
+                    style={{ originX: "781px", originY: "269px", transformBox: "view-box" }}
+                    initial={reduce ? false : { x: 0, scale: 0, opacity: 0 }}
+                    animate={{ x: 0, scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.8 }}
                   >
-                    <circle
-                      cx="781"
-                      cy="269"
-                      r="14.5"
-                      className="fill-[#6A67CE] dark:fill-[#8B67CE]"
-                    />
-                  </g>
-                </motion.g>
+                    <g
+                      data-actor="dot-purple"
+                      style={{ transformOrigin: "781px 269px", transformBox: "view-box" }}
+                    >
+                      <circle
+                        cx="781"
+                        cy="269"
+                        r="14.5"
+                        className="fill-[#6A67CE] dark:fill-[#8B67CE]"
+                      />
+                    </g>
+                  </motion.g>
+                </g>
               </g>
             </svg>
           </motion.div>

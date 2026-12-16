@@ -149,7 +149,7 @@ export function AssessmentSection() {
             {/* Left Editorial Column (no card wrapper) */}
             <div className="flex flex-col justify-between space-y-8 lg:col-span-5">
               <div className="space-y-5">
-                <StudioPill>
+                <StudioPill anchor>
                   {locale === "si" ? "නොමිලේ ව්‍යාපාර පරීක්ෂාව" : "FREE SYSTEM BLUEPRINT"}
                 </StudioPill>
 

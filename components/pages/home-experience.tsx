@@ -1,4 +1,5 @@
 import React from "react";
+import { ScrollTriDotsJourney } from "@/components/ui/scroll-tridots-journey";
 import { HeroSection } from "@/components/sections/hero-section";
 import { GogoSimulatorSection } from "@/components/sections/gogo-simulator";
 import { WhatWeDoSection } from "@/components/sections/what-we-do-section";
@@ -22,6 +23,7 @@ import { FinalCtaSection } from "@/components/sections/final-cta";
 export function HomeExperience() {
   return (
     <>
+      <ScrollTriDotsJourney />
       <HeroSection />
       <GogoSimulatorSection />
       <WhatWeDoSection />

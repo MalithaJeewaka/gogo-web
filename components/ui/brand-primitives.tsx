@@ -70,10 +70,12 @@ export function TriDots({
 export function StudioPill({
   children,
   dark = false,
+  anchor = false,
   className,
 }: {
   children: React.ReactNode;
   dark?: boolean;
+  anchor?: boolean;
   className?: string;
 }) {
   return (
@@ -86,7 +88,12 @@ export function StudioPill({
         className
       )}
     >
-      <TriDots size="sm" />
+      <span
+        data-tridot-anchor={anchor ? "section" : undefined}
+        className="inline-flex items-center"
+      >
+        <TriDots size="sm" />
+      </span>
       <span>{children}</span>
     </span>
   );

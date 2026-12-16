@@ -25,7 +25,9 @@ export function SectionHeader({
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
         <div className={cn("mb-3.5 flex items-center gap-2", align === "center" && "justify-center")}>
-          <TriDots size="sm" />
+          <span data-tridot-anchor="section" className="inline-flex items-center">
+            <TriDots size="sm" />
+          </span>
           <span
             className={cn(
               "font-mono text-xs font-semibold uppercase tracking-[0.14em]",

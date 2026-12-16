@@ -151,7 +151,9 @@ export function Footer() {
           <p className="text-sm text-ink-muted">
             © {companyConfig.legal.copyrightYear} {companyConfig.name}. {t.footer.rights}
           </p>
-          <TriDots size="sm" />
+          <span data-tridot-anchor="section" className="inline-flex items-center">
+            <TriDots size="sm" />
+          </span>
         </div>
       </div>
     </footer>
