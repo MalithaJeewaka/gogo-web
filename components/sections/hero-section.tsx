@@ -3,22 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Bot,
-  CheckCircle2,
-  Clapperboard,
-  CodeXml,
-  Megaphone,
-  Palette,
-  Sparkles,
-  TrendingUp,
-  Zap,
-} from "@/components/ui/icons";
+import { ArrowDownRight, ArrowUpRight } from "@/components/ui/icons";
 import WebThreads from "@/components/ui/WebThreads";
-import { Mascot } from "@/components/ui/mascot";
-import { TiltCard3D } from "@/components/ui/tilt-card-3d";
+import { GogoLogoMotion } from "@/components/ui/gogo-logo-motion";
 import { Magnetic, SpeechCapsule, StudioPill, TriDots } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { WhatsAppLink } from "@/components/ui/contact-links";
@@ -27,7 +14,6 @@ import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
 import { useTheme } from "@/components/layout/theme-context";
 import { useIsDesktop } from "@/lib/use-media-query";
 import { homeSectionHref, sectionIds } from "@/lib/navigation";
-import { cn } from "@/lib/utils";
 
 const MORPH_WORDS_EN = [
   { word: "momentum.", bg: "#8B67CE", fg: "#FFFFFF" },
@@ -35,54 +21,6 @@ const MORPH_WORDS_EN = [
   { word: "customers.", bg: "#FC636B", fg: "#1B1B1B" },
   { word: "clarity.", bg: "#FBBC05", fg: "#1B1B1B" },
 ];
-
-const CRAFT_DECK = [
-  {
-    key: "ai",
-    color: "#8B67CE",
-    /** Metric text: darker brand shade in light mode for contrast on white. */
-    metricClass: "text-brand-purple-text dark:text-[#8B67CE]",
-    icon: Bot,
-    tagEn: "AI AGENT · 0.4s REPLY",
-    tagSi: "AI සහායක · තත් 0.4",
-    metric: "46",
-    metricLabelEn: "tasks auto-resolved today",
-    metricLabelSi: "අද ස්වයංක්‍රීයව නිම කළ කාර්යයන්",
-  },
-  {
-    key: "software",
-    color: "#6A67CE",
-    metricClass: "text-brand-indigo-text dark:text-[#6A67CE]",
-    icon: CodeXml,
-    tagEn: "CLOUD OPS · LIVE SYNC",
-    tagSi: "CLOUD පද්ධති · සජීවී",
-    metric: "99.9%",
-    metricLabelEn: "multi-branch stock accuracy",
-    metricLabelSi: "ශාඛා අතර තොග නිරවද්‍යතාව",
-  },
-  {
-    key: "marketing",
-    color: "#FC636B",
-    metricClass: "text-brand-pink-text dark:text-[#FC636B]",
-    icon: Megaphone,
-    tagEn: "CONTENT ENGINE · ON AIR",
-    tagSi: "අන්තර්ගත සැලැස්ම · සක්‍රීය",
-    metric: "3.4×",
-    metricLabelEn: "inbound social reach",
-    metricLabelSi: "සමාජ මාධ්‍ය ආකර්ෂණය",
-  },
-  {
-    key: "branding",
-    color: "#FBBC05",
-    metricClass: "text-brand-yellow-text dark:text-[#FBBC05]",
-    icon: Palette,
-    tagEn: "IDENTITY SYSTEM · UNIFIED",
-    tagSi: "සන්නාම පද්ධතිය · ඒකාබද්ධ",
-    metric: "100%",
-    metricLabelEn: "on-brand across every touchpoint",
-    metricLabelSi: "සෑම තැනකම එකම අනන්‍යතාව",
-  },
-] as const;
 
 const MARQUEE_EN = [
   "24/7 AI AGENTS",
@@ -107,39 +45,28 @@ const MARQUEE_SI = [
 ];
 
 export function HeroSection() {
-  const { t, locale, formatAmount } = useLocaleCurrency();
+  const { t, locale } = useLocaleCurrency();
   const { theme } = useTheme();
   const { openFreeCheck } = useFreeCheck();
   const isDesktop = useIsDesktop();
   const reduce = useReducedMotion();
 
-  const [activeCraft, setActiveCraft] = useState(0);
   const [wordIdx, setWordIdx] = useState(0);
-  const [hoveredDeck, setHoveredDeck] = useState(false);
 
   const { scrollY } = useScroll();
   const orbY = useTransform(scrollY, [0, 600], [0, -90]);
   const orbY2 = useTransform(scrollY, [0, 600], [0, 70]);
 
-  // Cycle the kinetic headline speech-bubble & right studio deck smoothly
+  // Cycle the kinetic headline speech-bubble smoothly
   useEffect(() => {
     if (reduce) return;
     const id = setInterval(() => {
       setWordIdx((i) => (i + 1) % MORPH_WORDS_EN.length);
-      if (!hoveredDeck) {
-        setActiveCraft((i) => (i + 1) % CRAFT_DECK.length);
-      }
     }, 3600);
     return () => clearInterval(id);
-  }, [reduce, hoveredDeck]);
+  }, [reduce]);
 
   const activeWord = MORPH_WORDS_EN[wordIdx];
-  const currentDeck = CRAFT_DECK[activeCraft];
-
-  const selectCraft = (idx: number) => {
-    setActiveCraft(idx);
-    setWordIdx(idx);
-  };
 
   const marqueeItems = locale === "si" ? MARQUEE_SI : MARQUEE_EN;
 
@@ -199,7 +126,7 @@ export function HeroSection() {
       {/* Main Spatial Split Grid */}
       <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
         {/* Left Editorial Column */}
-        <div className="lg:col-span-6 xl:col-span-7">
+        <div className="lg:col-span-6">
           <motion.div
             data-enter=""
             initial={{ opacity: 0, y: 12 }}
@@ -227,7 +154,7 @@ export function HeroSection() {
                 <button
                   suppressHydrationWarning
                   type="button"
-                  onClick={() => selectCraft((wordIdx + 1) % MORPH_WORDS_EN.length)}
+                  onClick={() => setWordIdx((wordIdx + 1) % MORPH_WORDS_EN.length)}
                   title="Click to switch focus"
                   className="group/word relative inline-flex cursor-pointer items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple rounded-full"
                 >
@@ -310,273 +237,15 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right Column: Interactive 3D GOGO Live Studio Deck + Mascot Companion */}
+        {/* Right Column: Kinetic GOGO Digital Labs Brand Motion Graphic */}
         <motion.div
           data-enter=""
           initial={{ opacity: 0, scale: 0.96, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          onMouseEnter={() => setHoveredDeck(true)}
-          onMouseLeave={() => setHoveredDeck(false)}
-          className="relative lg:col-span-6 xl:col-span-5"
+          transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex items-center justify-center lg:col-span-6"
         >
-          <TiltCard3D intensity={6} className="group">
-            <div className="relative overflow-hidden rounded-[32px] border border-line bg-white dark:bg-[#13101F] p-5 text-ink dark:text-white shadow-[0_32px_90px_rgba(139,103,206,0.16)] sm:p-6 dark:border-white/14 dark:shadow-[0_32px_90px_rgba(0,0,0,0.75)]">
-              {/* Dynamic ambient glow matching active craft colour */}
-              <div
-                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-35 blur-[70px] transition-colors duration-500"
-                style={{ backgroundColor: currentDeck.color }}
-                aria-hidden="true"
-              />
-
-              {/* Studio Window Chrome */}
-              <div className="relative z-10 flex items-center justify-between gap-3 border-b border-line dark:border-white/10 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <TriDots size="sm" />
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted dark:text-white/65">
-                    {locale === "si" ? currentDeck.tagSi : currentDeck.tagEn}
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.05] dark:bg-white/[0.08] px-2.5 py-1 font-mono text-[11px] font-semibold text-ink/85 dark:text-white/90">
-                  <span
-                    className="h-1.5 w-1.5 animate-pulse rounded-full"
-                    style={{ backgroundColor: currentDeck.color }}
-                  />
-                  LIVE
-                </span>
-              </div>
-
-              {/* Deck Switcher Rail */}
-              <div
-                role="tablist"
-                aria-label={t.nav.items.fourThings.label}
-                className="relative z-10 mt-4 grid grid-cols-4 gap-1.5 rounded-2xl bg-ink/[0.04] dark:bg-white/[0.05] p-1"
-              >
-                {CRAFT_DECK.map((item, i) => {
-                  const Icon = item.icon;
-                  const on = activeCraft === i;
-                  return (
-                    <button
-                      suppressHydrationWarning
-                      key={item.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={on}
-                      onClick={() => selectCraft(i)}
-                      className={cn(
-                        "relative flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B67CE]",
-                        on ? "text-ink dark:text-white" : "text-ink-muted dark:text-white/55 hover:text-ink dark:hover:text-white/85"
-                      )}
-                    >
-                      {on && (
-                        <motion.span
-                          layoutId="hero-deck-tab"
-                          transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_2px_8px_rgba(27,27,27,0.08)] dark:bg-white/14 dark:shadow-none ring-1 ring-ink/10 dark:ring-white/15"
-                        />
-                      )}
-                      <Icon className="h-3.5 w-3.5 shrink-0" style={on ? { color: item.color } : undefined} />
-                      <span className="hidden truncate sm:inline">{t.hero.chips[i].split(" ")[0]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Animated Live Craft Stage */}
-              <div className="relative z-10 mt-4 min-h-[228px] rounded-2xl border border-line dark:border-white/[0.08] bg-surface-sunken dark:bg-[#0B0914]/85 p-4">
-                <AnimatePresence mode="wait" initial={false}>
-                  {activeCraft === 0 && (
-                    <motion.div
-                      key="deck-ai"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.24 }}
-                      className="space-y-3"
-                    >
-                      <div className="flex justify-end">
-                        <div className="max-w-[82%] rounded-2xl rounded-tr-sm bg-white shadow-[0_1px_3px_rgba(27,27,27,0.06)] dark:bg-white/10 dark:shadow-none px-3.5 py-2.5 text-[13.5px] text-ink/85 dark:text-white/90">
-                          {t.whatWeFix.ai.chat.samples[0].q}
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#8B67CE] text-xs font-extrabold text-white shadow-[0_0_20px_rgba(139,103,206,0.6)]">
-                          GO
-                        </span>
-                        <div className="space-y-2">
-                          <div className="rounded-2xl rounded-tl-sm bg-gradient-to-br from-[#8B67CE] to-[#6A67CE] px-3.5 py-2.5 text-[13.5px] font-medium text-white shadow-lg">
-                            {t.whatWeFix.ai.chat.samples[0].a}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#FBBC05]/18 dark:bg-[#FBBC05]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-brand-yellow-text dark:text-[#FBBC05]">
-                              <Zap className="h-3 w-3" /> 0.4s auto-reply
-                            </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-ink/[0.05] dark:bg-white/[0.07] px-2.5 py-0.5 text-[11px] text-ink-muted dark:text-white/75">
-                              <CheckCircle2 className="h-3 w-3 text-[#8B67CE]" />
-                              {t.whatWeFix.ai.chat.checkedByPerson}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeCraft === 1 && (
-                    <motion.div
-                      key="deck-software"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.24 }}
-                      className="space-y-3.5"
-                    >
-                      <div className="flex items-baseline justify-between">
-                        <div>
-                          <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-white/55">
-                            {t.whatWeFix.software.dashboard.sales}
-                          </p>
-                          <p className="font-display mt-0.5 text-2xl font-extrabold tabular-nums text-ink dark:text-white">
-                            {formatAmount(1284500)}
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#6A67CE]/12 dark:bg-[#6A67CE]/25 px-2.5 py-1 font-mono text-xs font-bold text-brand-indigo-text dark:text-[#B8B6F8]">
-                          <TrendingUp className="h-3.5 w-3.5" /> +38.4%
-                        </span>
-                      </div>
-
-                      {/* Animated 7-bar sparkline */}
-                      <div className="flex h-24 items-end gap-2 pt-2">
-                        {[38, 52, 46, 70, 64, 92, 84].map((h, idx) => (
-                          <div key={idx} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                            <motion.span
-                              initial={{ height: 0 }}
-                              animate={{ height: `${h}%` }}
-                              transition={{ duration: 0.45, delay: idx * 0.04, ease: "easeOut" }}
-                              className={cn(
-                                "w-full rounded-t-md",
-                                idx === 5
-                                  ? "bg-gradient-to-t from-[#6A67CE] to-[#8B67CE] shadow-[0_0_16px_rgba(106,103,206,0.55)]"
-                                  : "bg-ink/[0.07] dark:bg-white/14"
-                              )}
-                            />
-                            <span className="font-mono text-[10px] text-ink-muted dark:text-white/45">
-                              {t.whatWeFix.software.dashboard.days[idx]}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeCraft === 2 && (
-                    <motion.div
-                      key="deck-marketing"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.24 }}
-                      className="space-y-3"
-                    >
-                      <div className="grid grid-cols-3 gap-2.5">
-                        {[
-                          { label: "Reel 01", views: "42.8K", bg: "from-[#FC636B] to-[#8B67CE]" },
-                          { label: "Carousel", views: "18.4K", bg: "from-[#8B67CE] to-[#6A67CE]" },
-                          { label: "Drop Story", views: "29.1K", bg: "from-[#FBBC05] to-[#FC636B]" },
-                        ].map((card) => (
-                          <div
-                            key={card.label}
-                            className="group/reel relative overflow-hidden rounded-xl border border-line dark:border-white/10 bg-white dark:bg-white/[0.04] p-3"
-                          >
-                            <div className={cn("h-16 rounded-lg bg-gradient-to-br opacity-85", card.bg)} />
-                            <div className="mt-2 flex items-center justify-between">
-                              <span className="text-[11px] font-semibold text-ink/85 dark:text-white/85">{card.label}</span>
-                              <Clapperboard className="h-3 w-3 text-[#FC636B]" />
-                            </div>
-                            <p className="font-mono text-xs font-bold text-ink dark:text-white">{card.views}</p>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="flex items-center justify-between rounded-xl bg-white dark:bg-white/[0.06] px-3 py-2 text-xs">
-                        <span className="text-ink-muted dark:text-white/75">{t.whatWeFix.marketing.planned}</span>
-                        <span className="font-mono font-bold text-[#FC636B]">30d locked</span>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeCraft === 3 && (
-                    <motion.div
-                      key="deck-branding"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.24 }}
-                      className="space-y-3.5"
-                    >
-                      <div className="flex items-center justify-between rounded-xl bg-ink/[0.04] dark:bg-white/[0.05] p-3">
-                        <div className="flex items-center gap-3">
-                          <span className="font-display flex h-11 w-11 items-center justify-center rounded-2xl bg-[#8B67CE] text-lg font-extrabold text-white shadow-[0_8px_20px_rgba(139,103,206,0.45)]">
-                            Aa
-                          </span>
-                          <div>
-                            <p className="font-display text-sm font-bold text-ink dark:text-white">GOGO Spectrum System</p>
-                            <p className="font-mono text-[11px] text-ink-muted dark:text-white/55">Logo · Type · Motion · Packaging</p>
-                          </div>
-                        </div>
-                        <Sparkles className="h-4 w-4 text-brand-yellow-text dark:text-[#FBBC05]" />
-                      </div>
-                      <div className="grid grid-cols-4 gap-2">
-                        {[
-                          { hex: "#8B67CE", name: "Violet" },
-                          { hex: "#6A67CE", name: "Indigo" },
-                          { hex: "#FC636B", name: "Coral" },
-                          { hex: "#FBBC05", name: "Amber" },
-                        ].map((sw) => (
-                          <div key={sw.hex} className="rounded-xl bg-white dark:bg-white/[0.04] p-2 text-center">
-                            <span
-                              className="mx-auto block h-8 w-full rounded-lg ring-1 ring-ink/10 dark:ring-white/15"
-                              style={{ backgroundColor: sw.hex }}
-                            />
-                            <span className="mt-1.5 block font-mono text-[10px] text-ink-muted dark:text-white/70">{sw.hex}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Bottom Telemetry + Interactive Mascot Companion */}
-              <div className="relative z-10 mt-4 flex items-center justify-between gap-4 pr-20">
-                <div>
-                  <div className="flex items-baseline gap-2">
-                    <span
-                      className={cn("font-display text-2xl font-extrabold tabular-nums", currentDeck.metricClass)}
-                    >
-                      {currentDeck.metric}
-                    </span>
-                    <span className="text-xs text-ink-muted dark:text-white/65">
-                      {locale === "si" ? currentDeck.metricLabelSi : currentDeck.metricLabelEn}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </TiltCard3D>
-
-          {/* Interactive 3D Mascot perched on the corner of the studio deck */}
-          <div className=" -bottom-5 right-2 z-20 mt-4 flex justify-end sm:absolute sm:mt-0 lg:-right-4 lg:-bottom-6">
-            <Mascot
-              size="md"
-              idle
-              eager
-              showTipInitially
-              initialTipDesktopOnly
-              bubbleSide="left"
-              tips={t.mascot.heroTips}
-              alt={t.mascot.alt}
-              tapLabel={t.mascot.tapAria}
-            />
-          </div>
+          <GogoLogoMotion />
         </motion.div>
       </div>
 
