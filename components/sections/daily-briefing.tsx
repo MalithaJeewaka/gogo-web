@@ -99,7 +99,7 @@ export function DailyBriefingSection() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Editorial Pitch */}
             <div className="space-y-6 lg:col-span-6">
-              <StudioPill>
+              <StudioPill anchor>
                 {locale === "si" ? "07:30 AM · ස්වයංක්‍රීය සාරාංශය" : "07:30 AM · WHATSAPP AUTOPILOT"}
               </StudioPill>
 

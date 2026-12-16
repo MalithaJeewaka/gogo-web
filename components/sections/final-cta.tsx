@@ -62,7 +62,7 @@ export function FinalCtaSection() {
 
       <div className="pointer-events-none relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <div className="mb-5 flex justify-center">
-          <StudioPill dark>
+          <StudioPill dark anchor>
             {locale === "si" ? "GOGO DIGITAL LABS · අරඹමු" : "GOGO DIGITAL LABS · LET'S BUILD"}
           </StudioPill>
         </div>
