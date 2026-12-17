@@ -162,21 +162,16 @@ export function DailyBriefingSection() {
                   </div>
 
                   {/* WhatsApp Chat Header */}
-                  <div className="flex items-center justify-between border-b border-black/10 bg-[#075E54] px-4 pb-3 pt-1.5 text-white dark:border-white/10 dark:bg-[#1F2C34]">
-                    <div className="flex items-center gap-3">
-                      <div className="flex shrink-0 items-center justify-center rounded-xl bg-white/95 px-2 py-1.5 shadow-sm dark:bg-[#111B21]">
-                        <GogoLogo size="sm" className="[&_img]:h-4" />
-                      </div>
-                      <div>
-                        <p className="text-[15px] font-bold leading-tight text-white">{b.sender}</p>
-                        <p className="text-[11px] text-white/80">
-                          {phase === "typing" ? b.typing : "online"}
-                        </p>
-                      </div>
+                  <div className="flex items-center gap-3 border-b border-black/10 bg-[#075E54] px-4 pb-3 pt-1.5 text-white dark:border-white/10 dark:bg-[#1F2C34]">
+                    <div className="flex shrink-0 items-center justify-center rounded-xl bg-white/95 px-2 py-1.5 shadow-sm dark:bg-[#111B21]">
+                      <GogoLogo size="sm" className="[&_img]:h-4" />
                     </div>
-                    <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-white/90">
-                      WhatsApp
-                    </span>
+                    <div>
+                      <p className="text-[15px] font-bold leading-tight text-white">{b.sender}</p>
+                      <p className="text-[11px] text-white/80">
+                        {phase === "typing" ? b.typing : "online"}
+                      </p>
+                    </div>
                   </div>
 
                   {/* Live WhatsApp Message Stream + Interactive 1-Tap Approval */}
