@@ -27,8 +27,7 @@ export function WorkCaseCard({ item, className }: { item: WorkCase; className?: 
       </div>
 
       <div className="mt-5 flex flex-1 flex-col px-1">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-surface-sunken/80 px-3 py-1 text-xs font-bold text-ink">
-          <span className="h-2 w-2 rounded-full ring-1 ring-black/15" style={{ backgroundColor: item.accent }} aria-hidden="true" />
+        <span className="inline-flex w-fit items-center rounded-full border border-line bg-surface-sunken/80 px-3 py-1 font-mono text-[11px] font-semibold tracking-wide text-ink-muted">
           {c.category}
         </span>
 

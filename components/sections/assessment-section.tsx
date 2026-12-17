@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Mascot } from "@/components/ui/mascot";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { WhatsAppLink } from "@/components/ui/contact-links";
-import { Reveal, StudioPill, TriDots } from "@/components/ui/brand-primitives";
+import { Reveal, StudioPill } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import WebThreads from "@/components/ui/WebThreads";
 import {
@@ -170,8 +170,7 @@ export function AssessmentSection() {
                 </div>
               </div>
 
-              <div className="hidden items-end justify-between pt-4 lg:flex">
-                <TriDots size="md" />
+              <div className="hidden items-end justify-end pt-4 lg:flex">
                 <Mascot
                   size="md"
                   alt={t.mascot.alt}

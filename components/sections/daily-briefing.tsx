@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { BatteryFull, Check, CheckCheck, Signal, Sparkles, Wifi } from "@/components/ui/icons";
 import { FreeCheckButton } from "@/components/pages/free-check-button";
+import { GogoLogo } from "@/components/ui/gogo-logo";
 import { Reveal, StudioPill } from "@/components/ui/brand-primitives";
 import { SectionAtmosphere } from "@/components/ui/studio-backdrop";
 import { useLocaleCurrency } from "@/components/layout/locale-currency-context";
@@ -140,77 +141,95 @@ export function DailyBriefingSection() {
 
             {/* Right Big Interactive iPhone Mockup */}
             <div className="flex justify-center lg:col-span-6 lg:justify-end">
-              <div className="w-full max-w-[400px] rounded-[50px] border border-line dark:border-white/15 bg-white dark:bg-[#09080F] p-3.5 shadow-[0_36px_100px_rgba(139,103,206,0.2)] sm:max-w-[430px] dark:shadow-[0_36px_100px_rgba(19,16,31,0.38)]">
-                <div className="mx-auto mb-2.5 flex h-5 w-28 items-center justify-center rounded-full bg-black">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#8B67CE]" />
-                </div>
+              <div className="relative w-full max-w-[400px] rounded-[52px] border-[3px] border-[#3F3F46] bg-[#141417] p-3 shadow-[0_36px_100px_rgba(0,0,0,0.55),inset_0_0_0_1px_rgba(255,255,255,0.12)] sm:max-w-[430px] dark:shadow-[0_36px_100px_rgba(0,0,0,0.85),inset_0_0_0_1px_rgba(255,255,255,0.12)]">
+                {/* Realistic Side Hardware Buttons */}
+                <span className="pointer-events-none absolute -left-[5px] top-28 h-8 w-[3px] rounded-l-sm bg-[#3F3F46]" aria-hidden="true" />
+                <span className="pointer-events-none absolute -left-[5px] top-40 h-12 w-[3px] rounded-l-sm bg-[#3F3F46]" aria-hidden="true" />
+                <span className="pointer-events-none absolute -right-[5px] top-36 h-16 w-[3px] rounded-r-sm bg-[#3F3F46]" aria-hidden="true" />
 
-                <div className="overflow-hidden rounded-[36px] bg-surface-sunken dark:bg-[#12161F]">
-                  {/* Phone Status Bar */}
-                  <div className="flex items-center justify-between bg-white dark:bg-[#1A162B] px-5 pt-2.5 font-mono text-[11px] font-semibold text-ink/85 dark:text-white/90">
+                <div className="overflow-hidden rounded-[40px] bg-[#EFEAE2] ring-1 ring-white/10 dark:bg-[#0B141A]">
+                  {/* Dynamic Island + WhatsApp Status Bar */}
+                  <div className="relative flex items-center justify-between bg-[#075E54] px-6 pb-2 pt-3.5 font-mono text-[11px] font-semibold text-white/95 dark:bg-[#1F2C34]">
                     <span>07:30</span>
+                    <div className="absolute left-1/2 top-2.5 flex h-5 w-24 -translate-x-1/2 items-center justify-end rounded-full bg-black px-2 shadow-inner" aria-hidden="true">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]/80" />
+                    </div>
                     <span className="flex items-center gap-1.5" aria-hidden="true">
                       <Signal className="h-3 w-3" />
                       <Wifi className="h-3 w-3" />
-                      <BatteryFull className="h-3.5 w-3.5 text-brand-yellow-text dark:text-[#FBBC05]" />
+                      <BatteryFull className="h-3.5 w-3.5 text-[#25D366]" />
                     </span>
                   </div>
 
-                  {/* Chat Header */}
-                  <div className="flex items-center gap-3 border-b border-line dark:border-white/10 bg-white dark:bg-[#1A162B] px-4 pb-3 pt-2 text-ink dark:text-white">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#8B67CE] to-[#6A67CE] text-xs font-extrabold shadow-[0_0_16px_rgba(139,103,206,0.5)]">
-                      GO
-                    </span>
-                    <div>
-                      <p className="text-[15px] font-bold leading-tight">{b.sender}</p>
-                      <p className="font-mono text-[11px] text-brand-purple-text dark:text-[#CBB6F8]">
-                        {phase === "typing" ? b.typing : "WhatsApp · Autopilot"}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Live Message Stream + Interactive 1-Tap Approval */}
-                  <div className="flex min-h-[460px] flex-col justify-between space-y-4 p-5 sm:min-h-[500px]" aria-live="polite">
-                    <AnimatePresence>
-                      {phase === "typing" && (
-                        <motion.p
-                          key="typing"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="w-fit rounded-2xl rounded-tl-sm bg-white dark:bg-white/10 px-3.5 py-2 font-mono text-xs text-ink-muted dark:text-white/75"
-                        >
-                          {b.typing}
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
-
-                    {shown > 0 && (
-                      <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-line dark:border-white/10 bg-white dark:bg-[#1D1A2E] px-4 py-3.5 text-[14px] leading-relaxed text-ink dark:text-white shadow-sm dark:shadow-md">
-                        {lines.slice(0, shown).map((line, i) => (
-                          <motion.p
-                            key={line}
-                            initial={{ opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.18 }}
-                            className={cn(
-                              i === 0 && "font-bold text-brand-yellow-text dark:text-[#FBBC05]",
-                              i > 0 && i < lines.length - 1 && "mt-2 pl-3 -indent-3 text-ink/85 dark:text-white/90",
-                              i === lines.length - 1 && "mt-2.5 text-xs text-ink-muted dark:text-white/60"
-                            )}
-                          >
-                            {i > 0 && i < lines.length - 1 ? "• " : ""}
-                            {line}
-                          </motion.p>
-                        ))}
-                        <p className="mt-1.5 flex items-center justify-end gap-1 font-mono text-[10px] text-ink-muted dark:text-white/45">
-                          07:30
-                          <CheckCheck className="h-3.5 w-3.5 text-[#8B67CE]" aria-hidden="true" />
+                  {/* WhatsApp Chat Header */}
+                  <div className="flex items-center justify-between border-b border-black/10 bg-[#075E54] px-4 pb-3 pt-1.5 text-white dark:border-white/10 dark:bg-[#1F2C34]">
+                    <div className="flex items-center gap-3">
+                      <div className="flex shrink-0 items-center justify-center rounded-xl bg-white/95 px-2 py-1.5 shadow-sm dark:bg-[#111B21]">
+                        <GogoLogo size="sm" className="[&_img]:h-4" />
+                      </div>
+                      <div>
+                        <p className="text-[15px] font-bold leading-tight text-white">{b.sender}</p>
+                        <p className="text-[11px] text-white/80">
+                          {phase === "typing" ? b.typing : "online"}
                         </p>
                       </div>
-                    )}
+                    </div>
+                    <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-white/90">
+                      WhatsApp
+                    </span>
+                  </div>
 
-                    {/* Interactive 1-Tap Discount Approval inside the phone! */}
+                  {/* Live WhatsApp Message Stream + Interactive 1-Tap Approval */}
+                  <div className="flex min-h-[430px] flex-col justify-between space-y-4 p-4 sm:min-h-[460px] sm:p-5" aria-live="polite">
+                    <div className="space-y-3">
+                      {/* WhatsApp Date Chip */}
+                      <div className="flex justify-center">
+                        <span className="rounded-lg bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#54656F] shadow-xs dark:bg-[#182229] dark:text-[#8696A0]">
+                          Today
+                        </span>
+                      </div>
+
+                      <AnimatePresence>
+                        {phase === "typing" && (
+                          <motion.p
+                            key="typing"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="w-fit rounded-xl rounded-tl-none bg-white px-3.5 py-2 font-mono text-xs text-[#54656F] shadow-xs dark:bg-[#202C33] dark:text-[#8696A0]"
+                          >
+                            {b.typing}
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+
+                      {shown > 0 && (
+                        <div className="max-w-[95%] rounded-xl rounded-tl-none bg-white px-3.5 py-3 text-[13.5px] leading-relaxed text-[#111B21] shadow-sm dark:bg-[#202C33] dark:text-[#E9EDEF]">
+                          {lines.slice(0, shown).map((line, i) => (
+                            <motion.p
+                              key={line}
+                              initial={{ opacity: 0, y: 4 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.18 }}
+                              className={cn(
+                                i === 0 && "font-bold text-[#075E54] dark:text-[#25D366]",
+                                i > 0 && i < lines.length - 1 && "mt-2 pl-3 -indent-3 text-[#111B21]/90 dark:text-[#E9EDEF]/95",
+                                i === lines.length - 1 && "mt-2.5 text-xs text-[#667781] dark:text-[#8696A0]"
+                              )}
+                            >
+                              {i > 0 && i < lines.length - 1 ? "• " : ""}
+                              {line}
+                            </motion.p>
+                          ))}
+                          <p className="mt-1.5 flex items-center justify-end gap-1 font-mono text-[10px] text-[#667781] dark:text-[#8696A0]">
+                            07:30
+                            <CheckCheck className="h-3.5 w-3.5 text-[#53BDEB]" aria-hidden="true" />
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Interactive 1-Tap Discount Approval inside WhatsApp */}
                     {phase === "done" && (
                       <motion.div
                         initial={{ opacity: 0, y: 6 }}
@@ -223,20 +242,20 @@ export function DailyBriefingSection() {
                           onClick={() => setApproved(true)}
                           disabled={approved}
                           className={cn(
-                            "flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B67CE]",
+                            "flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]",
                             approved
-                              ? "bg-white dark:bg-white/10 text-ink-muted dark:text-white/75"
-                              : "bg-gradient-to-r from-[#8B67CE] to-[#6A67CE] text-white shadow-[0_8px_20px_rgba(139,103,206,0.4)] hover:brightness-110"
+                              ? "bg-white text-[#54656F] shadow-xs dark:bg-[#202C33] dark:text-[#8696A0]"
+                              : "bg-[#00A884] text-white shadow-[0_8px_20px_rgba(0,168,132,0.35)] hover:brightness-110"
                           )}
                         >
                           {approved ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-brand-yellow-text dark:text-[#FBBC05]" />
+                              <Check className="h-3.5 w-3.5 text-[#25D366]" />
                               {locale === "si" ? "වට්ටම අනුමත කළා" : "Discount Approved"}
                             </>
                           ) : (
                             <>
-                              <Sparkles className="h-3.5 w-3.5 text-[#FBBC05]" />
+                              <Sparkles className="h-3.5 w-3.5 text-white" />
                               {locale === "si" ? "වට්ටම අනුමත කරන්න (තට්ටු කරන්න)" : "Tap to Approve Pending Discount"}
                             </>
                           )}
@@ -246,7 +265,7 @@ export function DailyBriefingSection() {
                           <motion.div
                             initial={{ opacity: 0, scale: 0.96 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="rounded-xl bg-[#FFF9EB] dark:bg-[#FBBC05]/16 px-3 py-2 font-mono text-[11px] font-semibold text-brand-yellow-text dark:text-[#FBBC05]"
+                            className="rounded-xl bg-[#D9FDD3] px-3 py-2 font-mono text-[11px] font-semibold text-[#111B21] shadow-xs dark:bg-[#005C4B] dark:text-[#E9EDEF]"
                           >
                             {locale === "si"
                               ? "✓ POS පද්ධතිය යාවත්කාලීනයි · 07:31"
@@ -255,6 +274,16 @@ export function DailyBriefingSection() {
                         )}
                       </motion.div>
                     )}
+                  </div>
+
+                  {/* WhatsApp Bottom Composer Bar */}
+                  <div className="flex items-center gap-2 bg-[#F0F2F5] px-3 py-2.5 dark:bg-[#1F2C34]" aria-hidden="true">
+                    <div className="flex-1 rounded-full bg-white px-4 py-2 text-xs text-[#667781] dark:bg-[#2A3942] dark:text-[#8696A0]">
+                      Message
+                    </div>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#00A884] text-white">
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
                   </div>
                 </div>
                 <p className="mt-2.5 text-center font-mono text-[11px] text-ink-muted dark:text-white/45">{b.exampleFigures}</p>

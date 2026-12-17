@@ -3,11 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import {
-  Bot,
-  CodeXml,
   Heart,
-  Megaphone,
-  Palette,
   UserCheck,
   Zap,
 } from "@/components/ui/icons";
@@ -546,24 +542,21 @@ const BENTO_LAYOUT: {
   key: ServiceKey;
   span: string;
   num: string;
-  icon: React.ComponentType<{ className?: string }>;
   Animation: React.ComponentType<{ inView: boolean }>;
 }[] = [
-  { key: "ai", span: "lg:col-span-7", num: "01", icon: Bot, Animation: AiAgentAnimation },
-  { key: "software", span: "lg:col-span-5", num: "02", icon: CodeXml, Animation: SoftwareDashboardAnimation },
-  { key: "marketing", span: "lg:col-span-5", num: "03", icon: Megaphone, Animation: SocialEngineAnimation },
-  { key: "branding", span: "lg:col-span-7", num: "04", icon: Palette, Animation: BrandSystemAnimation },
+  { key: "ai", span: "lg:col-span-7", num: "01", Animation: AiAgentAnimation },
+  { key: "software", span: "lg:col-span-5", num: "02", Animation: SoftwareDashboardAnimation },
+  { key: "marketing", span: "lg:col-span-5", num: "03", Animation: SocialEngineAnimation },
+  { key: "branding", span: "lg:col-span-7", num: "04", Animation: BrandSystemAnimation },
 ];
 
 function BentoCard({
   serviceKey,
   num,
-  icon: Icon,
   Animation,
 }: {
   serviceKey: ServiceKey;
   num: string;
-  icon: React.ComponentType<{ className?: string }>;
   Animation: React.ComponentType<{ inView: boolean }>;
 }) {
   const { t } = useLocaleCurrency();
@@ -578,17 +571,9 @@ function BentoCard({
         {/* Title + Very Short Description */}
         <div>
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span
-                className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm", tone.tile)}
-                aria-hidden="true"
-              >
-                <Icon className="h-5 w-5" />
-              </span>
-              <h3 className="font-display text-lg font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-xl">
-                {card.title}
-              </h3>
-            </div>
+            <h3 className="font-display text-lg font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-xl">
+              {card.title}
+            </h3>
             <span className="font-mono text-xs font-bold text-ink-muted/60">{num}</span>
           </div>
           <p className="mt-2 text-[13.5px] leading-snug text-ink-muted">{card.change}</p>
@@ -628,9 +613,9 @@ export function WhatWeDoSection() {
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {BENTO_LAYOUT.map(({ key, span, num, icon, Animation }, idx) => (
+          {BENTO_LAYOUT.map(({ key, span, num, Animation }, idx) => (
             <Reveal key={key} delay={idx * 0.06} className={span}>
-              <BentoCard serviceKey={key} num={num} icon={icon} Animation={Animation} />
+              <BentoCard serviceKey={key} num={num} Animation={Animation} />
             </Reveal>
           ))}
         </div>

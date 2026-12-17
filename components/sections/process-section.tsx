@@ -5,11 +5,9 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import {
   Check,
   Database,
-  Hammer,
   Headphones,
   MousePointer2,
   Rocket,
-  Search,
   Sparkles,
   Users,
   Zap,
@@ -23,9 +21,9 @@ import { sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const STEP_META = [
-  { icon: Search, color: "#6A67CE", glow: "rgba(139, 103, 206, 0.22)", num: "01" },
-  { icon: Hammer, color: "#FC636B", glow: "rgba(139, 103, 206, 0.22)", num: "02" },
-  { icon: Rocket, color: "#FBBC05", glow: "rgba(139, 103, 206, 0.22)", num: "03" },
+  { color: "#6A67CE", glow: "rgba(139, 103, 206, 0.22)", num: "01" },
+  { color: "#FC636B", glow: "rgba(139, 103, 206, 0.22)", num: "02" },
+  { color: "#FBBC05", glow: "rgba(139, 103, 206, 0.22)", num: "03" },
 ] as const;
 
 /* ============================================================================ */
@@ -417,7 +415,6 @@ export function ProcessSection() {
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {h.steps.map((step, i) => {
             const meta = STEP_META[i];
-            const Icon = meta.icon;
             const Visual = STAGE_VISUALS[i];
             const isSelected = active === i;
 
@@ -436,30 +433,16 @@ export function ProcessSection() {
                     )}
                   >
                     <div className="flex h-full flex-col justify-between">
-                      {/* Top Floating Step Pill */}
-                      <div className="flex items-center justify-between px-6 pt-6">
-                        <span
-                          className="flex h-9 w-9 items-center justify-center rounded-xl shadow-sm"
-                          style={{
-                            backgroundColor: meta.color,
-                            color: i === 0 ? "#FFFFFF" : "#1B1B1B",
-                          }}
-                          aria-hidden="true"
-                        >
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <span className="rounded-full border border-line bg-surface-sunken/80 px-3 py-1 font-mono text-[11px] font-bold text-ink-muted">
-                          {meta.num} · {step.when}
-                        </span>
-                      </div>
-
                       {/* Full-Card Unboxed Animated Centerpiece */}
-                      <div className="relative flex flex-1 items-center justify-center">
+                      <div className="relative flex flex-1 items-center justify-center pt-5">
                         <Visual inView={inView} />
                       </div>
 
-                      {/* Clean Minimal Title + Short Description anchored at bottom */}
+                      {/* Step Pill + Title + Short Description anchored at bottom */}
                       <div className="px-6 pb-6 pt-2">
+                        <span className="mb-2.5 inline-flex rounded-full border border-line bg-surface-sunken/80 px-3 py-1 font-mono text-[11px] font-bold text-ink-muted">
+                          {meta.num} · {step.when}
+                        </span>
                         <h3 className="font-display text-xl font-extrabold tracking-[-0.025em] text-ink">
                           {step.title}
                         </h3>
