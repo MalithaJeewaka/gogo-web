@@ -7,7 +7,10 @@ const p = dictionaries.en.portfolio;
 export const metadata: Metadata = {
   title: p.metaTitle,
   description: p.metaDescription,
-  alternates: { languages: { si: "/si/work" } },
+  alternates: {
+    canonical: "/work",
+    languages: { en: "/work", si: "/si/work" },
+  },
 };
 
 export default function Page() {

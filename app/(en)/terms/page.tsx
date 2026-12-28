@@ -4,6 +4,7 @@ import { companyConfig } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

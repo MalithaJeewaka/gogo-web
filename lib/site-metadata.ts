@@ -4,7 +4,7 @@ import { companyConfig } from "@/lib/company";
 /**
  * Shared by the English and Sinhala root layouts. Plain wording only: no product
  * or industry keywords while those pages are hidden (lib/features.ts).
- * Share images use absolute URLs on the official domain (see siteUrl below).
+ * File-based share images resolve against the official domain below.
  */
 export const siteViewport: Viewport = {
   themeColor: [
@@ -15,10 +15,18 @@ export const siteViewport: Viewport = {
   initialScale: 1,
 };
 
-// The official domain (company overview, section 8.1). Set NEXT_PUBLIC_SITE_URL to
-// override it, e.g. on a preview deployment.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://gogodigitallabs.com";
-export const siteMetadataBase = new URL(siteUrl);
+// Normalize either official hostname to the one canonical HTTPS origin. Preview
+// deployments can still set NEXT_PUBLIC_SITE_URL to their own origin.
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.gogodigitallabs.com");
+if (siteUrl.hostname === "gogodigitallabs.com" || siteUrl.hostname === "www.gogodigitallabs.com") {
+  siteUrl.protocol = "https:";
+  siteUrl.hostname = "www.gogodigitallabs.com";
+  siteUrl.port = "";
+  siteUrl.pathname = "/";
+  siteUrl.search = "";
+  siteUrl.hash = "";
+}
+export const siteMetadataBase = siteUrl;
 
 const title = `${companyConfig.name} | AI, software, websites, marketing and branding`;
 

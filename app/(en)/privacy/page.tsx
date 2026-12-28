@@ -4,6 +4,7 @@ import { companyConfig } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
