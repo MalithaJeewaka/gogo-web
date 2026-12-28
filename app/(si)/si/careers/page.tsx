@@ -8,7 +8,10 @@ const c = dictionaries.si.careers;
 export const metadata: Metadata = {
   title: c.metaTitle,
   description: c.metaDescription,
-  alternates: { languages: { en: "/careers" } },
+  alternates: {
+    canonical: "/si/careers",
+    languages: { en: "/careers", si: "/si/careers" },
+  },
 };
 
 export default function Page() {

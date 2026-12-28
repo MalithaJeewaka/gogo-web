@@ -4,7 +4,10 @@ import { HomeExperience } from "@/components/pages/home-experience";
 
 // Title, description and Open Graph locale come from app/(si)/layout.tsx.
 export const metadata: Metadata = {
-  alternates: { languages: { en: "/" } },
+  alternates: {
+    canonical: "/si",
+    languages: { en: "/", si: "/si" },
+  },
 };
 
 export default function SinhalaHomePage() {
